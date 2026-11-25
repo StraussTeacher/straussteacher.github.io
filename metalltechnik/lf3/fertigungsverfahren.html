@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wissensportal – Fertigungsverfahren</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0b5563;--teal2:#0e6b7c;--orange:#f39229;--bg:#f4f7f8;--line:#d6e0e3;--text:#1f2d33;--muted:#55666d}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px}
+.top .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:54px}
+.top .t1{font-weight:700;color:var(--teal);font-size:1.15rem}
+.top .t2{color:var(--muted);font-size:.9rem}
+.variant{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem}
+.variant a{padding:6px 12px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600}
+.variant a.on{background:var(--teal);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.back{font-size:.9rem;margin-bottom:10px}.back a{color:var(--teal2)}
+h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{flex:1 1 240px;padding:12px 16px;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;color:var(--muted);text-align:left;font-family:inherit}
+.tab small{display:block;font-weight:400;font-size:.85rem}
+.tab.on{border-color:var(--teal);color:var(--teal);background:#e6f1f3}
+.pwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 12px;margin-bottom:4px}
+.progress{position:relative;background:#e3eaec;border-radius:999px;height:28px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,#9fd8c9,#5cc08f);transition:width .4s}
+.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--text);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;position:relative;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
+.mcard:hover:not(.locked){border-color:var(--teal)}
+.mcard .ic{font-size:2rem}
+.mcard h3{color:var(--teal);font-size:1.1rem;margin:6px 0}
+.mcard p{color:var(--muted);font-size:.95rem}
+.mcard.done{border-color:#22a06b}
+.mcard.done::after{content:"✓";position:absolute;top:10px;right:12px;background:#22a06b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mcard.locked{opacity:.55;cursor:not-allowed;border-style:dashed}
+.mcard.locked::after{content:"🔒";position:absolute;top:10px;right:12px}
+.mcard.vertiefung{background:#fff8ef;border-color:#f6c58d}
+a.mcard{text-decoration:none;color:inherit;display:block}
+.mcard.zusatz{border-style:dotted}
+.mcard.quiz{background:#f2f8f9}
+.view{display:none;background:#fff;border:2px solid var(--line);border-radius:12px;padding:22px}
+.view.on{display:block}
+.view h2{color:var(--teal);font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
+.view p{margin-bottom:10px}
+.view ul{margin:0 0 12px 22px}.view li{margin-bottom:6px}
+.tablewrap{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #c5d2d6;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e6eef0;color:var(--teal)}
+img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
+.merke{background:#fff4cc;border:2px solid #e9c862;border-radius:8px;padding:12px 14px;margin:12px 0}
+figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.85rem;color:var(--muted)}
+.erkl{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;padding:10px 14px;margin:14px 0}.erkl p{margin:6px 0}
+.erk{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;margin:14px 0;overflow:hidden}
+.erk-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:none;padding:11px 14px;font-family:inherit;font-size:1rem;font-weight:700;color:#1d5e8f;cursor:pointer;text-align:left}
+.erk-h:hover{background:#d9ebf7}
+.erk-h:focus-visible{outline:3px solid #2a7ab8;outline-offset:-3px}
+.erk-h .arr{flex:0 0 22px;transition:transform .2s}
+.erk-h[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.erk-b{padding:2px 14px 10px}
+.erk-b[hidden]{display:none}
+.erk-b p{margin:6px 0}
+.skizzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+.skizzen figure{margin:0;background:#fff;border:1px solid #b9d3e6;border-radius:8px;padding:8px;text-align:left}
+.skizzen figure svg{width:100%;height:auto;display:block}
+.skizzen figcaption{font-size:.88rem;color:var(--text);margin-top:4px}
+.check{margin-top:22px;background:#f1f6f7;border-radius:10px;padding:16px}
+.check h3{color:var(--teal);margin-bottom:12px}
+.q{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.q.ok{border-color:#22a06b;background:#effaf4}.q.no{border-color:#d9534f;background:#fdf0ef}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.opt:hover{background:#e6f1f3}.opt.sel{border-color:var(--teal);border-width:2px}
+.fb{display:none;margin-top:8px;padding:10px;border-radius:6px;font-size:.95rem}
+.fb.ok{display:block;background:#22a06b;color:#fff}.fb.no{display:block;background:#d9534f;color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b{padding:12px 20px;border-radius:8px;border:none;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+.b.p{background:var(--teal);color:#fff}.b.s{background:#7a8a90;color:#fff}.b.k{background:var(--orange);color:#1f2d33}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:8px;font-weight:600}
+.msg.on{display:block}.msg.warn{background:#fdecc8;color:#7a4b00}.msg.good{background:#d7f3e3;color:#11603a}
+.badge{display:none;margin-top:16px;background:linear-gradient(135deg,var(--teal),#22a06b);color:#fff;border-radius:12px;padding:22px;text-align:center}
+.badge.on{display:block}.badge .big{font-size:2.6rem}
+.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+.qintro{color:var(--muted);margin-bottom:14px}
+.qq{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.qq.ok{border-color:#22a06b;background:#effaf4}.qq.no{border-color:#d9534f;background:#fdf0ef}.qq.open{border-color:#e0a030;background:#fff8e8}
+.qq .qt{font-weight:700;margin-bottom:8px}
+.qq .qn{display:inline-block;min-width:2em;color:var(--teal)}
+.qopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.qopt::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border:2px solid #7a8a90;border-radius:50%;background:#fff}
+.qopt.sel{border-color:var(--teal);border-width:2px;background:#e6f1f3}
+.qopt.sel::before{border-color:var(--teal);background:radial-gradient(circle,var(--teal) 45%,#fff 50%)}
+.qopt:hover:not(:disabled){background:#e6f1f3}
+.qopt:disabled{cursor:default;opacity:.75}
+.qopt.sel.r{border-color:#22a06b;background:#d7f3e3;opacity:1}.qopt.sel.r::before{border-color:#22a06b;background:radial-gradient(circle,#22a06b 45%,#fff 50%)}
+.qopt.sel.w{border-color:#d9534f;background:#fbdcdb;opacity:1}.qopt.sel.w::before{border-color:#d9534f;background:radial-gradient(circle,#d9534f 45%,#fff 50%)}
+.ddrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid #e3eaec}
+.ddrow:first-of-type{border-top:none}
+.ddrow .dx{flex:1 1 260px}
+.ddrow select{flex:0 1 300px;max-width:100%;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.ddrow select.r{border-color:#22a06b;background:#d7f3e3;opacity:1;color:inherit}.ddrow select.w{border-color:#d9534f;background:#fbdcdb;opacity:1;color:inherit}
+.ddrow select.e{border-color:#e0a030;background:#fff8e8}
+.mark{font-weight:700;margin-left:4px}.mark.r{color:#11603a}.mark.w{color:#b52b27}
+.qstat{margin-top:8px;font-size:.92rem;font-weight:600}.qstat.ok{color:#11603a}.qstat.no{color:#b52b27}.qstat.open{color:#7a4b00}
+@media (max-width:600px){
+ body{font-size:16px}table{font-size:.88rem}th,td{padding:6px}.view{padding:14px}main{padding:14px 10px 30px}
+ .variant{margin-left:0;width:100%}
+ .ddrow select{flex:1 1 100%}.actions .b{flex:1 1 45%}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+ table.stack tr{border:1px solid #c5d2d6;border-radius:8px;margin-bottom:10px;background:#fff;overflow:hidden}
+ table.stack td{border:none;border-bottom:1px solid #e3eaec;padding:6px 10px}
+ table.stack td:last-child{border-bottom:none}
+ table.stack td::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.03em}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <img src="../../assets/logo_rednitz_anlagenbau.png" alt="Rednitz Anlagenbau GmbH">
+  <div><div class="t1">Wissensportal</div><div class="t2">Rednitz Anlagenbau GmbH · Ausbildungsabteilung</div></div>
+  <div class="variant">Sprache: <a data-f="fertigungsverfahren.html" href="fertigungsverfahren.html" class="on">Standard</a><a data-f="fertigungsverfahren_einfach.html" href="fertigungsverfahren_einfach.html" class="">Einfach</a></div>
+</div></div>
+<main>
+  <div class="back"><a href="index.html">← Übersicht Grundlagen der Metalltechnik</a></div>
+  <h1>Fertigungsverfahren</h1>
+  <p class="lead">Arbeiten Sie die beiden Module durch. Jedes Modul endet mit einem Verständnis-Check. Ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach können Sie die Quizzes bearbeiten. Oben rechts können Sie zwischen Standard und Einfach wechseln.</p>
+  <div class="tabs">
+    <button class="tab" id="tab-1" onclick="showArea(1)">Bereich 1: Module<small>Modul A und Modul B</small></button>
+    <button class="tab" id="tab-2" onclick="showArea(2)">Bereich 2: Quizzes<small>Zwei Quizzes zu Fertigungsverfahren</small></button>
+  </div>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">Bereich 1: 0 von 2 Modulen abgeschlossen</span></div></div>
+  <div id="overview">
+    <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">🏭</div><h3>A  Die sechs Hauptgruppen der Fertigungsverfahren</h3><p>Die sechs Hauptgruppen nach DIN 8580: von Urformen bis Stoffeigenschaft ändern.</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🔢</div><h3>B  Folgen für die Fertigung</h3><p>In welcher Reihenfolge wird gefertigt, damit nichts beschädigt wird? Dazu weitere Folgen für die Fertigung.</p></button><a class="mcard zusatz" href="fertigungsverfahren_uebersicht.html"><div class="ic">📚</div><h3>Zusatz: Alle Fertigungsverfahren im Überblick</h3><p>Für Interessierte: die ausführliche Übersicht mit allen Arten der Fertigung. Ohne Verständnis-Check.</p></a></div>
+    <div class="cards" id="cards-2"><button class="mcard quiz" id="card-Q1" onclick="openQuiz('Q1')"><div class="ic">🧩</div><h3>Quiz 1: Hauptgruppen – Grundlagen</h3><p>15 Fragen zu den sechs Hauptgruppen. Zum Einstieg.</p></button><button class="mcard quiz" id="card-Q2" onclick="openQuiz('Q2')"><div class="ic">🏆</div><h3>Quiz 2: Reihenfolge und Folgen – Praxis</h3><p>15 Fragen zur Reihenfolge und zu den Folgen für die Fertigung. Für Fortgeschrittene.</p></button></div>
+    <div class="msg" id="omsg"></div>
+    <div class="badge" id="badge"><div class="big">🏅</div><h2 id="badge-t"></h2><p id="badge-p"></p></div>
+  </div>
+  <div class="view" id="view"></div>
+</main>
+<div class="foot">Interne Schulungsunterlage der Ausbildungsabteilung · Rednitz Anlagenbau GmbH · Stand 11/2026</div>
+<template id="tpl-A"><p>Jedes Bauteil einer Maschine wird mit einem oder mehreren <strong>Fertigungsverfahren</strong> hergestellt. Nach DIN 8580 gibt es <strong>sechs Hauptgruppen</strong>. Sie unterscheiden sich darin, ob die <strong>Form</strong> des Werkstücks geschaffen, geändert oder beibehalten wird. Außerdem kommt es darauf an, was mit dem <strong>Zusammenhalt</strong> des Werkstoffs passiert, also damit, wie fest die Teilchen des Werkstoffs miteinander verbunden sind.</p><div class="tablewrap"><table class="stack"><thead><tr><th>Hauptgruppe</th><th>Form / Zusammenhalt</th><th>Was passiert?</th><th>Verfahren (Beispiele)</th></tr></thead><tbody><tr><td data-l="Hauptgruppe"><strong>1  Urformen</strong><br><img class="cellimg" src="../../assets/lf3/fv_giessen_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>geschaffen</strong><br>Zusammenhalt: <strong>geschaffen</strong></td><td data-l="Was passiert?">Aus einem <strong>formlosen</strong> Stoff (flüssiges Metall, Kunststoff, Metallpulver) entsteht ein festes Werkstück.</td><td data-l="Verfahren (Beispiele)"><strong>Gießen</strong>, Druckgießen, Spritzgießen, Schäumen, Sintern, Aufdampfen</td></tr><tr><td data-l="Hauptgruppe"><strong>2  Umformen</strong><br><img class="cellimg" src="../../assets/lf3/fv_abkanten_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>geändert</strong><br>Zusammenhalt: <strong>beibehalten</strong></td><td data-l="Was passiert?">Ein festes Werkstück wird durch <strong>Kräfte</strong> (Zug, Druck, Schub, Biegung) bleibend verformt. Es fällt kein Werkstoff weg.</td><td data-l="Verfahren (Beispiele)"><strong>Biegen</strong>, <strong>Abkanten</strong>, <strong>Wickeln</strong>, Walzen, Schmieden, Tiefziehen, Streckrichten</td></tr><tr><td data-l="Hauptgruppe"><strong>3  Trennen</strong><br><img class="cellimg" src="../../assets/lf3/fv_schleifen_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>geändert</strong><br>Zusammenhalt: <strong>verkleinert</strong></td><td data-l="Was passiert?">Werkstoff wird <strong>abgetrennt</strong>: durch Zerteilen, Spanen, Abtragen, Zerlegen oder Reinigen.</td><td data-l="Verfahren (Beispiele)"><strong>Sägen</strong>, <strong>Bohren</strong>, <strong>Drehen</strong>, <strong>Fräsen</strong>, <strong>Schleifen</strong>, <strong>Stoßen</strong>, <strong>Räumen</strong>, Abschneiden, Erodieren, Auseinanderschrauben, Strahlen</td></tr><tr><td data-l="Hauptgruppe"><strong>4  Fügen</strong><br><img class="cellimg" src="../../assets/lf3/fv_schweissen_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>geändert</strong><br>Zusammenhalt: <strong>vergrößert</strong></td><td data-l="Was passiert?">Werkstücke werden <strong>verbunden</strong>: durch Zusammenlegen, An- und Einpressen, Umformen oder Stoffverbinden.</td><td data-l="Verfahren (Beispiele)"><strong>Verschrauben</strong>, <strong>Klemmen</strong>, <strong>Vernieten</strong>, <strong>Schweißen</strong>, Einpressen (z. B. Lager), Falzen, Löten, Kleben</td></tr><tr><td data-l="Hauptgruppe"><strong>5  Beschichten</strong><br><img class="cellimg" src="../../assets/lf3/fv_verchromen_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>beibehalten</strong><br>Zusammenhalt: <strong>vergrößert</strong></td><td data-l="Was passiert?">Eine <strong>fest haftende Schicht</strong> wird aufgebracht: aus flüssigem, pulverigem, gasförmigem oder ionisiertem Zustand.</td><td data-l="Verfahren (Beispiele)"><strong>Lackieren</strong>, <strong>Pulverbeschichten</strong>, <strong>Verchromen</strong>, Verzinken (Galvanisieren), Anstreichen, Aufdampfen</td></tr><tr><td data-l="Hauptgruppe"><strong>6  Stoffeigenschaft ändern</strong><br><img class="cellimg" src="../../assets/lf3/fv_haerten_farbig.png" alt=""></td><td data-l="Form / Zusammenhalt">Form: <strong>beibehalten</strong><br>Zusammenhalt: beibehalten, verkleinert oder vergrößert</td><td data-l="Was passiert?">Die <strong>Eigenschaften</strong> des Werkstoffs ändern sich (z. B. Härte), indem Stoffteilchen umgelagert, ausgesondert oder eingebracht werden.</td><td data-l="Verfahren (Beispiele)"><strong>Härten</strong>, Anlassen, Vergüten, Glühen, Nitrieren, Aufkohlen</td></tr></tbody></table></div><div class="merke"><strong>MERKE:</strong> Ein Bauteil durchläuft meist <strong>mehrere Hauptgruppen</strong> nacheinander. Beispiel Zahnrad: Rohling <strong>gesägt</strong> und Zähne <strong>gefräst</strong> (Trennen) → <strong>gehärtet</strong> (Stoffeigenschaft ändern) → <strong>geschliffen</strong> (Trennen).</div><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p><strong>Teilchenmodell:</strong> Stellen Sie sich den Werkstoff wie viele kleine Kugeln vor, die sich gegenseitig festhalten. Ein dicker Strich zwischen zwei Kugeln bedeutet: Diese Teilchen halten zusammen. Die Skizzen zeigen links den Zustand <em>vorher</em> und rechts <em>nachher</em>.</p><div class="skizzen"><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hatu" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#222" stroke-width="1.4"><circle cx="41" cy="63" r="6" fill="#fff"/><circle cx="73" cy="58" r="6" fill="#fff"/><circle cx="16" cy="49" r="6" fill="#fff"/><circle cx="16" cy="75" r="6" fill="#fff"/><circle cx="57" cy="36" r="6" fill="#fff"/><circle cx="77" cy="83" r="6" fill="#fff"/><circle cx="58" cy="83" r="6" fill="#fff"/><circle cx="77" cy="35" r="6" fill="#fff"/></g><path d="M160 51L177 51M160 51L160 68M177 51L194 51M177 51L177 68M194 51L211 51M194 51L194 68M211 51L211 68M160 68L177 68M177 68L194 68M194 68L211 68" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="160" cy="51" r="6" fill="#fff"/><circle cx="177" cy="51" r="6" fill="#fff"/><circle cx="194" cy="51" r="6" fill="#fff"/><circle cx="211" cy="51" r="6" fill="#fff"/><circle cx="160" cy="68" r="6" fill="#fff"/><circle cx="177" cy="68" r="6" fill="#fff"/><circle cx="194" cy="68" r="6" fill="#fff"/><circle cx="211" cy="68" r="6" fill="#fff"/></g></svg><figcaption><strong>Urformen:</strong> Lose Teilchen (z. B. flüssiges Metall) werden zu einem festen Körper. Der Zusammenhalt entsteht.</figcaption></figure><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hatm" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 34L27 34M10 34L10 51M27 34L44 34M27 34L27 51M44 34L61 34M44 34L44 51M61 34L78 34M61 34L61 51M78 34L78 51M10 51L27 51M10 51L10 68M27 51L44 51M27 51L27 68M44 51L61 51M44 51L44 68M61 51L78 51M61 51L61 68M78 51L78 68M10 68L27 68M10 68L10 85M27 68L44 68M27 68L27 85M44 68L61 68M44 68L44 85M61 68L78 68M61 68L61 85M78 68L78 85M10 85L27 85M27 85L44 85M44 85L61 85M61 85L78 85" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="10" cy="34" r="6" fill="#fff"/><circle cx="27" cy="34" r="6" fill="#fff"/><circle cx="44" cy="34" r="6" fill="#fff"/><circle cx="61" cy="34" r="6" fill="#fff"/><circle cx="78" cy="34" r="6" fill="#fff"/><circle cx="10" cy="51" r="6" fill="#fff"/><circle cx="27" cy="51" r="6" fill="#fff"/><circle cx="44" cy="51" r="6" fill="#fff"/><circle cx="61" cy="51" r="6" fill="#fff"/><circle cx="78" cy="51" r="6" fill="#fff"/><circle cx="10" cy="68" r="6" fill="#fff"/><circle cx="27" cy="68" r="6" fill="#fff"/><circle cx="44" cy="68" r="6" fill="#fff"/><circle cx="61" cy="68" r="6" fill="#fff"/><circle cx="78" cy="68" r="6" fill="#fff"/><circle cx="10" cy="85" r="6" fill="#fff"/><circle cx="27" cy="85" r="6" fill="#fff"/><circle cx="44" cy="85" r="6" fill="#fff"/><circle cx="61" cy="85" r="6" fill="#fff"/><circle cx="78" cy="85" r="6" fill="#fff"/></g><path d="M170 34L187 34M170 34L164 51M187 34L204 34M187 34L181 51M204 34L221 34M204 34L198 51M221 34L238 34M221 34L215 51M238 34L232 51M164 51L181 51M164 51L158 68M181 51L198 51M181 51L175 68M198 51L215 51M198 51L192 68M215 51L232 51M215 51L209 68M232 51L226 68M158 68L175 68M158 68L152 85M175 68L192 68M175 68L169 85M192 68L209 68M192 68L186 85M209 68L226 68M209 68L203 85M226 68L220 85M152 85L169 85M169 85L186 85M186 85L203 85M203 85L220 85" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="170" cy="34" r="6" fill="#fff"/><circle cx="187" cy="34" r="6" fill="#fff"/><circle cx="204" cy="34" r="6" fill="#fff"/><circle cx="221" cy="34" r="6" fill="#fff"/><circle cx="238" cy="34" r="6" fill="#fff"/><circle cx="164" cy="51" r="6" fill="#fff"/><circle cx="181" cy="51" r="6" fill="#fff"/><circle cx="198" cy="51" r="6" fill="#fff"/><circle cx="215" cy="51" r="6" fill="#fff"/><circle cx="232" cy="51" r="6" fill="#fff"/><circle cx="158" cy="68" r="6" fill="#fff"/><circle cx="175" cy="68" r="6" fill="#fff"/><circle cx="192" cy="68" r="6" fill="#fff"/><circle cx="209" cy="68" r="6" fill="#fff"/><circle cx="226" cy="68" r="6" fill="#fff"/><circle cx="152" cy="85" r="6" fill="#fff"/><circle cx="169" cy="85" r="6" fill="#fff"/><circle cx="186" cy="85" r="6" fill="#fff"/><circle cx="203" cy="85" r="6" fill="#fff"/><circle cx="220" cy="85" r="6" fill="#fff"/></g></svg><figcaption><strong>Umformen:</strong> Die Teilchen verschieben sich, bleiben aber miteinander verbunden. Der Zusammenhalt bleibt erhalten.</figcaption></figure><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hatt" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 34L27 34M10 34L10 51M27 34L44 34M27 34L27 51M44 34L61 34M44 34L44 51M61 34L78 34M61 34L61 51M78 34L78 51M10 51L27 51M10 51L10 68M27 51L44 51M27 51L27 68M44 51L61 51M44 51L44 68M61 51L78 51M61 51L61 68M78 51L78 68M10 68L27 68M10 68L10 85M27 68L44 68M27 68L27 85M44 68L61 68M44 68L44 85M61 68L78 68M61 68L61 85M78 68L78 85M10 85L27 85M27 85L44 85M44 85L61 85M61 85L78 85" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="10" cy="34" r="6" fill="#fff"/><circle cx="27" cy="34" r="6" fill="#fff"/><circle cx="44" cy="34" r="6" fill="#fff"/><circle cx="61" cy="34" r="6" fill="#fff"/><circle cx="78" cy="34" r="6" fill="#fff"/><circle cx="10" cy="51" r="6" fill="#fff"/><circle cx="27" cy="51" r="6" fill="#fff"/><circle cx="44" cy="51" r="6" fill="#fff"/><circle cx="61" cy="51" r="6" fill="#fff"/><circle cx="78" cy="51" r="6" fill="#fff"/><circle cx="10" cy="68" r="6" fill="#fff"/><circle cx="27" cy="68" r="6" fill="#fff"/><circle cx="44" cy="68" r="6" fill="#fff"/><circle cx="61" cy="68" r="6" fill="#fff"/><circle cx="78" cy="68" r="6" fill="#fff"/><circle cx="10" cy="85" r="6" fill="#fff"/><circle cx="27" cy="85" r="6" fill="#fff"/><circle cx="44" cy="85" r="6" fill="#fff"/><circle cx="61" cy="85" r="6" fill="#fff"/><circle cx="78" cy="85" r="6" fill="#fff"/></g><path d="M154 34L171 34M154 34L154 51M171 34L188 34M171 34L171 51M188 34L188 51M154 51L171 51M154 51L154 68M171 51L188 51M171 51L171 68M188 51L205 51M188 51L188 68M205 51L205 68M154 68L171 68M154 68L154 85M171 68L188 68M171 68L171 85M188 68L205 68M188 68L188 85M205 68L222 68M205 68L205 85M222 68L222 85M154 85L171 85M171 85L188 85M188 85L205 85M205 85L222 85" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="154" cy="34" r="6" fill="#fff"/><circle cx="171" cy="34" r="6" fill="#fff"/><circle cx="188" cy="34" r="6" fill="#fff"/><circle cx="154" cy="51" r="6" fill="#fff"/><circle cx="171" cy="51" r="6" fill="#fff"/><circle cx="188" cy="51" r="6" fill="#fff"/><circle cx="205" cy="51" r="6" fill="#fff"/><circle cx="154" cy="68" r="6" fill="#fff"/><circle cx="171" cy="68" r="6" fill="#fff"/><circle cx="188" cy="68" r="6" fill="#fff"/><circle cx="205" cy="68" r="6" fill="#fff"/><circle cx="222" cy="68" r="6" fill="#fff"/><circle cx="154" cy="85" r="6" fill="#fff"/><circle cx="171" cy="85" r="6" fill="#fff"/><circle cx="188" cy="85" r="6" fill="#fff"/><circle cx="205" cy="85" r="6" fill="#fff"/><circle cx="222" cy="85" r="6" fill="#fff"/><circle cx="234" cy="17" r="6" fill="#666"/><circle cx="215" cy="12" r="6" fill="#666"/><circle cx="242" cy="45" r="6" fill="#666"/></g></svg><figcaption><strong>Trennen:</strong> Teilchen werden abgetrennt (dunkelgrau: Späne). Der Zusammenhalt wird kleiner.</figcaption></figure><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hatf" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 38L27 38M10 38L10 55M27 38L27 55M10 55L27 55M10 55L10 72M27 55L27 72M10 72L27 72M10 72L10 89M27 72L27 89M10 89L27 89M66 38L83 38M66 38L66 55M83 38L83 55M66 55L83 55M66 55L66 72M83 55L83 72M66 72L83 72M66 72L66 89M83 72L83 89M66 89L83 89" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="10" cy="38" r="6" fill="#fff"/><circle cx="27" cy="38" r="6" fill="#fff"/><circle cx="10" cy="55" r="6" fill="#fff"/><circle cx="27" cy="55" r="6" fill="#fff"/><circle cx="10" cy="72" r="6" fill="#fff"/><circle cx="27" cy="72" r="6" fill="#fff"/><circle cx="10" cy="89" r="6" fill="#fff"/><circle cx="27" cy="89" r="6" fill="#fff"/><circle cx="66" cy="38" r="6" fill="#d4d4d4"/><circle cx="83" cy="38" r="6" fill="#d4d4d4"/><circle cx="66" cy="55" r="6" fill="#d4d4d4"/><circle cx="83" cy="55" r="6" fill="#d4d4d4"/><circle cx="66" cy="72" r="6" fill="#d4d4d4"/><circle cx="83" cy="72" r="6" fill="#d4d4d4"/><circle cx="66" cy="89" r="6" fill="#d4d4d4"/><circle cx="83" cy="89" r="6" fill="#d4d4d4"/></g><path d="M160 38L177 38M160 38L160 55M177 38L177 55M177 38L194 38M160 55L177 55M160 55L160 72M177 55L177 72M177 55L194 55M160 72L177 72M160 72L160 89M177 72L177 89M177 72L194 72M160 89L177 89M177 89L194 89M194 38L211 38M194 38L194 55M211 38L211 55M194 55L211 55M194 55L194 72M211 55L211 72M194 72L211 72M194 72L194 89M211 72L211 89M194 89L211 89" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="160" cy="38" r="6" fill="#fff"/><circle cx="177" cy="38" r="6" fill="#fff"/><circle cx="160" cy="55" r="6" fill="#fff"/><circle cx="177" cy="55" r="6" fill="#fff"/><circle cx="160" cy="72" r="6" fill="#fff"/><circle cx="177" cy="72" r="6" fill="#fff"/><circle cx="160" cy="89" r="6" fill="#fff"/><circle cx="177" cy="89" r="6" fill="#fff"/><circle cx="194" cy="38" r="6" fill="#d4d4d4"/><circle cx="211" cy="38" r="6" fill="#d4d4d4"/><circle cx="194" cy="55" r="6" fill="#d4d4d4"/><circle cx="211" cy="55" r="6" fill="#d4d4d4"/><circle cx="194" cy="72" r="6" fill="#d4d4d4"/><circle cx="211" cy="72" r="6" fill="#d4d4d4"/><circle cx="194" cy="89" r="6" fill="#d4d4d4"/><circle cx="211" cy="89" r="6" fill="#d4d4d4"/></g></svg><figcaption><strong>Fügen:</strong> Zwei Teile (weiß und hellgrau) werden zu einem verbunden. Der Zusammenhalt wird größer.</figcaption></figure><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hatb" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 51L27 51M10 51L10 68M27 51L44 51M27 51L27 68M44 51L61 51M44 51L44 68M61 51L78 51M61 51L61 68M78 51L78 68M10 68L27 68M10 68L10 85M27 68L44 68M27 68L27 85M44 68L61 68M44 68L44 85M61 68L78 68M61 68L61 85M78 68L78 85M10 85L27 85M27 85L44 85M44 85L61 85M61 85L78 85" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="10" cy="51" r="6" fill="#fff"/><circle cx="27" cy="51" r="6" fill="#fff"/><circle cx="44" cy="51" r="6" fill="#fff"/><circle cx="61" cy="51" r="6" fill="#fff"/><circle cx="78" cy="51" r="6" fill="#fff"/><circle cx="10" cy="68" r="6" fill="#fff"/><circle cx="27" cy="68" r="6" fill="#fff"/><circle cx="44" cy="68" r="6" fill="#fff"/><circle cx="61" cy="68" r="6" fill="#fff"/><circle cx="78" cy="68" r="6" fill="#fff"/><circle cx="10" cy="85" r="6" fill="#fff"/><circle cx="27" cy="85" r="6" fill="#fff"/><circle cx="44" cy="85" r="6" fill="#fff"/><circle cx="61" cy="85" r="6" fill="#fff"/><circle cx="78" cy="85" r="6" fill="#fff"/></g><path d="M160 51L177 51M160 51L160 68M160 51L160 34M177 51L194 51M177 51L177 68M177 51L177 34M194 51L211 51M194 51L194 68M194 51L194 34M211 51L228 51M211 51L211 68M211 51L211 34M228 51L228 68M228 51L228 34M160 68L177 68M160 68L160 85M177 68L194 68M177 68L177 85M194 68L211 68M194 68L194 85M211 68L228 68M211 68L211 85M228 68L228 85M160 85L177 85M177 85L194 85M194 85L211 85M211 85L228 85M160 34L177 34M177 34L194 34M194 34L211 34M211 34L228 34" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="160" cy="51" r="6" fill="#fff"/><circle cx="177" cy="51" r="6" fill="#fff"/><circle cx="194" cy="51" r="6" fill="#fff"/><circle cx="211" cy="51" r="6" fill="#fff"/><circle cx="228" cy="51" r="6" fill="#fff"/><circle cx="160" cy="68" r="6" fill="#fff"/><circle cx="177" cy="68" r="6" fill="#fff"/><circle cx="194" cy="68" r="6" fill="#fff"/><circle cx="211" cy="68" r="6" fill="#fff"/><circle cx="228" cy="68" r="6" fill="#fff"/><circle cx="160" cy="85" r="6" fill="#fff"/><circle cx="177" cy="85" r="6" fill="#fff"/><circle cx="194" cy="85" r="6" fill="#fff"/><circle cx="211" cy="85" r="6" fill="#fff"/><circle cx="228" cy="85" r="6" fill="#fff"/><circle cx="160" cy="34" r="6" fill="url(#hatb)"/><circle cx="177" cy="34" r="6" fill="url(#hatb)"/><circle cx="194" cy="34" r="6" fill="url(#hatb)"/><circle cx="211" cy="34" r="6" fill="url(#hatb)"/><circle cx="228" cy="34" r="6" fill="url(#hatb)"/></g></svg><figcaption><strong>Beschichten:</strong> Außen kommt eine Schicht dazu (schraffiert). Die Form bleibt gleich.</figcaption></figure><figure><svg viewBox="0 0 290 112" role="img" aria-label="Skizze Teilchenmodell"><defs><pattern id="hats" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#222" stroke-width="2"/></pattern></defs><text x="10" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">vorher</text><text x="160" y="14" font-size="11" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">nachher</text><path d="M106 62 H140" stroke="#222" stroke-width="3" fill="none"/><path d="M133 55 L142 62 L133 69" stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 34L27 34M10 34L10 51M27 34L44 34M27 34L27 51M44 34L61 34M44 34L44 51M61 34L78 34M61 34L61 51M78 34L78 51M10 51L10 68M10 51L27 51M78 51L78 68M78 51L61 51M10 68L10 85M10 68L27 68M78 68L78 85M78 68L61 68M10 85L27 85M27 85L44 85M27 85L27 68M44 85L61 85M44 85L44 68M61 85L78 85M61 85L61 68M27 51L44 51M27 51L27 68M44 51L61 51M44 51L44 68M61 51L61 68M27 68L44 68M44 68L61 68" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="10" cy="34" r="6" fill="#fff"/><circle cx="27" cy="34" r="6" fill="#fff"/><circle cx="44" cy="34" r="6" fill="#fff"/><circle cx="61" cy="34" r="6" fill="#fff"/><circle cx="78" cy="34" r="6" fill="#fff"/><circle cx="10" cy="51" r="6" fill="#fff"/><circle cx="78" cy="51" r="6" fill="#fff"/><circle cx="10" cy="68" r="6" fill="#fff"/><circle cx="78" cy="68" r="6" fill="#fff"/><circle cx="10" cy="85" r="6" fill="#fff"/><circle cx="27" cy="85" r="6" fill="#fff"/><circle cx="44" cy="85" r="6" fill="#fff"/><circle cx="61" cy="85" r="6" fill="#fff"/><circle cx="78" cy="85" r="6" fill="#fff"/><circle cx="27" cy="51" r="6" fill="#c8c8c8"/><circle cx="44" cy="51" r="6" fill="#c8c8c8"/><circle cx="61" cy="51" r="6" fill="#c8c8c8"/><circle cx="27" cy="68" r="6" fill="#c8c8c8"/><circle cx="44" cy="68" r="6" fill="#c8c8c8"/><circle cx="61" cy="68" r="6" fill="#c8c8c8"/></g><path d="M160 34L177 34M160 34L160 51M177 34L194 34M177 34L177 51M194 34L211 34M194 34L194 51M211 34L228 34M211 34L211 51M228 34L228 51M160 51L160 68M160 51L177 51M228 51L228 68M228 51L211 51M228 51L220 68M160 68L160 85M228 68L228 85M228 68L220 68M160 85L177 85M177 85L194 85M177 85L186 68M194 85L211 85M194 85L186 68M194 85L202 68M211 85L228 85M211 85L202 68M211 85L220 68M228 85L220 68M177 51L194 51M177 51L186 68M194 51L211 51M194 51L186 68M194 51L202 68M211 51L202 68M211 51L220 68M186 68L202 68M202 68L220 68" stroke="#222" stroke-width="3.2" fill="none"/><g stroke="#222" stroke-width="1.4"><circle cx="160" cy="34" r="6" fill="#fff"/><circle cx="177" cy="34" r="6" fill="#fff"/><circle cx="194" cy="34" r="6" fill="#fff"/><circle cx="211" cy="34" r="6" fill="#fff"/><circle cx="228" cy="34" r="6" fill="#fff"/><circle cx="160" cy="51" r="6" fill="#fff"/><circle cx="228" cy="51" r="6" fill="#fff"/><circle cx="160" cy="68" r="6" fill="#fff"/><circle cx="228" cy="68" r="6" fill="#fff"/><circle cx="160" cy="85" r="6" fill="#fff"/><circle cx="177" cy="85" r="6" fill="#fff"/><circle cx="194" cy="85" r="6" fill="#fff"/><circle cx="211" cy="85" r="6" fill="#fff"/><circle cx="228" cy="85" r="6" fill="#fff"/><circle cx="177" cy="51" r="6" fill="#c8c8c8"/><circle cx="194" cy="51" r="6" fill="#c8c8c8"/><circle cx="211" cy="51" r="6" fill="#c8c8c8"/><circle cx="186" cy="68" r="6" fill="#c8c8c8"/><circle cx="202" cy="68" r="6" fill="#c8c8c8"/><circle cx="220" cy="68" r="6" fill="#c8c8c8"/></g></svg><figcaption><strong>Stoffeigenschaft ändern:</strong> Die Teilchen im Inneren (hellgrau) ordnen sich anders an. Von außen sieht man fast nichts.</figcaption></figure></div><p><strong>Tipp:</strong> Schauen Sie immer zuerst auf die <strong>Form</strong>: Wird sie geschaffen, geändert oder bleibt sie gleich? Dann auf den <strong>Zusammenhalt</strong>: Kommt Werkstoff weg, kommt etwas dazu oder bleibt alles?</p></div></div></template>
+<template id="tpl-B"><p>Ein Bauteil durchläuft meist <strong>mehrere Fertigungsschritte</strong>. Ein späterer Schritt darf einen früheren <strong>nicht beschädigen</strong>. Darum ist die Reihenfolge wichtig.</p><div class="merke"><strong>FAUSTREGEL</strong><br>Für einzelne Bauteile: Zuerst <strong>Form schaffen</strong>, dann <strong>Form ändern</strong>, zuletzt <strong>Form beibehalten</strong>. Ausnahmen: siehe Tabelle.<br><small>Die Form steht in der Spalte „Form / Zusammenhalt“ in Modul A.</small></div><h3 class="sub">Reihenfolge</h3><p><small>Lesen Sie die Tabelle von oben nach unten.</small></p><div class="tablewrap"><table class="stack"><thead><tr><th>Hauptgruppe</th><th>Fertigungsverfahren</th><th>Wann?</th><th>Warum?</th></tr></thead><tbody><tr><td data-l="Hauptgruppe"><strong>Urformen</strong></td><td data-l="Fertigungsverfahren">Gießen</td><td data-l="Wann?">ganz am Anfang</td><td data-l="Warum?">Erst dabei entsteht das Werkstück (Rohteil).</td></tr><tr><td data-l="Hauptgruppe"><strong>Umformen</strong></td><td data-l="Fertigungsverfahren">Biegen, Abkanten</td><td data-l="Wann?">vor dem Beschichten und Härten</td><td data-l="Warum?">Die Schicht würde reißen; gehärteter Stahl lässt sich kaum umformen.</td></tr><tr><td data-l="Hauptgruppe"><strong>Trennen</strong></td><td data-l="Fertigungsverfahren">Sägen, Drehen, Bohren, Fräsen</td><td data-l="Wann?">vor dem Härten und Beschichten</td><td data-l="Warum?">Gehärteter Stahl lässt sich kaum zerspanen.</td></tr><tr><td data-l="Hauptgruppe"><strong>Fügen</strong></td><td data-l="Fertigungsverfahren">Schweißen, Löten</td><td data-l="Wann?">vor dem Beschichten</td><td data-l="Warum?">Die Hitze verbrennt die Schicht; verzinkte Teile nicht mehr schweißen oder löten (giftige Zinkdämpfe).</td></tr><tr><td data-l="Hauptgruppe"><strong>Stoffeigenschaft ändern</strong></td><td data-l="Fertigungsverfahren">Härten</td><td data-l="Wann?">nach dem Drehen und Bohren</td><td data-l="Warum?">Das Teil kann sich beim Härten verziehen.</td></tr><tr><td data-l="Hauptgruppe"><strong>Beschichten</strong></td><td data-l="Fertigungsverfahren">Pulverbeschichten, Lackieren, Verzinken</td><td data-l="Wann?">nach dem Schweißen und Löten</td><td data-l="Warum?">Sonst verbrennt die Schicht.</td></tr><tr><td data-l="Hauptgruppe"><strong>Trennen</strong></td><td data-l="Fertigungsverfahren">Schleifen</td><td data-l="Wann?">nach dem Härten</td><td data-l="Warum?">Macht das verzogene Teil wieder maßgenau.</td></tr><tr><td data-l="Hauptgruppe"><strong>Fügen</strong></td><td data-l="Fertigungsverfahren">Schrauben, Nieten, Kleben</td><td data-l="Wann?">nach dem Beschichten</td><td data-l="Warum?">Kalte Verfahren, die Schicht bleibt heil; Kleber und Gummi würden im Einbrennofen (etwa 200 °C) zerstört.</td></tr></tbody></table></div><p><small>Trennen und Fügen stehen zweimal in der Tabelle: einmal vor und einmal nach dem Härten bzw. Beschichten.</small></p><h3 class="sub">Weitere Folgen für die Fertigung</h3><ul><li><strong>Urformen:</strong> Bearbeitungszugabe; die Form ist um das <strong>Schwindmaß</strong> größer.</li><li><strong>Umformen:</strong> Zuschnittlänge = <strong>gestreckte Länge</strong>.</li><li><strong>Trennen:</strong> Rohmaterial mit <strong>Aufmaß</strong> bestellen.</li><li><strong>Fügen:</strong> Aus Einzelteilen wird eine <strong>Baugruppe</strong>, die als Ganzes weiterbearbeitet wird.</li><li><strong>Beschichten:</strong> Die Maße wachsen um die <strong>Schichtdicke</strong>; Gewinde und Gleitflächen abdecken.</li><li><strong>Stoffeigenschaft ändern:</strong> <strong>Härteverzug</strong>; danach nur noch Schleifen.</li></ul><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p><strong>Beispiel Fahrradrahmen:</strong> Der Rahmen ist schon lackiert. Jetzt soll noch ein Halter angeschweißt werden. Die Hitze verbrennt den Lack an der Schweißstelle. Der Rahmen muss ein <strong>zweites Mal zum Lackierer</strong>. Das kostet doppelt Zeit und Geld.</p><p><strong>So prüfen Sie jeden Schritt:</strong></p><ul><li>Wird es <strong>heiß</strong>? (Schweißen, Löten, Härten, Einbrennen)</li><li>Wird <strong>umgeformt</strong> oder <strong>zerspant</strong>? (Biegen, Drehen, Bohren, Fräsen)</li><li>Würde dieser Schritt etwas <strong>beschädigen, das schon fertig ist</strong>?</li></ul><p>Lautet die Antwort bei der dritten Frage „ja“, muss der Schritt früher kommen.</p></div></div></template>
+
+<script>
+const CFG = {"sk": "lf3_fert", "order": ["A", "B"], "qorder": ["Q1", "Q2"], "basic": ["A", "B"], "vert": null, "lock": {}, "lockText": "", "qintro": "Beantworten Sie alle 15 Fragen. Klicken Sie danach ganz unten auf <strong>Prüfen</strong>. Mit <strong>Korrigieren</strong> werden nur die falschen Antworten entfernt und Sie können diese Fragen neu beantworten."};
+const MODS = {"A": {"title": "A  Die sechs Hauptgruppen der Fertigungsverfahren", "quiz": [{"t": "mc", "q": "Ein Kollege fräst eine Nut in eine Welle. Zu welcher Hauptgruppe gehört das Fräsen?", "o": ["Umformen", "Trennen", "Fügen", "Urformen"], "c": 1, "h": "Beim Fräsen entstehen Späne.", "e": "Beim Fräsen wird Werkstoff abgetrennt. Das Fräsen gehört zum Trennen."}, {"t": "mc", "q": "Ein Blech wird an der Abkantbank zu einem Winkel gebogen. Was passiert mit dem Zusammenhalt des Werkstoffs?", "o": ["Er bleibt erhalten.", "Er wird geschaffen.", "Er wird verkleinert.", "Er wird vergrößert."], "c": 0, "h": "Beim Abkanten fällt kein Werkstoff weg und es kommt nichts dazu.", "e": "Abkanten ist Umformen. Der Zusammenhalt bleibt erhalten."}, {"t": "mc", "q": "Ein Zahnrad wird nach dem Fräsen gehärtet. Zu welcher Hauptgruppe gehört das Härten?", "o": ["Beschichten", "Trennen", "Umformen", "Stoffeigenschaft ändern"], "c": 3, "h": "Beim Härten bleibt die Form gleich. Es kommt keine Schicht dazu.", "e": "Härten ändert die Eigenschaft des Werkstoffs. Es gehört zu Stoffeigenschaft ändern."}, {"t": "mc", "q": "Eine Welle wird verzinkt. Was passiert dabei mit der Form der Welle?", "o": ["Sie wird geschaffen.", "Sie wird geändert.", "Sie wird beibehalten."], "c": 2, "h": "Beim Verzinken kommt nur eine dünne Schicht auf die Oberfläche.", "e": "Verzinken ist Beschichten. Die Form der Welle wird beibehalten."}]}, "B": {"title": "B  Folgen für die Fertigung", "quiz": [{"t": "mc", "q": "Ein Haltewinkel wird gebogen und pulverbeschichtet. Wann wird gebogen?", "o": ["nach dem Pulverbeschichten", "vor dem Pulverbeschichten", "während des Pulverbeschichtens", "Die Reihenfolge ist egal."], "c": 1, "h": "Was passiert mit einer Schicht, wenn das Teil danach gebogen wird?", "e": "Biegen kommt vor dem Beschichten. Sonst würde die Schicht beim Umformen reißen."}, {"t": "mc", "q": "Eine Schaltschranktür ist schon lackiert. Daran soll noch ein Griff befestigt werden. Welche Verfahren sind jetzt noch geeignet?", "o": ["Schweißen und Löten", "nur Löten", "Alle Verfahren sind gleich gut geeignet.", "Schrauben, Nieten oder Kleben"], "c": 3, "h": "Welche Verfahren machen das Teil heiß?", "e": "Nach dem Lackieren sind nur kalte Fügeverfahren geeignet. Schweißen und Löten würden den Lack verbrennen."}, {"t": "mc", "q": "Eine Welle soll gebohrt und gehärtet werden. Warum bohrt man nicht erst nach dem Härten?", "o": ["Gehärteter Stahl lässt sich kaum noch zerspanen.", "Gehärteter Stahl ist zu weich zum Bohren.", "Beim Bohren würde die Welle wieder weich.", "Härten funktioniert nur bei Teilen ohne Bohrung."], "c": 0, "h": "Lesen Sie in der Tabelle die Zeile „Trennen“.", "e": "Gehärteter Stahl lässt sich kaum zerspanen. Darum werden Drehen und Bohren vor dem Härten erledigt."}]}};
+const QUIZ = {"Q1": {"title": "Quiz 1: Hauptgruppen – Grundlagen", "name": "Quiz 1", "qs": [{"t": "mc", "q": "Wie viele Hauptgruppen der Fertigungsverfahren gibt es nach DIN 8580?", "o": ["vier", "fünf", "sechs", "acht"], "c": 2}, {"t": "dd", "q": "Ordnen Sie jedem Verfahren die passende Hauptgruppe zu.", "r": [{"x": "Gießen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 0}, {"x": "Biegen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 1}, {"x": "Bohren", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 2}, {"x": "Löten", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 3}], "h": "", "e": ""}, {"t": "mc", "q": "Bei welcher Hauptgruppe entsteht aus einem formlosen Stoff ein festes Werkstück?", "o": ["Fügen", "Umformen", "Beschichten", "Urformen"], "c": 3}, {"t": "dd", "q": "Vervollständigen Sie den Satz.", "r": [{"x": "Beim Umformen wird die Form ___", "o": ["geschaffen.", "geändert.", "beibehalten."], "c": 1}, {"x": "und der Zusammenhalt wird ___", "o": ["geschaffen.", "beibehalten.", "verkleinert.", "vergrößert."], "c": 1}], "h": "", "e": ""}, {"t": "mc", "q": "Was passiert beim Trennen mit dem Zusammenhalt des Werkstoffs?", "o": ["Er wird geschaffen.", "Er wird verkleinert.", "Er bleibt erhalten.", "Er wird vergrößert."], "c": 1}, {"t": "mc", "q": "Welches Verfahren gehört zur Hauptgruppe Beschichten?", "o": ["Lackieren", "Glühen", "Sägen", "Schmieden"], "c": 0}, {"t": "mc", "q": "Welches Verfahren gehört zur Hauptgruppe „Stoffeigenschaft ändern“?", "o": ["Räumen", "Nitrieren", "Walzen", "Kleben"], "c": 1}, {"t": "mc", "q": "Welches Verfahren gehört NICHT zum Trennen?", "o": ["Strahlen", "Erodieren", "Tiefziehen", "Stoßen"], "c": 2}, {"t": "mc", "q": "Ein Lieferant presst Metallpulver in eine Form und erhitzt es. So entstehen kleine Zahnräder (Sintern). Zu welcher Hauptgruppe gehört das?", "o": ["Stoffeigenschaft ändern", "Umformen", "Urformen", "Fügen"], "c": 2}, {"t": "mc", "q": "Selin sagt: „Beim Tiefziehen eines Blechnapfs fällt Werkstoff weg.“ Was stimmt?", "o": ["Ja. Tiefziehen ist Trennen, es entstehen Späne.", "Nein. Tiefziehen ist Urformen, die Form wird geschaffen.", "Ja. Beim Tiefziehen wird der Zusammenhalt verkleinert.", "Nein. Tiefziehen ist Umformen, der Zusammenhalt bleibt."], "c": 3}, {"t": "mc", "q": "Ein Schaltschrank wird lackiert. Welche Aussage stimmt?", "o": ["Die Form wird geändert, der Zusammenhalt bleibt.", "Die Form wird geschaffen, der Zusammenhalt auch.", "Die Form bleibt, der Zusammenhalt wird verkleinert.", "Die Form bleibt, der Zusammenhalt wird vergrößert."], "c": 3}, {"t": "mc", "q": "Jonas Wagner baut einen defekten Motor auseinander und schraubt dazu den Deckel ab. Zu welcher Hauptgruppe gehört das Auseinanderschrauben?", "o": ["Trennen", "Fügen", "Urformen", "Umformen"], "c": 0}, {"t": "mc", "q": "Ein Lieferant stellt Pumpengehäuse aus flüssigem Gusseisen her. Was passiert dabei mit Form und Zusammenhalt?", "o": ["Form geändert, Zusammenhalt beibehalten", "Form geändert, Zusammenhalt verkleinert", "Form geschaffen, Zusammenhalt geschaffen", "Form beibehalten, Zusammenhalt vergrößert"], "c": 2}, {"t": "dd", "q": "Für eine Förderanlage wird ein Halter gefertigt. Ordnen Sie jedem Schritt die Hauptgruppe zu.", "r": [{"x": "Blechstreifen von der Tafel abschneiden", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 2}, {"x": "Streifen zu einem Winkel biegen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 1}, {"x": "Winkel an eine Grundplatte schweißen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 3}, {"x": "Halter pulverbeschichten", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 4}], "h": "", "e": ""}, {"t": "mc", "q": "Bei welchem Paar gehören beide Verfahren zur gleichen Hauptgruppe?", "o": ["Schmieden und Streckrichten", "Lackieren und Fräsen", "Sägen und Gießen", "Kleben und Glühen"], "c": 0}]}, "Q2": {"title": "Quiz 2: Reihenfolge und Folgen – Praxis", "name": "Quiz 2", "qs": [{"t": "dd", "q": "Ein Gehäuse aus Stahlblech wird beschichtet. Wann wird jeder Arbeitsgang ausgeführt?", "r": [{"x": "Schweißen", "o": ["vor dem Beschichten", "nach dem Beschichten"], "c": 0}, {"x": "Nieten", "o": ["vor dem Beschichten", "nach dem Beschichten"], "c": 1}, {"x": "Löten", "o": ["vor dem Beschichten", "nach dem Beschichten"], "c": 0}, {"x": "Sägen", "o": ["vor dem Beschichten", "nach dem Beschichten"], "c": 0}, {"x": "Kleben", "o": ["vor dem Beschichten", "nach dem Beschichten"], "c": 1}], "h": "", "e": ""}, {"t": "mc", "q": "Tim schlägt vor: „Wir lackieren die Blende zuerst und kanten sie danach ab.“ Was ist dazu richtig?", "o": ["Richtig, so ist die Blende von Anfang an geschützt.", "Egal, die Reihenfolge spielt keine Rolle.", "Falsch, der Lack würde beim Kanten reißen.", "Falsch, ohne Lack lässt sich das Blech nicht kanten."], "c": 2}, {"t": "mc", "q": "Lea soll an ein lackiertes Gehäuse nachträglich einen Kabelhalter anbringen. Welches Verfahren ist NICHT geeignet?", "o": ["Anschweißen", "Anschrauben", "Ankleben", "Annieten"], "c": 0}, {"t": "mc", "q": "Murat Arslan sägt, dreht und bohrt ein Zahnrad und härtet es dann. Danach ist es leicht verzogen. Wie wird es wieder maßgenau?", "o": ["durch erneutes Gießen", "durch Lackieren", "durch Verzinken", "durch Schleifen"], "c": 3}, {"t": "mc", "q": "Was kann mit einem Bauteil beim Härten passieren?", "o": ["Es wird durch die Härteschicht dicker.", "Es kann sich verziehen.", "Es wird automatisch beschichtet.", "Es wird weicher."], "c": 1}, {"t": "mc", "q": "Sandra Keller sieht, dass ein verzinkter Winkel geschweißt werden soll. Was ist neben der zerstörten Schicht besonders gefährlich?", "o": ["Das Zink verdampft. Die Dämpfe sind giftig.", "Die Schweißnaht wird zu hart und bricht.", "Der Winkel rostet danach sofort durch.", "Das Zink macht den Winkel magnetisch."], "c": 0}, {"t": "mc", "q": "Ein Kunststoff-Typenschild soll auf ein pulverbeschichtetes Gehäuse geklebt werden. Wann wird das Schild geklebt?", "o": ["vor dem Pulverbeschichten", "während des Einbrennens im Ofen", "nach dem Pulverbeschichten", "Das spielt keine Rolle."], "c": 2}, {"t": "dd", "q": "Was folgt daraus für die Fertigung? Ordnen Sie zu.", "r": [{"x": "Rundstahl für ein gedrehtes Zahnrad bestellen", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 0}, {"x": "Kolbenstange einer Hydraulik verchromen", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 2}, {"x": "Welle nach dem Härten fertigstellen", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 3}, {"x": "Blechstreifen zu einem Winkel kanten", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 1}], "h": "", "e": ""}, {"t": "mc", "q": "Ein Bauteil hat ein Innengewinde M12 und wird lackiert. Was muss vorher passieren?", "o": ["Das Gewinde wird geschweißt.", "Das Gewinde wird abgedeckt.", "Das Bauteil wird gehärtet.", "Nichts, Lack trägt nicht auf."], "c": 1}, {"t": "mc", "q": "Die Haube einer Maschine besteht aus drei Blechteilen, die zusammengeschweißt werden. Sie soll lackiert werden. Was ist sinnvoll?", "o": ["Jedes Blechteil lackieren, dann zusammenschweißen.", "Erst lackieren, dann kanten und schweißen.", "Erst die Naht schweißen, dann nur die Naht lackieren.", "Erst zusammenschweißen, dann die ganze Haube lackieren."], "c": 3}, {"t": "dd", "q": "Beim Gießen eines Gehäuses wird einiges beachtet. Ordnen Sie zu.", "r": [{"x": "An der Lagerstelle bleibt extra Werkstoff zum Nachdrehen.", "o": ["Schwindmaß", "Bearbeitungszugabe", "Schichtdicke", "Härteverzug"], "c": 1}, {"x": "Das fertige Gehäuse wird später lackiert; die Maße wachsen.", "o": ["Schwindmaß", "Bearbeitungszugabe", "Schichtdicke", "Härteverzug"], "c": 2}, {"x": "Die Gießform ist etwas größer als das fertige Gussteil.", "o": ["Schwindmaß", "Bearbeitungszugabe", "Schichtdicke", "Härteverzug"], "c": 0}], "h": "", "e": ""}, {"t": "dd", "q": "Murat fertigt eine Spannbacke für einen Schraubstock. Bringen Sie die Arbeitsgänge in die richtige Reihenfolge.", "r": [{"x": "1. Arbeitsgang", "o": ["Zähne fräsen", "Zahnflanken schleifen", "Rohling sägen", "härten"], "c": 2}, {"x": "2. Arbeitsgang", "o": ["Zähne fräsen", "Zahnflanken schleifen", "Rohling sägen", "härten"], "c": 0}, {"x": "3. Arbeitsgang", "o": ["Zähne fräsen", "Zahnflanken schleifen", "Rohling sägen", "härten"], "c": 3}, {"x": "4. Arbeitsgang", "o": ["Zähne fräsen", "Zahnflanken schleifen", "Rohling sägen", "härten"], "c": 1}], "h": "", "e": ""}, {"t": "dd", "q": "Ein Abdeckblech wird gefertigt. Welche Position hat jeder Arbeitsgang in der Reihenfolge?", "r": [{"x": "Abdeckblech pulverbeschichten", "o": ["1.", "2.", "3."], "c": 1}, {"x": "Abdeckblech kanten", "o": ["1.", "2.", "3."], "c": 0}, {"x": "Typenschild aufkleben", "o": ["1.", "2.", "3."], "c": 2}], "h": "", "e": ""}, {"t": "mc", "q": "Selin plant die Fertigung eines Bauteils. Welche Frage hilft ihr bei jedem Schritt, die Reihenfolge zu prüfen?", "o": ["Wie viele Teile werden gefertigt?", "Welche Farbe soll das Teil haben?", "Beschädigt der Schritt etwas, das schon fertig ist?", "Wer hat gerade Zeit?"], "c": 2}, {"t": "mc", "q": "Wie lautet die Faustregel für einzelne Bauteile?", "o": ["Zuerst Form schaffen, dann Form ändern, zuletzt Form beibehalten.", "Zuerst beschichten, dann Form schaffen, zuletzt Form ändern.", "Zuerst Form beibehalten, dann Form schaffen, zuletzt Form ändern.", "Zuerst Form ändern, dann beschichten, zuletzt Form schaffen."], "c": 0}]}};
+
+const SK = CFG.sk;
+let area = 1, current = null, cq = null, answered = {};
+function sget(k, d) { try { const v = sessionStorage.getItem(SK + '_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function sset(k, v) { try { sessionStorage.setItem(SK + '_' + k, JSON.stringify(v)); } catch (e) {} }
+let done = new Set(sget('done', [])), qdone = new Set(sget('quiz_done', [])), qstate = sget('quiz_state', {}), mstate = sget('mod_state', {});
+function save() { sset('done', [...done]); }
+function qsave() { sset('quiz_done', [...qdone]); sset('quiz_state', qstate); }
+function msave() { sset('mod_state', mstate); }
+function msg(id, text, kind) { const m = document.getElementById(id); m.className = 'msg on ' + kind; m.textContent = text; }
+function clearMsg(id) { document.getElementById(id).className = 'msg'; }
+function syncLang() { document.querySelectorAll('.variant a').forEach(a => { a.href = a.getAttribute('data-f') + location.hash; }); }
+function setHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} syncLang(); }
+function locked(k) { const r = CFG.lock[k]; return !!r && !r.every(x => done.has(x)); }
+function showArea(a) {
+  area = a; closeModule();
+  [1, 2].forEach(x => {
+    document.getElementById('tab-' + x).classList.toggle('on', a === x);
+    document.getElementById('cards-' + x).style.display = a === x ? 'grid' : 'none';
+  });
+  setHash('bereich' + a);
+  refresh();
+}
+function refresh() {
+  CFG.order.forEach(k => {
+    const c = document.getElementById('card-' + k);
+    c.classList.toggle('done', done.has(k)); c.classList.toggle('locked', locked(k));
+  });
+  CFG.qorder.forEach(k => document.getElementById('card-' + k).classList.toggle('done', qdone.has(k)));
+  const b = document.getElementById('badge');
+  if (area === 2) {
+    const n = CFG.qorder.filter(k => qdone.has(k)).length, N = CFG.qorder.length;
+    document.getElementById('prog').style.width = (n / N * 100) + '%';
+    document.getElementById('plbl').textContent = 'Bereich 2: ' + n + ' von ' + N + ' Quizzes bestanden';
+    b.classList.toggle('on', n === N);
+    if (n === N) { document.getElementById('badge-t').textContent = 'Bereich 2 geschafft!'; document.getElementById('badge-p').textContent = 'Sie haben beide Quizzes bestanden.'; }
+    return;
+  }
+  const n = CFG.order.filter(k => done.has(k)).length, N = CFG.order.length;
+  document.getElementById('prog').style.width = (n / N * 100) + '%';
+  document.getElementById('plbl').textContent = 'Bereich 1: ' + n + ' von ' + N + ' Modulen abgeschlossen';
+  const basicDone = CFG.basic.every(k => done.has(k));
+  b.classList.toggle('on', basicDone);
+  if (basicDone) {
+    document.getElementById('badge-t').textContent = 'Bereich 1 geschafft!';
+    document.getElementById('badge-p').textContent = (CFG.vert && !done.has(CFG.vert)) ? 'Die Vertiefung ' + CFG.vert + ' ist jetzt freigeschaltet.' : 'Sie haben alle Verständnis-Checks dieses Bereichs bestanden.';
+  }
+}
+function openModule(k) {
+  clearMsg('omsg');
+  if (locked(k)) { msg('omsg', '🔒 Die Vertiefung ' + k + ' wird freigeschaltet, wenn die Module ' + CFG.lockText + ' abgeschlossen sind.', 'warn'); return; }
+  current = k; cq = null; answered = {};
+  const m = MODS[k];
+  let h = '<h2>' + m.title + '</h2>' + document.getElementById('tpl-' + k).innerHTML;
+  h += '<div class="check"><h3>📝 Verständnis-Check</h3>';
+  m.quiz.forEach((q, i) => {
+    h += '<div class="q" id="q' + i + '"><div class="qt">' + (i + 1) + '. ' + q.q + '</div>';
+    q.o.forEach((o, j) => { h += '<button class="opt" id="o' + i + '_' + j + '" onclick="pick(' + i + ',' + j + ')">' + o + '</button>'; });
+    h += '<div class="fb" id="fb' + i + '"></div></div>';
+  });
+  h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
+  const v = document.getElementById('view'); v.innerHTML = h; v.classList.add('on');
+  document.getElementById('overview').style.display = 'none';
+  const st = mstate[k] || {};
+  Object.keys(st).forEach(i => pick(parseInt(i, 10), st[i], true));
+  setHash(k);
+  window.scrollTo(0, 0);
+}
+function pick(i, j, silent) {
+  const q = MODS[current].quiz[i];
+  q.o.forEach((_, x) => document.getElementById('o' + i + '_' + x).classList.toggle('sel', x === j));
+  const ok = j === q.c; answered[i] = ok;
+  const box = document.getElementById('q' + i), fb = document.getElementById('fb' + i);
+  box.className = 'q ' + (ok ? 'ok' : 'no');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? '✓ Richtig! ' + q.e : '✗ Noch nicht richtig. Hinweis: ' + q.h;
+  if (!silent) { if (!mstate[current]) mstate[current] = {}; mstate[current][i] = j; msave(); }
+}
+function finish() {
+  const n = MODS[current].quiz.length;
+  for (let i = 0; i < n; i++) if (!answered[i]) { msg('vmsg', 'Beantworten Sie zuerst alle Fragen richtig.', 'warn'); return; }
+  const before = {}; Object.keys(CFG.lock).forEach(k => { before[k] = !locked(k); });
+  done.add(current); save();
+  const fin = current;
+  showArea(1);
+  let extra = '';
+  Object.keys(CFG.lock).forEach(k => { if (!before[k] && !locked(k)) extra += ' 🔓 Die Vertiefung ' + k + ' ist freigeschaltet.'; });
+  msg('omsg', '🎉 Modul ' + fin + ' abgeschlossen!' + extra, 'good');
+}
+function closeModule() {
+  cq = null; current = null;
+  const v = document.getElementById('view'); v.classList.remove('on'); v.innerHTML = '';
+  document.getElementById('overview').style.display = 'block';
+  setHash('bereich' + area);
+}
+document.getElementById('view').addEventListener('click', e => {
+  const h = e.target.closest('.erk-h'); if (!h) return;
+  const open = h.getAttribute('aria-expanded') === 'true';
+  h.setAttribute('aria-expanded', open ? 'false' : 'true');
+  h.nextElementSibling.hidden = open;
+});
+function qst(id) {
+  if (!qstate[id]) qstate[id] = { a: {}, checked: false, fix: {}, first: null };
+  return qstate[id];
+}
+// Auswertung einer Frage: 'ok' | 'no' | 'open'; parts = Ergebnis je Antwortfeld
+function qeval(id, i) {
+  const q = QUIZ[id].qs[i], s = qst(id), a = s.a[i];
+  if (q.t === 'mc') {
+    if (a === undefined || a === null) return { st: 'open', parts: [null] };
+    return { st: a === q.c ? 'ok' : 'no', parts: [a === q.c] };
+  }
+  const parts = q.r.map((r, k) => (a && a[k] !== undefined && a[k] !== null && a[k] >= 0) ? a[k] === r.c : null);
+  const st = parts.some(p => p === false) ? 'no' : (parts.some(p => p === null) ? 'open' : 'ok');
+  return { st, parts };
+}
+function openQuiz(id) {
+  clearMsg('omsg'); cq = id; current = null;
+  renderQuiz(); document.getElementById('overview').style.display = 'none';
+  document.getElementById('view').classList.add('on');
+  setHash(id);
+  window.scrollTo(0, 0);
+}
+function renderQuiz() {
+  const id = cq, Q = QUIZ[id], s = qst(id);
+  let h = '<h2>' + Q.title + '</h2><p class="qintro">' + CFG.qintro + '</p>';
+  Q.qs.forEach((q, i) => {
+    const ev = s.checked ? qeval(id, i) : null;
+    const fx = s.fix[i] || [];
+    h += '<div class="qq' + (ev ? ' ' + ev.st : '') + '" id="qq' + i + '"><div class="qt"><span class="qn">' + (i + 1) + '.</span> ' + q.q + '</div>';
+    if (q.t === 'mc') {
+      const a = s.a[i], lock = s.checked || fx[0];
+      q.o.forEach((o, j) => {
+        let cls = 'qopt' + (a === j ? ' sel' : '');
+        if (a === j && (s.checked || fx[0])) cls += (j === q.c ? ' r' : ' w');
+        h += '<button class="' + cls + '" id="qo' + i + '_' + j + '" onclick="qpick(' + i + ',' + j + ')"' + (lock ? ' disabled' : '') + '><span>' + o + (a === j && (s.checked || fx[0]) ? (j === q.c ? ' <span class="mark r">✓</span>' : ' <span class="mark w">✗</span>') : '') + '</span></button>';
+      });
+    } else {
+      const a = s.a[i] || [];
+      q.r.forEach((r, k) => {
+        const v = (a[k] === undefined || a[k] === null) ? -1 : a[k];
+        const lock = s.checked || fx[k];
+        let cls = '';
+        if (s.checked || fx[k]) cls = v < 0 ? (s.checked ? 'e' : '') : (v === r.c ? 'r' : 'w');
+        h += '<div class="ddrow"><span class="dx">' + r.x + '</span><select id="qs' + i + '_' + k + '" class="' + cls + '" onchange="qsel(' + i + ',' + k + ',this.value)"' + (lock ? ' disabled' : '') + '><option value="-1">– bitte wählen –</option>';
+        r.o.forEach((o, j) => { h += '<option value="' + j + '"' + (v === j ? ' selected' : '') + '>' + o + '</option>'; });
+        h += '</select>' + (cls === 'r' ? '<span class="mark r">✓</span>' : cls === 'w' ? '<span class="mark w">✗</span>' : '') + '</div>';
+      });
+    }
+    if (ev) h += '<div class="qstat ' + ev.st + '">' + (ev.st === 'ok' ? '✓ Richtig' : ev.st === 'no' ? '✗ Nicht richtig' : '⚠ Nicht vollständig beantwortet') + '</div>';
+    h += '</div>';
+  });
+  const res = s.checked ? Q.qs.map((_, i) => qeval(id, i).st) : [];
+  const nOk = res.filter(x => x === 'ok').length, all = s.checked && nOk === Q.qs.length;
+  h += '<div class="actions">';
+  h += '<button class="b p" onclick="qcheck()"' + (s.checked ? ' disabled' : '') + '>Prüfen</button>';
+  h += '<button class="b k" onclick="qcorrect()"' + (s.checked && !all ? '' : ' disabled') + '>Korrigieren</button>';
+  h += '<button class="b s" onclick="qrepeat()">Wiederholen</button>';
+  h += '<button class="b s" onclick="showArea(2)">← Übersicht</button></div>';
+  h += '<div class="msg" id="qmsg"></div>';
+  document.getElementById('view').innerHTML = h;
+  if (s.checked) {
+    if (all) msg('qmsg', '🎉 Alle ' + Q.qs.length + ' Fragen richtig! ' + Q.name + ' bestanden.' + (s.first !== null && s.first < Q.qs.length ? ' Beim ersten Prüfen hatten Sie ' + s.first + ' von ' + Q.qs.length + ' Fragen richtig.' : ''), 'good');
+    else msg('qmsg', nOk + ' von ' + Q.qs.length + ' Fragen richtig. Klicken Sie auf „Korrigieren“ und beantworten Sie die markierten Fragen neu.', 'warn');
+  }
+}
+function qpick(i, j) {
+  const s = qst(cq); if (s.checked || (s.fix[i] || [])[0]) return;
+  s.a[i] = j; qsave();
+  QUIZ[cq].qs[i].o.forEach((_, x) => document.getElementById('qo' + i + '_' + x).classList.toggle('sel', x === j));
+}
+function qsel(i, k, v) {
+  const s = qst(cq); if (s.checked) return;
+  if (!s.a[i]) s.a[i] = []; s.a[i][k] = parseInt(v, 10); qsave();
+}
+function qcheck() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  s.checked = true;
+  const nOk = Q.qs.filter((_, i) => qeval(id, i).st === 'ok').length;
+  if (s.first === null) s.first = nOk;
+  if (nOk === Q.qs.length) qdone.add(id);
+  qsave(); renderQuiz(); refresh();
+  document.getElementById('qmsg').scrollIntoView({ block: 'center' });
+}
+function qcorrect() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  let first = -1;
+  Q.qs.forEach((q, i) => {
+    const ev = qeval(id, i);
+    if (ev.st !== 'ok' && first < 0) first = i;
+    if (q.t === 'mc') {
+      if (ev.parts[0] === true) s.fix[i] = [true]; else { delete s.a[i]; s.fix[i] = [false]; }
+    } else {
+      s.fix[i] = ev.parts.map(p => p === true);
+      if (!s.a[i]) s.a[i] = [];
+      ev.parts.forEach((p, k) => { if (p !== true) s.a[i][k] = -1; });
+    }
+  });
+  s.checked = false; qsave(); renderQuiz();
+  if (first >= 0) document.getElementById('qq' + first).scrollIntoView({ block: 'start' });
+}
+function qrepeat() {
+  qstate[cq] = { a: {}, checked: false, fix: {}, first: null }; qsave(); renderQuiz();
+  window.scrollTo(0, 0);
+}
+function route() {
+  const h = location.hash.replace('#', '');
+  if (MODS[h]) { showArea(1); openModule(h); }
+  else if (QUIZ[h]) { showArea(2); openQuiz(h); }
+  else showArea(h === 'bereich2' ? 2 : 1);
+}
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  const shown = current || cq || ('bereich' + area);
+  if (h !== shown) route();
+});
+route();
+
+</script>
+</body>
+</html>

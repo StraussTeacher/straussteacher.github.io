@@ -16,7 +16,7 @@ body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--te
 main{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
 h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 .lead{color:var(--muted);margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:20px}
 .mcard .ic{font-size:2rem}
 .mcard h2{color:var(--teal);font-size:1.2rem;margin:6px 0}
@@ -24,9 +24,7 @@ h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .b{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.95rem}
 .b.p{background:var(--teal);color:#fff}
-.b.s{background:#fff;color:var(--teal);border:2px solid var(--teal)}
 .b:hover{filter:brightness(1.1)}
-.empty{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--muted)}
 .foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
 </style>
 </head>
@@ -38,7 +36,10 @@ h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 <main>
   <h1>Grundlagen der Metalltechnik</h1>
   <p class="lead">Schulungsunterlagen für Auszubildende im 1. Ausbildungsjahr. Wählen Sie ein Thema.</p>
-  <div class="cards"><div class="mcard"><div class="ic">🏭</div><h2>Verbindungen und Fertigungsverfahren</h2><p>Wirkprinzipien, Reibung und Merkmale von Verbindungen, passende Verbindungen auswählen, die sechs Hauptgruppen der Fertigungsverfahren und ihre Reihenfolge. Mit Verständnis-Checks und Quizzes zum Üben.</p><div class="btns"><a class="b p" href="fertigungsverfahren_fuegen_v2.html">Öffnen</a><a class="b s" href="fertigungsverfahren_fuegen_v2_erklaert.html">Mit Erklärungen</a></div></div></div>
+  <div class="cards">
+    <div class="mcard"><div class="ic">🔩</div><h2>Verbindungen</h2><p>Wirkprinzipien, Reibung und Merkmale von Verbindungen sowie die Auswahl passender Verbindungen. Mit Verständnis-Checks und Quizzes zum Üben.</p><div class="btns"><a class="b p" href="verbindungen.html">Öffnen</a></div></div>
+    <div class="mcard"><div class="ic">🏭</div><h2>Fertigungsverfahren</h2><p>Die sechs Hauptgruppen der Fertigungsverfahren und die Folgen für die Fertigung, vor allem die Reihenfolge der Fertigungsschritte. Mit Verständnis-Checks und Quizzes zum Üben.</p><div class="btns"><a class="b p" href="fertigungsverfahren.html">Öffnen</a></div></div>
+  </div>
 </main>
 <div class="foot">Interne Schulungsunterlagen · Rednitz Anlagenbau GmbH</div>
 </body>

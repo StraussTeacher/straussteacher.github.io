@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wissensportal – Verbindungen und Fertigungsverfahren (mit Erklärungen)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0b5563;--teal2:#0e6b7c;--orange:#f39229;--bg:#f4f7f8;--line:#d6e0e3;--text:#1f2d33;--muted:#55666d}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px}
+.top .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:54px}
+.top .t1{font-weight:700;color:var(--teal);font-size:1.15rem}
+.top .t2{color:var(--muted);font-size:.9rem}
+.variant{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem}
+.variant a{padding:6px 12px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600}
+.variant a.on{background:var(--teal);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.back{font-size:.9rem;margin-bottom:10px}.back a{color:var(--teal2)}
+h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{flex:1 1 240px;padding:12px 16px;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;color:var(--muted);text-align:left;font-family:inherit}
+.tab small{display:block;font-weight:400;font-size:.85rem}
+.tab.on{border-color:var(--teal);color:var(--teal);background:#e6f1f3}
+.pwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 12px;margin-bottom:4px}
+.progress{position:relative;background:#e3eaec;border-radius:999px;height:28px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,#9fd8c9,#5cc08f);transition:width .4s}
+.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--text);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;position:relative;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
+.mcard:hover:not(.locked){border-color:var(--teal)}
+.mcard .ic{font-size:2rem}
+.mcard h3{color:var(--teal);font-size:1.1rem;margin:6px 0}
+.mcard p{color:var(--muted);font-size:.95rem}
+.mcard.done{border-color:#22a06b}
+.mcard.done::after{content:"✓";position:absolute;top:10px;right:12px;background:#22a06b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mcard.locked{opacity:.55;cursor:not-allowed;border-style:dashed}
+.mcard.locked::after{content:"🔒";position:absolute;top:10px;right:12px}
+.mcard.vertiefung{background:#fff8ef;border-color:#f6c58d}
+.view{display:none;background:#fff;border:2px solid var(--line);border-radius:12px;padding:22px}
+.view.on{display:block}
+.view h2{color:var(--teal);font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.view p{margin-bottom:10px}
+.view ul{margin:0 0 12px 22px}.view li{margin-bottom:6px}
+.tablewrap{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+@media (max-width:600px){body{font-size:16px}table{font-size:.82rem}th,td{padding:6px}.view{padding:14px}}
+th,td{border:1px solid #c5d2d6;padding:8px 10px;text-align:left;vertical-align:top}
+td.grp{background:#f3f6f7}
+img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
+a.mcard{text-decoration:none;color:inherit;display:block}
+.mcard.zusatz{border-style:dotted}
+th{background:#e6eef0;color:var(--teal)}
+.merke{background:#fff4cc;border:2px solid #e9c862;border-radius:8px;padding:12px 14px;margin:12px 0}
+figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.85rem;color:var(--muted)}
+.check{margin-top:22px;background:#f1f6f7;border-radius:10px;padding:16px}
+.check h3{color:var(--teal);margin-bottom:12px}
+.q{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.q.ok{border-color:#22a06b;background:#effaf4}.q.no{border-color:#d9534f;background:#fdf0ef}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.opt:hover{background:#e6f1f3}.opt.sel{border-color:var(--teal);border-width:2px}
+.fb{display:none;margin-top:8px;padding:10px;border-radius:6px;font-size:.95rem}
+.fb.ok{display:block;background:#22a06b;color:#fff}.fb.no{display:block;background:#d9534f;color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b{padding:12px 20px;border-radius:8px;border:none;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+.b.p{background:var(--teal);color:#fff}.b.s{background:#7a8a90;color:#fff}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:8px;font-weight:600}
+.msg.on{display:block}.msg.warn{background:#fdecc8;color:#7a4b00}.msg.good{background:#d7f3e3;color:#11603a}
+.badge{display:none;margin-top:16px;background:linear-gradient(135deg,var(--teal),#22a06b);color:#fff;border-radius:12px;padding:22px;text-align:center}
+.badge.on{display:block}.badge .big{font-size:2.6rem}
+.erkl{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;padding:10px 14px;margin:14px 0}.erkl p{margin:6px 0}
+.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+.mcard.quiz{background:#f2f8f9}
+#cards-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.qintro{color:var(--muted);margin-bottom:14px}
+.qq{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.qq.ok{border-color:#22a06b;background:#effaf4}.qq.no{border-color:#d9534f;background:#fdf0ef}.qq.open{border-color:#e0a030;background:#fff8e8}
+.qq .qt{font-weight:700;margin-bottom:8px}
+.qq .qn{display:inline-block;min-width:2em;color:var(--teal)}
+.qopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.qopt::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border:2px solid #7a8a90;border-radius:50%;background:#fff}
+.qopt.sel{border-color:var(--teal);border-width:2px;background:#e6f1f3}
+.qopt.sel::before{border-color:var(--teal);background:radial-gradient(circle,var(--teal) 45%,#fff 50%)}
+.qopt:hover:not(:disabled){background:#e6f1f3}
+.qopt:disabled{cursor:default;opacity:.75}
+.qopt.sel.r{border-color:#22a06b;background:#d7f3e3;opacity:1}.qopt.sel.r::before{border-color:#22a06b;background:radial-gradient(circle,#22a06b 45%,#fff 50%)}
+.qopt.sel.w{border-color:#d9534f;background:#fbdcdb;opacity:1}.qopt.sel.w::before{border-color:#d9534f;background:radial-gradient(circle,#d9534f 45%,#fff 50%)}
+.ddrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid #e3eaec}
+.ddrow:first-of-type{border-top:none}
+.ddrow .dx{flex:1 1 260px}
+.ddrow select{flex:0 1 300px;max-width:100%;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.ddrow select.r{border-color:#22a06b;background:#d7f3e3;opacity:1;color:inherit}.ddrow select.w{border-color:#d9534f;background:#fbdcdb;opacity:1;color:inherit}
+.ddrow select.e{border-color:#e0a030;background:#fff8e8}
+.mark{font-weight:700;margin-left:4px}.mark.r{color:#11603a}.mark.w{color:#b52b27}
+.qstat{margin-top:8px;font-size:.92rem;font-weight:600}.qstat.ok{color:#11603a}.qstat.no{color:#b52b27}.qstat.open{color:#7a4b00}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.b.k{background:var(--orange);color:#1f2d33}
+@media (max-width:600px){.ddrow select{flex:1 1 100%}.actions .b{flex:1 1 45%}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <img src="../../assets/logo_rednitz_anlagenbau.png" alt="Rednitz Anlagenbau GmbH">
+  <div><div class="t1">Wissensportal</div><div class="t2">Rednitz Anlagenbau GmbH · Ausbildungsabteilung</div></div>
+  <div class="variant">Textfassung: <a href="fertigungsverfahren_fuegen_v2.html" onclick="location.href=this.getAttribute('href')+location.hash;return false" class="">Standard</a><a href="fertigungsverfahren_fuegen_v2_erklaert.html" onclick="location.href=this.getAttribute('href')+location.hash;return false" class="on">Mit Erklärungen</a></div>
+</div></div>
+<main>
+  <div class="back"><a href="index.html">← Übersicht Grundlagen der Metalltechnik</a></div>
+  <h1>Verbindungen und Fertigungsverfahren</h1>
+  <p class="lead">Diese Fassung enthält zu jedem Modul zusätzliche Erklärungen und Beispiele (blaue Kästen). Lesen Sie ein Modul und beantworten Sie danach die Fragen im Verständnis-Check.</p>
+  <div class="tabs">
+    <button class="tab" id="tab-1" onclick="showArea(1)">Bereich 1: Verbindungen<small>Module A bis D und Vertiefung E</small></button>
+    <button class="tab" id="tab-2" onclick="showArea(2)">Bereich 2: Fertigungsverfahren<small>Module F und G</small></button>
+    <button class="tab" id="tab-3" onclick="showArea(3)">Bereich 3: Quizzes<small>Je zwei Quizzes zu Bereich 1 und Bereich 2</small></button>
+  </div>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl"></span></div></div>
+  <div id="overview">
+    <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">🔩</div><h3>A  Wirkprinzipien von Verbindungen</h3><p>Formschluss, Kraftschluss, Stoffschluss: Wie halten Verbindungen, und was passiert bei Überlastung?</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🛢️</div><h3>B  Reibung bei kraftschlüssigen Verbindungen</h3><p>Wann wird die Reibung kleiner? Öl, glatte Flächen, lockere Schrauben, Erschütterungen.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">↔️</div><h3>C  Merkmale einer Verbindung</h3><p>Wirkprinzip, fest oder beweglich, lösbar oder unlösbar: die drei Merkmale.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">✅</div><h3>D  Verbindungen passend auswählen</h3><p>Welche Verbindung passt zu welcher Anforderung?</p></button><button class="mcard vertiefung" id="card-E" onclick="openModule('E')"><div class="ic">⭐</div><h3>E  Vertiefung: Vorgespannt formschlüssige Verbindungen</h3><p>Vertiefung: Wenn Kraftschluss und Formschluss zusammenwirken.</p></button></div>
+    <div class="cards" id="cards-2"><button class="mcard" id="card-F" onclick="openModule('F')"><div class="ic">🏭</div><h3>F  Die sechs Hauptgruppen der Fertigungsverfahren</h3><p>Die sechs Hauptgruppen nach DIN 8580: von Urformen bis Stoffeigenschaft ändern.</p></button><button class="mcard" id="card-G" onclick="openModule('G')"><div class="ic">🔢</div><h3>G  Reihenfolge der Fertigungsschritte</h3><p>In welcher Reihenfolge wird gefertigt, damit nichts beschädigt wird?</p></button><a class="mcard zusatz" href="fertigungsverfahren_uebersicht.html"><div class="ic">📚</div><h3>Zusatz: Alle Fertigungsverfahren im Überblick</h3><p>Für Interessierte: die ausführliche Übersicht mit allen Arten der Fertigung. Ohne Verständnis-Check.</p></a></div>
+    <div class="cards" id="cards-3"><button class="mcard quiz" id="card-Q1" onclick="openQuiz('Q1')"><div class="ic">🧩</div><h3>Quiz 1.1: Verbindungen – Grundlagen</h3><p>15 Fragen zu Bereich 1: Wirkprinzipien, Reibung, Merkmale. Zum Einstieg.</p></button><button class="mcard quiz" id="card-Q2" onclick="openQuiz('Q2')"><div class="ic">🏆</div><h3>Quiz 1.2: Verbindungen – Praxis</h3><p>15 Fragen zu Bereich 1 mit Fällen aus der Werkstatt. Für Fortgeschrittene.</p></button><button class="mcard quiz" id="card-Q3" onclick="openQuiz('Q3')"><div class="ic">🧩</div><h3>Quiz 2.1: Fertigungsverfahren – Grundlagen</h3><p>15 Fragen zu Bereich 2: die sechs Hauptgruppen. Zum Einstieg.</p></button><button class="mcard quiz" id="card-Q4" onclick="openQuiz('Q4')"><div class="ic">🏆</div><h3>Quiz 2.2: Reihenfolge der Fertigungsschritte – Praxis</h3><p>15 Fragen zu Bereich 2: Reihenfolge und Folgen für die Fertigung. Für Fortgeschrittene.</p></button></div>
+    <div class="msg" id="omsg"></div>
+    <div class="badge" id="badge"><div class="big">🏅</div><h2 id="badge-t"></h2><p id="badge-p"></p></div>
+  </div>
+  <div class="view" id="view"></div>
+</main>
+<div class="foot">Interne Schulungsunterlage der Ausbildungsabteilung · Rednitz Anlagenbau GmbH · Stand 11/2026</div>
+<template id="tpl-A"><p>Nach ihrem <strong>Wirkprinzip</strong> gibt es drei Arten von Verbindungen:</p>
+<figure><img src="../../assets/lf3/wirkprinzipien.png" alt="Bild 1: Formschluss, Kraftschluss und Stoffschluss"><figcaption>Bild 1: Formschluss, Kraftschluss und Stoffschluss</figcaption></figure>
+<div class="tablewrap"><table><thead><tr><th>Wirkprinzip</th><th>So hält die Verbindung</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td><strong>Formschluss</strong></td><td>Die Teile <strong>greifen durch ihre Form ineinander</strong>.<br>Bei Überlastung brechen oder verformen sich die ineinandergreifenden Teile.</td><td>Bolzen, Stift, Passfeder, Zahnrad</td></tr>
+<tr><td><strong>Kraftschluss</strong></td><td>Die Teile werden <strong>aufeinandergepresst</strong>. Es hält die <strong>Reibung</strong>.<br>Bei Überlastung verrutschen die Teile gegeneinander.</td><td>Klemmung, Schraubenverbindung</td></tr>
+<tr><td><strong>Stoffschluss</strong></td><td><strong>Werkstoff</strong> hält die Teile zusammen.<br>Bei Überlastung bricht die Verbindungsstelle auseinander.</td><td>Schweißen, Löten, Kleben</td></tr>
+</tbody></table></div>
+<p>Weitere Beispiele: Tabellenbuch, Stichwort <strong>„Welle-Nabe-Verbindungen“</strong>.</p><div class="erkl"><strong>Genauer erklärt:</strong> <p>Stellen Sie sich zwei <strong>Puzzleteile</strong> vor: Sie halten, weil ihre Formen ineinanderpassen. Das ist <strong>Formschluss</strong>.</p> <p>Halten Sie ein Blatt Papier zwischen zwei Fingern fest: Es hält nur, solange Sie <strong>drücken</strong>. Das ist <strong>Kraftschluss</strong>.</p> <p>Zwei verklebte Holzleisten halten durch den Kleber. Der Kleber ist ein eigener Stoff zwischen den Teilen. Das ist <strong>Stoffschluss</strong>.</p> <p>Bei <strong>Überlastung</strong> unterscheiden sich die drei deutlich: Beim Formschluss geht ein Teil <strong>kaputt</strong>, z. B. wird ein Bolzen abgeschert. Beim Kraftschluss <strong>rutscht</strong> es zuerst nur. Das sieht man oft nicht sofort. Beim Stoffschluss <strong>reißt</strong> die Naht oder der Kleber.</p></div></template>
+<template id="tpl-B"><p>Die <strong>Reibung</strong> wird kleiner, wenn</p>
+<ul><li>die <strong>Anpresskraft</strong> sinkt, z. B. bei einer locker angezogenen Schraube,</li><li>die Flächen <strong>glatt</strong> sind,</li><li><strong>Öl oder Fett</strong> zwischen den Flächen ist,</li><li><strong>Erschütterungen</strong> die Verbindung nach und nach lockern, z. B. beim Fahren über Bodenkanten.</li></ul>
+<div class="merke"><strong>MERKE:</strong> Kraftschluss hält nur, solange die <strong>Reibung größer</strong> ist als die Kraft, die die Teile verschieben will.<br>Formschluss und Stoffschluss brauchen <strong>keine Reibung</strong>.</div><div class="erkl"><strong>Genauer erklärt:</strong> <p>Reibung kennen Sie aus dem Alltag: Auf einem <strong>nassen oder vereisten</strong> Boden rutschen Sie leichter aus als auf einem trockenen. Öl oder Fett zwischen zwei Metallflächen wirkt genauso wie Wasser oder Eis unter Ihren Schuhen.</p> <p><strong>Erschütterungen:</strong> Jedes Mal, wenn ein Wagen über eine Bodenkante rollt, rüttelt es kurz. Eine Schraube oder Klemmung kann sich dadurch <strong>ganz langsam lockern</strong>. Darum prüft man solche Verbindungen regelmäßig.</p> <p>Wichtig: Eine kraftschlüssige Verbindung kann <strong>heute halten und morgen rutschen</strong>, ohne dass man etwas geändert hat. Eine formschlüssige Verbindung verhält sich immer gleich.</p></div></template>
+<template id="tpl-C"><div class="merke"><strong>MERKE:</strong> Jede Verbindung hat <strong>drei Merkmale</strong>: ihr <strong>Wirkprinzip</strong>, sie ist <strong>fest oder beweglich</strong> und sie ist <strong>lösbar oder unlösbar</strong>.</div>
+<div class="tablewrap"><table><thead><tr><th>Merkmal</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td><strong>fest</strong></td><td>Die Teile bewegen sich im Betrieb <strong>nicht</strong> gegeneinander. Auch Verbindungen, die man lösen, neu einstellen und wieder festmachen kann, sind fest.</td><td>Schraubstock auf der Werkbank, Anschlag einer Bandsäge</td></tr>
+<tr><td><strong>beweglich</strong></td><td>Die Teile bewegen sich im Betrieb gegeneinander.</td><td>Rad auf der Achse, Türscharnier</td></tr>
+<tr><td><strong>lösbar</strong></td><td>Zerlegen <strong>ohne Zerstörung</strong>, manchmal sogar <strong>ohne Werkzeug</strong>.</td><td>Schraube, Bolzen mit Federstecker</td></tr>
+<tr><td><strong>unlösbar</strong></td><td>Zerlegen nur durch <strong>Zerstören</strong>, z. B. Aufbohren oder Trennschleifen.</td><td>Schweißnaht, Klebung, Niet</td></tr>
+</tbody></table></div><div class="erkl"><strong>Genauer erklärt:</strong> <p>Mit <strong>drei Fragen</strong> finden Sie alle Merkmale: 1. Wodurch hält die Verbindung (Form, Reibung oder Stoff)? 2. Bewegt sich beim Arbeiten etwas? 3. Kann ich sie trennen, ohne etwas kaputtzumachen?</p> <p><strong>Einstellen ist nicht bewegen:</strong> Den Sattel eines Fahrrads stellen Sie einmal auf Ihre Größe ein und klemmen ihn fest. Beim Fahren bewegt er sich nicht. Die Verbindung ist also <strong>fest</strong>. Das Vorderrad dreht sich dagegen beim Fahren: Diese Verbindung ist <strong>beweglich</strong>.</p> <p><strong>Beweglich heißt nicht lösbar:</strong> Ein Scharnier bewegt sich. Ob es lösbar ist, hängt nur davon ab, wie es befestigt ist: angeschraubt (lösbar) oder angenietet (unlösbar).</p></div></template>
+<template id="tpl-D"><div class="tablewrap"><table><thead><tr><th>Die Verbindung …</th><th>geeignet</th><th>nicht geeignet</th></tr></thead><tbody>
+<tr><td>… muss sich im Betrieb <strong>bewegen</strong>.</td><td>beweglich</td><td>fest</td></tr>
+<tr><td>… muss sich später <strong>tauschen oder verstellen</strong> lassen.</td><td><strong>lösbar</strong></td><td>unlösbar (z. B. Schweißen, Kleben)</td></tr>
+<tr><td>… darf auch bei Öl, Erschütterungen oder lockerer Schraube <strong>nicht rutschen</strong>.</td><td><strong>formschlüssig</strong> oder <strong>stoffschlüssig</strong></td><td>kraftschlüssig (hält nur durch Reibung)</td></tr>
+</tbody></table></div>
+<div class="merke"><strong>MERKE:</strong> Hat eine Verbindung <strong>mehrere Anforderungen</strong>, muss sie <strong>alle</strong> erfüllen.</div><div class="erkl"><strong>Genauer erklärt:</strong> <p><strong>So gehen Sie vor:</strong> Schreiben Sie zuerst alle Anforderungen auf. Streichen Sie dann für jede Anforderung, was <strong>nicht geeignet</strong> ist. Was am Ende übrig bleibt, passt.</p> <p><strong>Beispiel:</strong> Der Deckel einer Maschine muss zur Wartung abgenommen werden. Er muss sich im Betrieb nicht bewegen. Also: lösbar und fest. Schweißen und Kleben fallen weg, weil sie unlösbar sind. Übrig bleiben z. B. <strong>Schrauben</strong>.</p></div></template>
+<template id="tpl-E"><p>Hier wirken <strong>Kraftschluss und Formschluss zusammen</strong>.</p>
+<ul><li><strong>Kleine Belastung:</strong> Die Teile sind verspannt. Die Verbindung hält durch <strong>Kraftschluss (Reibung)</strong>.</li><li><strong>Große Belastung:</strong> Ist die Belastung zu groß für den Kraftschluss, verschieben sich die Teile gegeneinander. Dann halten die Teile <strong>formschlüssig</strong>.</li></ul>
+<p>Beispiele: <strong>Keilverbindung</strong>, <strong>Kegelverbindung mit Scheibenfeder</strong>.</p><div class="erkl"><strong>Genauer erklärt:</strong> <p>Beim <strong>Keil</strong>: Er wird zwischen Welle und Nabe eingeschlagen und klemmt beide zusammen. Normalerweise hält die Reibung. Wird das Drehmoment sehr groß, rutscht die Nabe ein kleines Stück, bis der Keil an der Nutflanke anliegt. Ab dann hält der Keil durch seine <strong>Form</strong>.</p> <p>Der Vorteil: Im normalen Betrieb sitzt alles <strong>spielfrei</strong> und wackelt nicht. Und bei Überlast gibt es trotzdem eine <strong>sichere Reserve</strong>.</p></div></template>
+<template id="tpl-F"><p>Jedes Bauteil einer Maschine wird mit einem oder mehreren <strong>Fertigungsverfahren</strong> hergestellt. Nach DIN 8580 gibt es <strong>sechs Hauptgruppen</strong>. Sie unterscheiden sich darin, ob die <strong>Form</strong> des Werkstücks geschaffen, geändert oder beibehalten wird. Außerdem kommt es darauf an, was mit dem <strong>Zusammenhalt</strong> des Werkstoffs passiert, also damit, wie fest die Teilchen des Werkstoffs miteinander verbunden sind.</p>
+<div class="tablewrap"><table><thead><tr><th>Hauptgruppe</th><th>Form / Zusammenhalt</th><th>Was passiert?</th><th>Verfahren (Beispiele)</th></tr></thead><tbody><tr><td>1  <strong>Urformen</strong><br><img class="cellimg" src="../../assets/lf3/fv_giessen_farbig.png" alt=""></td><td>Form: <strong>geschaffen</strong><br>Zusammenhalt: <strong>geschaffen</strong></td><td>Aus einem <strong>formlosen</strong> Stoff (flüssiges Metall, Kunststoff, Metallpulver) entsteht ein festes Werkstück.</td><td><strong>Gießen</strong>, Druckgießen, Spritzgießen, Schäumen, Sintern, Aufdampfen</td></tr><tr><td>2  <strong>Umformen</strong><br><img class="cellimg" src="../../assets/lf3/fv_abkanten_farbig.png" alt=""></td><td>Form: <strong>geändert</strong><br>Zusammenhalt: <strong>beibehalten</strong></td><td>Ein festes Werkstück wird durch <strong>Kräfte</strong> (Zug, Druck, Schub, Biegung) bleibend verformt. Es fällt kein Werkstoff weg.</td><td><strong>Biegen</strong>, <strong>Abkanten</strong>, <strong>Wickeln</strong>, Walzen, Schmieden, Tiefziehen, Streckrichten</td></tr><tr><td>3  <strong>Trennen</strong><br><img class="cellimg" src="../../assets/lf3/fv_schleifen_farbig.png" alt=""></td><td>Form: <strong>geändert</strong><br>Zusammenhalt: <strong>verkleinert</strong></td><td>Werkstoff wird <strong>abgetrennt</strong>: durch Zerteilen, Spanen, Abtragen, Zerlegen oder Reinigen.</td><td><strong>Sägen</strong>, <strong>Bohren</strong>, <strong>Drehen</strong>, <strong>Fräsen</strong>, <strong>Schleifen</strong>, <strong>Stoßen</strong>, <strong>Räumen</strong>, Abschneiden, Erodieren, Auseinanderschrauben, Strahlen</td></tr><tr><td>4  <strong>Fügen</strong><br><img class="cellimg" src="../../assets/lf3/fv_schweissen_farbig.png" alt=""></td><td>Form: <strong>geändert</strong><br>Zusammenhalt: <strong>vergrößert</strong></td><td>Werkstücke werden <strong>verbunden</strong>: durch Zusammenlegen, An- und Einpressen, Umformen oder Stoffverbinden.</td><td><strong>Verschrauben</strong>, <strong>Klemmen</strong>, <strong>Vernieten</strong>, <strong>Schweißen</strong>, Einpressen (z. B. Lager), Falzen, Löten, Kleben</td></tr><tr><td>5  <strong>Beschichten</strong><br><img class="cellimg" src="../../assets/lf3/fv_verchromen_farbig.png" alt=""></td><td>Form: <strong>beibehalten</strong><br>Zusammenhalt: <strong>vergrößert</strong></td><td>Eine <strong>fest haftende Schicht</strong> wird aufgebracht: aus flüssigem, pulverigem, gasförmigem oder ionisiertem Zustand.</td><td><strong>Lackieren</strong>, <strong>Pulverbeschichten</strong>, <strong>Verchromen</strong>, Verzinken (Galvanisieren), Anstreichen, Aufdampfen</td></tr><tr><td>6  <strong>Stoffeigenschaft ändern</strong><br><img class="cellimg" src="../../assets/lf3/fv_haerten_farbig.png" alt=""></td><td>Form: <strong>beibehalten</strong><br>Zusammenhalt: beibehalten, verkleinert oder vergrößert</td><td>Die <strong>Eigenschaften</strong> des Werkstoffs ändern sich (z. B. Härte), indem Stoffteilchen umgelagert, ausgesondert oder eingebracht werden.</td><td><strong>Härten</strong>, Anlassen, Vergüten, Glühen, Nitrieren, Aufkohlen</td></tr></tbody></table></div>
+<div class="merke"><strong>MERKE:</strong> Ein Bauteil durchläuft meist <strong>mehrere Hauptgruppen</strong> nacheinander. Beispiel Zahnrad: Rohling <strong>gesägt</strong> und Zähne <strong>gefräst</strong> (Trennen) → <strong>gehärtet</strong> (Stoffeigenschaft ändern) → <strong>geschliffen</strong> (Trennen).</div><div class="erkl"><strong>Genauer erklärt:</strong> <p><strong>Teilchenmodell:</strong> Stellen Sie sich den Werkstoff wie viele kleine Kugeln vor, die sich gegenseitig festhalten. Beim <strong>Urformen</strong> werden aus losen Kugeln (flüssiges Metall) fest verbundene Kugeln. Beim <strong>Trennen</strong> werden Kugeln abgetrennt (Späne). Beim <strong>Umformen</strong> verschieben sich die Kugeln, bleiben aber verbunden.</p> <p>Beim <strong>Fügen</strong> werden zwei Kugelhaufen miteinander verbunden. Beim <strong>Beschichten</strong> kommt außen eine dünne Schicht Kugeln dazu. Beim <strong>Stoffeigenschaft ändern</strong> ordnen sich die Kugeln im Inneren anders an, z. B. beim Härten. Von außen sieht man fast nichts.</p> <p><strong>Tipp:</strong> Schauen Sie immer zuerst auf die <strong>Form</strong>: Wird sie geschaffen, geändert oder bleibt sie gleich? Dann auf den <strong>Zusammenhalt</strong>: Kommt Werkstoff weg, kommt etwas dazu oder bleibt alles?</p></div></template>
+<template id="tpl-G"><p>Ein Bauteil durchläuft meist <strong>mehrere Fertigungsschritte</strong>. Die Reihenfolge ist nicht beliebig: Ein später Schritt darf einen früheren <strong>nicht beschädigen</strong>.</p>
+<div class="merke"><strong>MERKE:</strong> Faustregel: Erst die Verfahren, die die <strong>Form schaffen</strong>, dann die, die sie <strong>ändern</strong>, zuletzt die, die sie <strong>beibehalten</strong> (Spalte „Form“ in Modul F). Ausnahme: Ein Schritt würde einen vorherigen beschädigen.</div>
+<div class="tablewrap"><table><thead><tr><th>Hauptgruppe</th><th>Was folgt daraus für die Fertigung?</th></tr></thead><tbody>
+<tr><td><strong>Urformen</strong></td><td>Gussteile werden mit <strong>Bearbeitungszugabe</strong> gegossen und danach bearbeitet. Die Form ist um das <strong>Schwindmaß</strong> größer, weil das Metall beim Abkühlen schwindet.</td></tr>
+<tr><td><strong>Trennen</strong></td><td>Rohmaterial mit <strong>Aufmaß</strong> bestellen, z. B. Rundstahl Ø 30 mm für einen Bolzen Ø 25 mm.</td></tr>
+<tr><td><strong>Umformen</strong></td><td>Beim Biegen und Abkanten fällt nichts weg: Zuschnittlänge = <strong>gestreckte Länge</strong>.</td></tr>
+<tr><td><strong>Fügen</strong></td><td>Aus Einzelteilen wird eine <strong>Baugruppe</strong>, die als Ganzes weiterbearbeitet wird. <strong>Schweißen und Löten vor dem Beschichten</strong>, sonst verbrennt die Schicht. <strong>Kalte</strong> Fügeverfahren (Schrauben, Nieten, Kleben) gehen auch danach.</td></tr>
+<tr><td><strong>Beschichten</strong></td><td>Die Maße wachsen um die <strong>Schichtdicke</strong>: Gewinde und Gleitflächen abdecken. Pulverbeschichtung wird bei etwa <strong>200 °C</strong> eingebrannt: Gummi, Kunststoff und Kleber erst danach anbringen. Verzinkte Teile nicht mehr löten oder schweißen: Zink verdampft, die Dämpfe sind giftig.</td></tr>
+<tr><td><strong>Stoffeigenschaft ändern</strong></td><td><strong>Härten</strong> nach dem formgebenden Trennen (Drehen, Bohren). Das Teil kann sich beim Härten verziehen: danach nur noch <strong>schleifen</strong>.</td></tr>
+</tbody></table></div><div class="erkl"><strong>Genauer erklärt:</strong> <p><strong>Warum ist das wichtig?</strong> Stellen Sie sich vor, ein Fahrradrahmen ist schon lackiert und es soll noch ein Halter angeschweißt werden. Die Hitze verbrennt den Lack an der Schweißstelle. Der Rahmen muss ein <strong>zweites Mal zum Lackierer</strong>. Das kostet doppelt Zeit und Geld.</p> <p><strong>So prüfen Sie eine Reihenfolge:</strong> Fragen Sie bei jedem Schritt: Wird dabei etwas <strong>heiß</strong>? Fällt <strong>Werkstoff weg</strong>? Kommt eine <strong>Schicht</strong> dazu? Würde dieser Schritt etwas beschädigen, das vorher gemacht wurde? Wenn ja, muss er früher kommen.</p> <p><strong>Gehärteter Stahl</strong> ist so hart, dass man ihn kaum noch bohren oder drehen kann. Alle Bohrungen und Drehteile kommen deshalb <strong>vor</strong> das Härten. Nur Schleifen geht danach noch.</p></div></template>
+<script>
+const MODS = {"A": {"title": "A  Wirkprinzipien von Verbindungen", "quiz": [{"q": "Ein Zahnrad sitzt mit einer Passfeder auf einer Getriebewelle. Wie wird das Drehmoment übertragen?", "o": ["durch Reibung (Kraftschluss)", "durch ineinandergreifende Formen (Formschluss)", "durch Werkstoff (Stoffschluss)"], "c": 1, "h": "Die Passfeder sitzt in einer Nut in der Welle und in der Nabe.", "e": "Die Passfeder greift in beide Nuten. Das ist Formschluss."}, {"q": "Eine Klemmverbindung wird überlastet. Was passiert?", "o": ["Die Klemmung bricht sofort auseinander.", "Nichts, Klemmungen halten jede Last.", "Die Teile verrutschen gegeneinander.", "Die Teile verschweißen miteinander."], "c": 2, "h": "Eine Klemmung hält durch Reibung.", "e": "Ist die Kraft größer als die Reibung, verrutschen die Teile gegeneinander."}, {"q": "Zwei Stahlrohre eines Geländers werden verschweißt. Welches Wirkprinzip liegt vor?", "o": ["Stoffschluss", "Formschluss", "Kraftschluss"], "c": 0, "h": "Beim Schweißen verbindet geschmolzener Werkstoff die Teile.", "e": "Schweißen ist Stoffschluss. Der Werkstoff hält die Rohre zusammen."}]}, "B": {"title": "B  Reibung bei kraftschlüssigen Verbindungen", "quiz": [{"q": "Ein Maschinenschraubstock ist mit Spannpratzen auf einen Frästisch geklemmt. Was verringert die Haltekraft dieser Verbindung?", "o": ["raue Auflageflächen", "eine größere Anpresskraft", "Öl auf den Auflageflächen", "trockene, saubere Flächen"], "c": 2, "h": "Eine Klemmverbindung hält durch Reibung.", "e": "Öl verringert die Reibung. Die kraftschlüssige Klemmung hält dann schlechter."}, {"q": "Ein Wagen fährt jeden Tag über Bodenkanten. Was kann mit einer Schraubenverbindung am Wagen passieren?", "o": ["Sie lockert sich durch die Erschütterungen nach und nach.", "Sie wird durch die Erschütterungen immer fester.", "Nichts, Erschütterungen haben keine Wirkung.", "Sie wird formschlüssig."], "c": 0, "h": "Lesen Sie den letzten Punkt der Liste.", "e": "Erschütterungen können eine kraftschlüssige Verbindung nach und nach lockern."}, {"q": "Warum rutscht ein Bolzen in einer Bohrung auch dann nicht, wenn Öl dazwischen ist?", "o": ["Weil Öl die Reibung erhöht.", "Weil der Bolzen formschlüssig hält und keine Reibung braucht.", "Weil der Bolzen festgeklebt ist.", "Weil Bolzen immer aus gehärtetem Stahl sind."], "c": 1, "h": "Lesen Sie den MERKE-Kasten.", "e": "Formschluss braucht keine Reibung. Öl ändert daran nichts."}]}, "C": {"title": "C  Merkmale einer Verbindung", "quiz": [{"q": "Ein Schieberad wird auf einer Keilwelle verschoben, um den Gang zu wechseln. Welche Verbindung liegt vor?", "o": ["eine feste Verbindung", "eine bewegliche Verbindung", "eine unlösbare Verbindung"], "c": 1, "h": "Das Schieberad ändert im Betrieb seine Lage auf der Welle.", "e": "Die Lage ändert sich im Betrieb. Die Verbindung ist beweglich."}, {"q": "Ein Längsanschlag an einer Bandsäge wird verschoben und dann festgeklemmt. Ist diese Verbindung im Betrieb fest oder beweglich?", "o": ["beweglich, weil man ihn verschieben kann", "fest, weil er sich beim Arbeiten nicht bewegt", "weder fest noch beweglich", "beweglich, weil er geklemmt ist"], "c": 1, "h": "Was passiert beim Sägen mit dem Anschlag?", "e": "Verstellbare Verbindungen sind beim Arbeiten fest. „Verstellbar“ ist kein eigenes Merkmal."}, {"q": "Ein Schutzgitter ist mit Blindnieten an einem Gestell befestigt. Wie bekommen Sie das Gitter ab?", "o": ["Niete aufbohren", "Niete herausdrehen", "Niete mit dem Hammer zurückschlagen"], "c": 0, "h": "Niete sind unlösbare Verbindungen.", "e": "Unlösbare Verbindungen muss man zerstören. Niete werden aufgebohrt."}, {"q": "Ein Gehäusedeckel ist mit Schrauben befestigt. Welche Kombination passt?", "o": ["beweglich und lösbar", "fest und lösbar", "fest und unlösbar", "beweglich und unlösbar"], "c": 1, "h": "Bewegt sich der Deckel im Betrieb? Kann man die Schrauben lösen?", "e": "Der Deckel bewegt sich nicht und die Schrauben sind lösbar: fest und lösbar."}]}, "D": {"title": "D  Verbindungen passend auswählen", "quiz": [{"q": "Ein Schutzdeckel muss zur Wartung oft abgenommen werden. Welches Merkmal ist nötig?", "o": ["beweglich", "unlösbar", "stoffschlüssig", "lösbar"], "c": 3, "h": "Was muss man zur Wartung mit dem Deckel tun?", "e": "Der Deckel muss sich ohne Zerstörung abnehmen lassen: lösbar."}, {"q": "Eine Verbindung darf auch bei Öl nicht rutschen. Welche Wirkprinzipien sind geeignet?", "o": ["nur kraftschlüssig", "formschlüssig oder stoffschlüssig", "nur stoffschlüssig", "kraftschlüssig oder formschlüssig"], "c": 1, "h": "Welche Wirkprinzipien brauchen keine Reibung?", "e": "Form- und Stoffschluss brauchen keine Reibung. Öl ändert daran nichts."}, {"q": "Ein Rohr soll für immer an einem Rahmen halten und nie mehr getrennt werden. Es darf nicht rutschen. Was passt am besten?", "o": ["stoffschlüssig, z. B. schweißen", "kraftschlüssig, z. B. klemmen", "beweglich, z. B. Scharnier", "lösbar, z. B. Federstecker"], "c": 0, "h": "Prüfen Sie beide Anforderungen: nie trennen und nicht rutschen.", "e": "Stoffschluss rutscht nicht. Dass er unlösbar ist, stört hier nicht."}]}, "E": {"title": "E  Vertiefung: Vorgespannt formschlüssige Verbindungen", "quiz": [{"q": "Ein Keil wird zwischen Welle und Nabe eingetrieben. Wie wird das Drehmoment bei kleiner Belastung übertragen?", "o": ["nur formschlüssig", "zunächst durch Reibung (kraftschlüssig)", "stoffschlüssig"], "c": 1, "h": "Der eingetriebene Keil verspannt Welle und Nabe.", "e": "Durch die Verspannung entsteht Reibung. Bei kleiner Belastung reicht der Kraftschluss."}, {"q": "Was passiert bei dieser Keilverbindung, wenn die Reibung nicht mehr ausreicht?", "o": ["Die Nabe dreht frei auf der Welle.", "Die Verbindung löst sich von selbst.", "Keil und Nut liegen aneinander. Das Drehmoment wird formschlüssig übertragen."], "c": 2, "h": "Der Keil liegt in einer Nut.", "e": "Dann übernimmt die Form die Übertragung. Darum heißt die Verbindung vorgespannt formschlüssig."}]}, "F": {"title": "F  Die sechs Hauptgruppen der Fertigungsverfahren", "quiz": [{"q": "Ein Kollege fräst eine Nut in eine Welle. Zu welcher Hauptgruppe gehört das Fräsen?", "o": ["Umformen", "Trennen", "Fügen", "Urformen"], "c": 1, "h": "Beim Fräsen entstehen Späne.", "e": "Beim Fräsen wird Werkstoff abgetrennt. Das Fräsen gehört zum Trennen."}, {"q": "Ein Blech wird an der Abkantbank zu einem Winkel gebogen. Was passiert mit dem Zusammenhalt des Werkstoffs?", "o": ["Er bleibt erhalten.", "Er wird geschaffen.", "Er wird verkleinert.", "Er wird vergrößert."], "c": 0, "h": "Beim Abkanten fällt kein Werkstoff weg und es kommt nichts dazu.", "e": "Abkanten ist Umformen. Der Zusammenhalt bleibt erhalten."}, {"q": "Ein Zahnrad wird nach dem Fräsen gehärtet. Zu welcher Hauptgruppe gehört das Härten?", "o": ["Beschichten", "Trennen", "Umformen", "Stoffeigenschaft ändern"], "c": 3, "h": "Beim Härten bleibt die Form gleich. Es kommt keine Schicht dazu.", "e": "Härten ändert die Eigenschaft des Werkstoffs. Es gehört zu Stoffeigenschaft ändern."}, {"q": "Eine Welle wird verzinkt. Was passiert dabei mit der Form der Welle?", "o": ["Sie wird geschaffen.", "Sie wird geändert.", "Sie wird beibehalten."], "c": 2, "h": "Beim Verzinken kommt nur eine dünne Schicht auf die Oberfläche.", "e": "Verzinken ist Beschichten. Die Form der Welle wird beibehalten."}]}, "G": {"title": "G  Reihenfolge der Fertigungsschritte", "quiz": [{"q": "Ein Halter ist schon pulverbeschichtet. Jetzt soll noch eine Lasche angeschweißt werden. Was passiert?", "o": ["Nichts, die Beschichtung hält die Hitze aus.", "Die Schweißnaht wird schöner.", "Die Beschichtung verbrennt an der Schweißstelle. Der Halter muss noch einmal zum Beschichter.", "Die Lasche wird automatisch mitbeschichtet."], "c": 2, "h": "Was steht in der Zeile „Fügen“?", "e": "Schweißen gehört vor das Beschichten, sonst verbrennt die Schicht."}, {"q": "Ein Bolzen soll hart und sehr genau sein. Welche Reihenfolge ist richtig?", "o": ["härten → drehen → schleifen", "drehen → härten → schleifen", "schleifen → härten → drehen", "drehen → schleifen → härten"], "c": 1, "h": "Was kann beim Härten mit dem Teil passieren?", "e": "Erst drehen, dann härten. Weil sich das Teil beim Härten verziehen kann, wird zuletzt geschliffen."}, {"q": "Eine Gummidichtung soll auf ein pulverbeschichtetes Blech geklebt werden. Wann wird geklebt?", "o": ["vor dem Pulverbeschichten", "nach dem Pulverbeschichten", "während des Einbrennens im Ofen", "egal, die Reihenfolge spielt keine Rolle"], "c": 1, "h": "Bei welcher Temperatur wird die Pulverbeschichtung eingebrannt?", "e": "Die Pulverbeschichtung wird bei etwa 200 °C eingebrannt. Gummi und Kleber kommen erst danach."}]}};
+const AREAS = {1: ['A','B','C','D','E'], 2: ['F','G']};
+const BASIC = {1: ['A','B','C','D'], 2: ['F','G']};
+let area = 1, current = null, answered = {};
+let done = new Set();
+try { done = new Set(JSON.parse(sessionStorage.getItem('lf3_fv2_done') || '[]')); } catch (e) {}
+function save() { try { sessionStorage.setItem('lf3_fv2_done', JSON.stringify([...done])); } catch (e) {} }
+function msg(id, text, kind) { const m = document.getElementById(id); m.className = 'msg on ' + kind; m.textContent = text; }
+function clearMsg(id) { document.getElementById(id).className = 'msg'; }
+function locked(k) { return k === 'E' && !['A','B','C','D'].every(x => done.has(x)); }
+function showArea(a) {
+  area = a; closeModule();
+  [1, 2, 3].forEach(x => {
+    document.getElementById('tab-' + x).classList.toggle('on', a === x);
+    document.getElementById('cards-' + x).style.display = a === x ? 'grid' : 'none';
+  });
+  try { history.replaceState(null, '', '#bereich' + a); } catch (e) {}
+  refresh();
+}
+function refresh() {
+  Object.keys(MODS).forEach(k => {
+    const c = document.getElementById('card-' + k);
+    c.classList.toggle('done', done.has(k)); c.classList.toggle('locked', locked(k));
+  });
+  Object.keys(QUIZ).forEach(k => document.getElementById('card-' + k).classList.toggle('done', qdone.has(k)));
+  if (area === 3) {
+    const qk = Object.keys(QUIZ), qn = qk.filter(k => qdone.has(k)).length;
+    document.getElementById('prog').style.width = (qn / qk.length * 100) + '%';
+    document.getElementById('plbl').textContent = 'Bereich 3: ' + qn + ' von ' + qk.length + ' Quizzes bestanden';
+    const qb = document.getElementById('badge'), allq = qn === qk.length;
+    qb.classList.toggle('on', allq);
+    if (allq) { document.getElementById('badge-t').textContent = 'Bereich 3 geschafft!'; document.getElementById('badge-p').textContent = 'Sie haben alle vier Quizzes bestanden.'; }
+    return;
+  }
+  const ks = AREAS[area], n = ks.filter(k => done.has(k)).length;
+  const p = document.getElementById('prog');
+  p.style.width = Math.max(n / ks.length * 100, 0) + '%';
+  document.getElementById('plbl').textContent = 'Bereich ' + area + ': ' + n + ' von ' + ks.length + ' Modulen abgeschlossen';
+  const b = document.getElementById('badge');
+  const basicDone = BASIC[area].every(k => done.has(k));
+  b.classList.toggle('on', basicDone);
+  if (basicDone) {
+    document.getElementById('badge-t').textContent = area === 1 ? 'Bereich 1 geschafft!' : 'Bereich 2 geschafft!';
+    document.getElementById('badge-p').textContent = (area === 1 && !done.has('E')) ? 'Die Vertiefung E ist jetzt freigeschaltet.' : 'Sie haben alle Verständnis-Checks dieses Bereichs bestanden.';
+  }
+}
+function openModule(k) {
+  clearMsg('omsg');
+  if (locked(k)) { msg('omsg', '🔒 Die Vertiefung E wird freigeschaltet, wenn die Module A bis D abgeschlossen sind.', 'warn'); return; }
+  current = k; answered = {};
+  const m = MODS[k];
+  let h = '<h2>' + m.title + '</h2>' + document.getElementById('tpl-' + k).innerHTML;
+  h += '<div class="check"><h3>📝 Verständnis-Check</h3>';
+  m.quiz.forEach((q, i) => {
+    h += '<div class="q" id="q' + i + '"><div class="qt">' + (i + 1) + '. ' + q.q + '</div>';
+    q.o.forEach((o, j) => { h += '<button class="opt" id="o' + i + '_' + j + '" onclick="pick(' + i + ',' + j + ')">' + o + '</button>'; });
+    h += '<div class="fb" id="fb' + i + '"></div></div>';
+  });
+  h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
+  const v = document.getElementById('view'); v.innerHTML = h; v.classList.add('on');
+  document.getElementById('overview').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+function pick(i, j) {
+  const q = MODS[current].quiz[i];
+  q.o.forEach((_, x) => document.getElementById('o' + i + '_' + x).classList.toggle('sel', x === j));
+  const ok = j === q.c; answered[i] = ok;
+  const box = document.getElementById('q' + i), fb = document.getElementById('fb' + i);
+  box.className = 'q ' + (ok ? 'ok' : 'no');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? '✓ Richtig! ' + q.e : '✗ Noch nicht richtig. Hinweis: ' + q.h;
+}
+function finish() {
+  const n = MODS[current].quiz.length;
+  for (let i = 0; i < n; i++) if (!answered[i]) { msg('vmsg', 'Beantworten Sie zuerst alle Fragen richtig.', 'warn'); return; }
+  const wasE = done.has('E');
+  done.add(current); save();
+  closeModule();
+  msg('omsg', '🎉 Modul ' + current + ' abgeschlossen!' + (['A','B','C','D'].includes(current) && ['A','B','C','D'].every(x => done.has(x)) && !wasE ? ' 🔓 Die Vertiefung E ist freigeschaltet.' : ''), 'good');
+  refresh();
+}
+function closeModule() {
+  cq = null;
+  const v = document.getElementById('view'); v.classList.remove('on'); v.innerHTML = '';
+  document.getElementById('overview').style.display = 'block';
+}
+const QUIZ = {"Q1": {"area": 1, "nr": "1.1", "title": "Quiz 1.1: Verbindungen – Grundlagen", "qs": [{"t": "dd", "q": "Welches Wirkprinzip ist beschrieben?", "r": [{"x": "Die Teile greifen mit ihrer Form ineinander.", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 0}, {"x": "Die Teile werden aufeinandergepresst und halten durch Reibung.", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 1}, {"x": "Werkstoff hält die Teile zusammen.", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 2}]}, {"t": "mc", "q": "Welche Verbindung ist stoffschlüssig?", "o": ["Keilwellenverbindung", "Stiftverbindung", "Klemmverbindung", "Klebeverbindung"], "c": 3}, {"t": "mc", "q": "Wodurch wird die Reibung in einer kraftschlüssigen Verbindung größer?", "o": ["durch einen Tropfen Öl", "durch eine größere Anpresskraft", "durch Fett auf den Flächen", "durch glatt polierte Flächen"], "c": 1}, {"t": "mc", "q": "Eine Riemenscheibe ist mit einem Stift auf einer Welle befestigt. Der Stift geht quer durch Nabe und Welle. Welches Wirkprinzip liegt vor?", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 0}, {"t": "mc", "q": "Sandra Keller stellt fest: Eine Klemmverbindung an einem Förderband rutscht durch. Auf den Klemmflächen ist Fett. Was ist die Ursache?", "o": ["Das Fett macht die Verbindung formschlüssig.", "Das Fett erhöht die Anpresskraft.", "Das Fett macht die Flächen rau.", "Das Fett verringert die Reibung."], "c": 3}, {"t": "mc", "q": "Was bedeutet „lösbare Verbindung“?", "o": ["Man kann die Teile ohne Zerstörung zerlegen und wieder verwenden.", "Die Teile bewegen sich im Betrieb gegeneinander.", "Die Teile werden durch Werkstoff zusammengehalten.", "Man muss die Verbindung aufbohren oder absägen."], "c": 0}, {"t": "mc", "q": "Was bedeutet „feste Verbindung“?", "o": ["Die Teile bewegen sich im Betrieb gegeneinander.", "Die Teile lassen sich nicht ohne Zerstörung zerlegen.", "Die Teile sind immer verschweißt oder verklebt.", "Die Teile haben im Betrieb immer die gleiche Lage zueinander."], "c": 3}, {"t": "dd", "q": "Lösbar oder unlösbar? Ordnen Sie zu.", "r": [{"x": "Stiftverbindung", "o": ["lösbar", "unlösbar"], "c": 0}, {"x": "Nietverbindung", "o": ["lösbar", "unlösbar"], "c": 1}, {"x": "Klemmverbindung", "o": ["lösbar", "unlösbar"], "c": 0}, {"x": "Klebeverbindung", "o": ["lösbar", "unlösbar"], "c": 1}, {"x": "Keilwellenverbindung", "o": ["lösbar", "unlösbar"], "c": 0}]}, {"t": "dd", "q": "Fest oder beweglich? Ordnen Sie zu.", "r": [{"x": "Scharnier einer Schutztür", "o": ["fest", "beweglich"], "c": 1}, {"x": "Zahnrad mit Passfeder auf einer Getriebewelle", "o": ["fest", "beweglich"], "c": 0}, {"x": "Zahnrad und Zahnstange", "o": ["fest", "beweglich"], "c": 1}, {"x": "angeschraubter Motorhalter", "o": ["fest", "beweglich"], "c": 0}]}, {"t": "mc", "q": "Wie zerlegt man eine unlösbare Verbindung?", "o": ["Man zerstört die Verbindungsstelle oder ein Bauteil.", "Man löst die Mutter und zieht die Schraube heraus.", "Man zieht die Passfeder aus der Nut.", "Man verschiebt die Nabe auf der Welle."], "c": 0}, {"t": "mc", "q": "Jede Verbindung hat drei Merkmale. Welche sind das?", "o": ["Werkstoff, Farbe und Größe", "Wirkprinzip, fest oder beweglich sowie lösbar oder unlösbar", "fest oder beweglich, schwer oder leicht, groß oder klein", "Wirkprinzip, Preis und Gewicht"], "c": 1, "h": "Denken Sie an Modul C.", "e": "Wirkprinzip, fest oder beweglich, lösbar oder unlösbar."}, {"t": "mc", "q": "Welche Verbindung ist beweglich und unlösbar?", "o": ["ein Deckel mit vier Schrauben", "das vernietete Gelenk einer Zange", "ein Schieberad auf einer Keilwelle", "eine Schweißnaht an einem Rahmen"], "c": 1}, {"t": "mc", "q": "Der Schlitten einer Drehmaschine fährt im Betrieb auf seiner Führung hin und her. Welche Verbindung liegt zwischen Schlitten und Führung vor?", "o": ["eine stoffschlüssige Verbindung", "eine feste Verbindung", "eine bewegliche Verbindung", "eine unlösbare Verbindung"], "c": 2}, {"t": "mc", "q": "An einer Maschine ist ein Warnschild aufgeklebt. Es soll durch ein neues ersetzt werden. Was stimmt?", "o": ["Die Klebung ist beweglich. Das Schild lässt sich verschieben.", "Die Klebung ist unlösbar. Das alte Schild wird dabei zerstört.", "Die Klebung ist lösbar. Das alte Schild kann wieder verwendet werden.", "Die Klebung ist formschlüssig. Das Schild lässt sich ausklinken."], "c": 1}, {"t": "dd", "q": "Welche Kombination passt zu diesen Bauteilen?", "r": [{"x": "Grundrahmen aus verschweißten Profilen", "o": ["fest und lösbar", "fest und unlösbar", "beweglich und lösbar", "beweglich und unlösbar"], "c": 1}, {"x": "Motor mit Schrauben auf einer Konsole", "o": ["fest und lösbar", "fest und unlösbar", "beweglich und lösbar", "beweglich und unlösbar"], "c": 0}, {"x": "Zahnrad treibt die Zahnstange einer Hubvorrichtung an", "o": ["fest und lösbar", "fest und unlösbar", "beweglich und lösbar", "beweglich und unlösbar"], "c": 2}]}]}, "Q2": {"area": 1, "nr": "1.2", "title": "Quiz 1.2: Verbindungen – Praxis", "qs": [{"t": "mc", "q": "Wie überträgt eine Pressverbindung das Drehmoment?", "o": ["durch Werkstoff, der die Teile verbindet", "durch Reibung", "durch ineinandergreifende Formen"], "c": 1}, {"t": "dd", "q": "Welches Wirkprinzip liegt bei diesen Verbindungen an einer Maschine vor?", "r": [{"x": "Nabe auf einer Keilwelle", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 0}, {"x": "Lagerring in ein Gehäuse eingepresst", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 1}, {"x": "Blechhalter an ein Rohr gelötet", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 2}, {"x": "Nabe auf einem Kegel festgezogen (ohne Feder)", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 1}]}, {"t": "mc", "q": "Meister Thomas Brandl braucht für ein Getriebe eine Welle-Nabe-Verbindung, die auch mit Öl im Getriebe sicher nicht rutscht. Welche wählen Sie?", "o": ["Passfederverbindung", "Kegelverbindung ohne Feder", "Pressverbindung", "Klemmverbindung"], "c": 0}, {"t": "mc", "q": "Eine Klemmverbindung soll besser halten. Die Schraube darf aber nicht stärker angezogen werden. Was hilft?", "o": ["eine dünnere Schraube einsetzen", "Klemmflächen reinigen und entfetten", "Klemmflächen dünn einölen", "Klemmflächen glatt polieren"], "c": 1}, {"t": "mc", "q": "Eine Antriebsrolle drückt auf eine Stahlplatte und schiebt sie weiter. Warum hat die Rolle einen Gummibelag?", "o": ["Gummi auf Stahl gibt weniger Reibung als Stahl auf Stahl.", "Gummi macht die Verbindung stoffschlüssig.", "Gummi auf Stahl gibt mehr Reibung als Stahl auf Stahl.", "Gummi macht die Verbindung formschlüssig."], "c": 2}, {"t": "mc", "q": "Eine Schraubenverbindung (Kraftschluss) wird überlastet. Was passiert zuerst?", "o": ["Die Schraube bricht sofort.", "Die Teile verrutschen gegeneinander.", "Die Teile verschweißen miteinander.", "Nichts, Schrauben halten jede Last."], "c": 1, "h": "Wodurch hält eine Schraubenverbindung?", "e": "Bei Überlastung verrutschen kraftschlüssig verbundene Teile gegeneinander."}, {"t": "dd", "q": "Vervollständigen Sie die Aussage von Murat Arslan.", "r": [{"x": "„Eine Schraubenverbindung hält durch ___", "o": ["Formschluss.", "Kraftschluss.", "Stoffschluss."], "c": 1}, {"x": "Kommt Öl zwischen die Flächen, wird die Reibung ___“", "o": ["größer.", "kleiner.", "nicht verändert."], "c": 1}]}, {"t": "mc", "q": "Zwei Stahlteile eines Gestells sollen dauerhaft durch Werkstoff zusammengehalten werden. Welches Verfahren wählen Sie?", "o": ["Klemmen", "Verschrauben", "Verstiften", "Schweißen"], "c": 3}, {"t": "mc", "q": "Selin fragt: „Warum sind Schutzhauben meistens angeschraubt und nicht angeschweißt?“ Was antworten Sie?", "o": ["Die Haube soll sich im Betrieb bewegen können.", "Eine Schweißnaht hält an Schutzhauben nicht.", "Man kann sie für Wartung abnehmen, ohne etwas zu zerstören.", "Schrauben sind stoffschlüssig und halten deshalb besser."], "c": 2}, {"t": "mc", "q": "Ein Kettenrad sitzt mit einer Passfeder auf einer Welle. Das Kettenrad ist abgenutzt. Welche Aussage stimmt?", "o": ["Die Verbindung ist beweglich und lösbar. Das Kettenrad bleibt.", "Die Verbindung ist fest und unlösbar. Die Welle wird mit getauscht.", "Die Verbindung ist beweglich und unlösbar. Alles wird getauscht.", "Die Verbindung ist fest und lösbar. Das Kettenrad wird einzeln getauscht."], "c": 3}, {"t": "mc", "q": "Ein Anschlag muss in der Fertigung oft verstellt und danach wieder festgemacht werden. Welche Verbindung ist geeignet?", "o": ["Nietverbindung", "Klebeverbindung", "Schweißverbindung", "Klemmverbindung"], "c": 3}, {"t": "mc", "q": "Jonas Wagner sagt: „Ein Scharnier ist unlösbar, weil es sich bewegt.“ Was stimmt?", "o": ["Richtig. Ein Scharnier ist eine feste Verbindung.", "Falsch. Ob lösbar, hängt vom Zerlegen ab, nicht von der Bewegung.", "Falsch. Bewegliche Verbindungen sind immer stoffschlüssig.", "Richtig. Bewegliche Verbindungen sind immer unlösbar."], "c": 1}, {"t": "dd", "q": "Die beiden Klingen einer Blechschere drehen sich um einen vernieteten Bolzen. Vervollständigen Sie den Satz.", "r": [{"x": "Die Verbindung der Klingen ist ___", "o": ["fest", "beweglich"], "c": 1}, {"x": "und ___ .", "o": ["lösbar", "unlösbar"], "c": 1}]}, {"t": "dd", "q": "Ein Zahnriemenrad ist mit einer Klemmbuchse auf der Welle befestigt (Klemmverbindung). Ordnen Sie zu.", "r": [{"x": "fest oder beweglich?", "o": ["fest", "beweglich"], "c": 0}, {"x": "lösbar oder unlösbar?", "o": ["lösbar", "unlösbar"], "c": 0}, {"x": "Wirkprinzip?", "o": ["Formschluss", "Kraftschluss", "Stoffschluss"], "c": 1}]}, {"t": "mc", "q": "Vertiefung: Eine Nabe ist mit einer Mutter auf einen Kegel gezogen. Zusätzlich sitzt eine Scheibenfeder in der Nut. Wie wird ein sehr großes Drehmoment übertragen, wenn die Reibung nicht mehr reicht?", "o": ["durch Werkstoff zwischen Nabe und Kegel", "weiterhin nur durch Reibung", "über die Flächen von Scheibenfeder und Nut", "gar nicht, die Nabe dreht dann durch"], "c": 2}]}, "Q3": {"area": 2, "nr": "2.1", "title": "Quiz 2.1: Fertigungsverfahren – Grundlagen", "qs": [{"t": "mc", "q": "Wie viele Hauptgruppen der Fertigungsverfahren gibt es nach DIN 8580?", "o": ["vier", "fünf", "sechs", "acht"], "c": 2}, {"t": "dd", "q": "Ordnen Sie jedem Verfahren die passende Hauptgruppe zu.", "r": [{"x": "Gießen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 0}, {"x": "Biegen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 1}, {"x": "Bohren", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 2}, {"x": "Löten", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 3}]}, {"t": "mc", "q": "Bei welcher Hauptgruppe entsteht aus einem formlosen Stoff ein festes Werkstück?", "o": ["Fügen", "Umformen", "Beschichten", "Urformen"], "c": 3}, {"t": "dd", "q": "Vervollständigen Sie den Satz.", "r": [{"x": "Beim Umformen wird die Form ___", "o": ["geschaffen.", "geändert.", "beibehalten."], "c": 1}, {"x": "und der Zusammenhalt wird ___", "o": ["geschaffen.", "beibehalten.", "verkleinert.", "vergrößert."], "c": 1}]}, {"t": "mc", "q": "Was passiert beim Trennen mit dem Zusammenhalt des Werkstoffs?", "o": ["Er wird geschaffen.", "Er wird verkleinert.", "Er bleibt erhalten.", "Er wird vergrößert."], "c": 1}, {"t": "mc", "q": "Welches Verfahren gehört zur Hauptgruppe Beschichten?", "o": ["Lackieren", "Glühen", "Sägen", "Schmieden"], "c": 0}, {"t": "mc", "q": "Welches Verfahren gehört zur Hauptgruppe „Stoffeigenschaft ändern“?", "o": ["Räumen", "Nitrieren", "Walzen", "Kleben"], "c": 1}, {"t": "mc", "q": "Welches Verfahren gehört NICHT zum Trennen?", "o": ["Strahlen", "Erodieren", "Tiefziehen", "Stoßen"], "c": 2}, {"t": "mc", "q": "Ein Lieferant presst Metallpulver in eine Form und erhitzt es. So entstehen kleine Zahnräder (Sintern). Zu welcher Hauptgruppe gehört das?", "o": ["Stoffeigenschaft ändern", "Umformen", "Urformen", "Fügen"], "c": 2}, {"t": "mc", "q": "Selin sagt: „Beim Tiefziehen eines Blechnapfs fällt Werkstoff weg.“ Was stimmt?", "o": ["Ja. Tiefziehen ist Trennen, es entstehen Späne.", "Nein. Tiefziehen ist Urformen, die Form wird geschaffen.", "Ja. Beim Tiefziehen wird der Zusammenhalt verkleinert.", "Nein. Tiefziehen ist Umformen, der Zusammenhalt bleibt."], "c": 3}, {"t": "mc", "q": "Ein Schaltschrank wird lackiert. Welche Aussage stimmt?", "o": ["Die Form wird geändert, der Zusammenhalt bleibt.", "Die Form wird geschaffen, der Zusammenhalt auch.", "Die Form bleibt, der Zusammenhalt wird verkleinert.", "Die Form bleibt, der Zusammenhalt wird vergrößert."], "c": 3}, {"t": "mc", "q": "Jonas Wagner baut einen defekten Motor auseinander und schraubt dazu den Deckel ab. Zu welcher Hauptgruppe gehört das Auseinanderschrauben?", "o": ["Trennen", "Fügen", "Urformen", "Umformen"], "c": 0}, {"t": "mc", "q": "Ein Lieferant stellt Pumpengehäuse aus flüssigem Gusseisen her. Was passiert dabei mit Form und Zusammenhalt?", "o": ["Form geändert, Zusammenhalt beibehalten", "Form geändert, Zusammenhalt verkleinert", "Form geschaffen, Zusammenhalt geschaffen", "Form beibehalten, Zusammenhalt vergrößert"], "c": 2}, {"t": "dd", "q": "Für eine Förderanlage wird ein Halter gefertigt. Ordnen Sie jedem Schritt die Hauptgruppe zu.", "r": [{"x": "Blechstreifen von der Tafel abschneiden", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 2}, {"x": "Streifen zu einem Winkel biegen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 1}, {"x": "Winkel an eine Grundplatte schweißen", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 3}, {"x": "Halter pulverbeschichten", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 4}]}, {"t": "mc", "q": "Bei welchem Paar gehören beide Verfahren zur gleichen Hauptgruppe?", "o": ["Schmieden und Streckrichten", "Lackieren und Fräsen", "Sägen und Gießen", "Kleben und Glühen"], "c": 0}]}, "Q4": {"area": 2, "nr": "2.2", "title": "Quiz 2.2: Reihenfolge der Fertigungsschritte – Praxis", "qs": [{"t": "dd", "q": "Was folgt daraus für die Fertigung? Ordnen Sie zu.", "r": [{"x": "Rundstahl für einen gedrehten Bolzen beschaffen", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 0}, {"x": "Welle galvanisch verzinken", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 2}, {"x": "Zahnrad härten", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 3}, {"x": "Blechstreifen zu einem Winkel abkanten", "o": ["mit Aufmaß bestellen", "Zuschnitt = gestreckte Länge", "Maße wachsen um die Schichtdicke", "danach nur noch schleifen"], "c": 1}], "h": "Modul G, Tabelle.", "e": "Trennen: Aufmaß; Beschichten: Schichtdicke; Härten: danach schleifen; Umformen: gestreckte Länge."}, {"t": "mc", "q": "Ein Gestell aus Rohren wird geschweißt und pulverbeschichtet. Welche Reihenfolge ist richtig?", "o": ["pulverbeschichten → sägen → schweißen", "sägen → pulverbeschichten → schweißen", "schweißen → sägen → pulverbeschichten", "sägen → schweißen → pulverbeschichten"], "c": 3, "h": "Was passiert mit einer Beschichtung beim Schweißen?", "e": "Erst Form schaffen (sägen), dann fügen (schweißen), zuletzt beschichten."}, {"t": "mc", "q": "Warum geht ein geschweißtes Gestell als Ganzes zum Beschichter und nicht jedes Rohr einzeln?", "o": ["Einzelne Rohre kann man nicht beschichten.", "Beim Schweißen nach dem Beschichten würde die Schicht an den Nähten verbrennen. Als Baugruppe ist es außerdem nur eine Fahrt.", "Der Beschichter nimmt nur große Teile an.", "Damit die Rohre beim Beschichten zusammengeschweißt werden."], "c": 1, "h": "Denken Sie an die Zeile „Fügen“.", "e": "Erst fügen, dann die ganze Baugruppe beschichten."}, {"t": "mc", "q": "Ein Gussteil wird mit Bearbeitungszugabe gegossen. Warum?", "o": ["Damit es schwerer wird.", "Damit danach genug Werkstoff zum Drehen oder Fräsen da ist.", "Damit es nicht rostet.", "Damit die Gießform länger hält."], "c": 1, "h": "Was passiert nach dem Gießen mit dem Gussteil?", "e": "Gussteile werden nach dem Gießen spanend bearbeitet. Dafür braucht man zusätzlichen Werkstoff."}, {"t": "mc", "q": "Eine Antriebswelle soll eine harte und sehr genaue Lagerstelle bekommen. Welche Reihenfolge ist sinnvoll?", "o": ["härten → schleifen → drehen", "drehen → härten → schleifen", "härten → drehen → schleifen", "schleifen → drehen → härten"], "c": 1}, {"t": "mc", "q": "Die Gießform ist etwas größer als das fertige Gussteil. Warum?", "o": ["Das Metall schwindet beim Abkühlen.", "Das Metall dehnt sich beim Abkühlen aus.", "Damit das Gussteil leichter aus der Form geht.", "Weil die Form beim Gießen schmilzt."], "c": 0, "h": "Was passiert mit Metall, wenn es abkühlt?", "e": "Metall schwindet beim Abkühlen. Die Form ist deshalb um das Schwindmaß größer."}, {"t": "mc", "q": "Ein Rohr ist schon verzinkt. Jetzt soll noch ein Halter angelötet werden. Was ist das Problem?", "o": ["Zink macht das Löten leichter.", "Kein Problem, Löten ist kalt.", "Das Zink verdampft bei der Hitze. Die Dämpfe sind giftig. Erst löten, dann verzinken.", "Das Lot hält nur auf Zink."], "c": 2, "h": "Lesen Sie die Zeile „Beschichten“.", "e": "Verzinkte Teile nicht mehr löten oder schweißen. Erst fügen, dann verzinken."}, {"t": "mc", "q": "Eine Moosgummi-Dichtung soll auf einen Deckel geklebt werden, der pulverbeschichtet wird. Wann wird geklebt?", "o": ["vor dem Pulverbeschichten", "während des Einbrennens", "nach dem Pulverbeschichten", "vor dem Zuschneiden"], "c": 2, "h": "Wie heiß wird es beim Einbrennen?", "e": "Die Pulverbeschichtung wird bei etwa 200 °C eingebrannt. Gummi und Kleber kommen erst danach."}, {"t": "mc", "q": "Was passiert beim Schweißen mit einer Pulverbeschichtung an der Schweißstelle?", "o": ["Sie wird härter und schützt besser.", "Sie verbrennt. Die Stelle kann danach rosten.", "Sie wird dicker und glatter.", "Sie bleibt unverändert erhalten."], "c": 1}, {"t": "mc", "q": "Ein Typenschild wird an ein pulverbeschichtetes Gehäuse genietet. Warum darf das nach dem Beschichten passieren?", "o": ["Weil Nieten ein kaltes Fügeverfahren ist. Die Beschichtung verbrennt nicht.", "Weil Niete die Beschichtung reparieren.", "Weil man beschichtete Teile nur nieten kann.", "Das darf nicht passieren."], "c": 0, "h": "Wird es beim Nieten heiß?", "e": "Kalte Fügeverfahren wie Nieten, Schrauben und Kleben beschädigen die Beschichtung nicht."}, {"t": "mc", "q": "Eine schon gehärtete Welle soll noch eine Querbohrung bekommen. Was stimmt?", "o": ["Kein Problem, gehärtete Teile lassen sich besonders gut bohren.", "Gehärteter Stahl lässt sich kaum noch bohren. Die Bohrung gehört vor das Härten.", "Man bohrt einfach mit Öl.", "Die Welle muss danach verzinkt werden."], "c": 1, "h": "Lesen Sie die Zeile „Stoffeigenschaft ändern“.", "e": "Alle spanenden Schritte außer Schleifen kommen vor das Härten."}, {"t": "mc", "q": "Ein Gewinde in einem Bauteil soll beim Beschichten nicht zugesetzt werden. Was tun Sie?", "o": ["Das Gewinde nach dem Beschichten nachschweißen.", "Das Gewinde vor dem Beschichten abdecken.", "Das Bauteil vor dem Beschichten härten.", "Nichts, Beschichtungen sind ganz dünn."], "c": 1, "h": "Was passiert beim Beschichten mit den Maßen?", "e": "Die Schicht trägt auf. Gewinde und Gleitflächen werden abgedeckt."}, {"t": "dd", "q": "Bringen Sie die Schritte für einen gehärteten Bolzen in die richtige Reihenfolge.", "r": [{"x": "1. Schritt", "o": ["härten", "Rundstahl sägen", "schleifen", "Bolzen drehen"], "c": 1}, {"x": "2. Schritt", "o": ["härten", "Rundstahl sägen", "schleifen", "Bolzen drehen"], "c": 3}, {"x": "3. Schritt", "o": ["härten", "Rundstahl sägen", "schleifen", "Bolzen drehen"], "c": 0}, {"x": "4. Schritt", "o": ["härten", "Rundstahl sägen", "schleifen", "Bolzen drehen"], "c": 2}], "h": "Erst Form schaffen und ändern, dann härten.", "e": "sägen → drehen → härten → schleifen."}, {"t": "dd", "q": "Ein Lagerbolzen für eine Hebebühne entsteht in mehreren Schritten. Ordnen Sie jedem Schritt die Hauptgruppe zu.", "r": [{"x": "Rundstahl wird im Walzwerk aus einem Block hergestellt.", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 1}, {"x": "Der Bolzen wird aus dem Rundstahl gedreht.", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 2}, {"x": "Die Oberfläche des Bolzens wird nitriert.", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 5}, {"x": "Der Bolzen wird in eine Lasche eingepresst.", "o": ["Urformen", "Umformen", "Trennen", "Fügen", "Beschichten", "Stoffeigenschaft ändern"], "c": 3}]}, {"t": "mc", "q": "Wie lautet die Faustregel für die Reihenfolge der Fertigungsschritte?", "o": ["Zuerst beschichten, damit nichts rostet.", "Erst die Form schaffen, dann ändern, zuletzt beibehalten. Kein Schritt darf einen früheren beschädigen.", "Die Reihenfolge ist egal.", "Zuerst härten, dann alles andere."], "c": 1, "h": "Lesen Sie den MERKE-Kasten in Modul G.", "e": "Erst Form schaffen, dann ändern, zuletzt beibehalten, mit der Ausnahme, dass kein Schritt einen früheren beschädigen darf."}]}};
+
+let qdone = new Set(), qstate = {}, cq = null;
+try { qdone = new Set(JSON.parse(sessionStorage.getItem('lf3_fv2_quiz_done') || '[]')); qstate = JSON.parse(sessionStorage.getItem('lf3_fv2_quiz_state') || '{}'); } catch (e) {}
+function qsave() { try { sessionStorage.setItem('lf3_fv2_quiz_done', JSON.stringify([...qdone])); sessionStorage.setItem('lf3_fv2_quiz_state', JSON.stringify(qstate)); } catch (e) {} }
+function qst(id) {
+  if (!qstate[id]) qstate[id] = { a: {}, checked: false, fix: {}, first: null };
+  return qstate[id];
+}
+// Auswertung einer Frage: 'ok' | 'no' | 'open'; parts = Ergebnis je Antwortfeld
+function qeval(id, i) {
+  const q = QUIZ[id].qs[i], s = qst(id), a = s.a[i];
+  if (q.t === 'mc') {
+    if (a === undefined || a === null) return { st: 'open', parts: [null] };
+    return { st: a === q.c ? 'ok' : 'no', parts: [a === q.c] };
+  }
+  const parts = q.r.map((r, k) => (a && a[k] !== undefined && a[k] !== null && a[k] >= 0) ? a[k] === r.c : null);
+  const st = parts.some(p => p === false) ? 'no' : (parts.some(p => p === null) ? 'open' : 'ok');
+  return { st, parts };
+}
+function openQuiz(id) {
+  clearMsg('omsg'); cq = id; current = null;
+  renderQuiz(); document.getElementById('overview').style.display = 'none';
+  document.getElementById('view').classList.add('on');
+  window.scrollTo(0, 0);
+}
+function renderQuiz() {
+  const id = cq, Q = QUIZ[id], s = qst(id);
+  let h = '<h2>' + Q.title + '</h2><p class="qintro">Beantworten Sie alle 15 Fragen. Klicken Sie danach ganz unten auf <strong>Prüfen</strong>. Mit <strong>Korrigieren</strong> werden nur die falschen Antworten entfernt und Sie können diese Fragen neu beantworten.</p>';
+  Q.qs.forEach((q, i) => {
+    const ev = s.checked ? qeval(id, i) : null;
+    const fx = s.fix[i] || [];
+    h += '<div class="qq' + (ev ? ' ' + ev.st : '') + '" id="qq' + i + '"><div class="qt"><span class="qn">' + (i + 1) + '.</span> ' + q.q + '</div>';
+    if (q.t === 'mc') {
+      const a = s.a[i], lock = s.checked || fx[0];
+      q.o.forEach((o, j) => {
+        let cls = 'qopt' + (a === j ? ' sel' : '');
+        if (a === j && (s.checked || fx[0])) cls += (j === q.c ? ' r' : ' w');
+        h += '<button class="' + cls + '" id="qo' + i + '_' + j + '" onclick="qpick(' + i + ',' + j + ')"' + (lock ? ' disabled' : '') + '><span>' + o + (a === j && (s.checked || fx[0]) ? (j === q.c ? ' <span class="mark r">✓</span>' : ' <span class="mark w">✗</span>') : '') + '</span></button>';
+      });
+    } else {
+      const a = s.a[i] || [];
+      q.r.forEach((r, k) => {
+        const v = (a[k] === undefined || a[k] === null) ? -1 : a[k];
+        const lock = s.checked || fx[k];
+        let cls = '';
+        if (s.checked || fx[k]) cls = v < 0 ? (s.checked ? 'e' : '') : (v === r.c ? 'r' : 'w');
+        h += '<div class="ddrow"><span class="dx">' + r.x + '</span><select id="qs' + i + '_' + k + '" class="' + cls + '" onchange="qsel(' + i + ',' + k + ',this.value)"' + (lock ? ' disabled' : '') + '><option value="-1">– bitte wählen –</option>';
+        r.o.forEach((o, j) => { h += '<option value="' + j + '"' + (v === j ? ' selected' : '') + '>' + o + '</option>'; });
+        h += '</select>' + (cls === 'r' ? '<span class="mark r">✓</span>' : cls === 'w' ? '<span class="mark w">✗</span>' : '') + '</div>';
+      });
+    }
+    if (ev) h += '<div class="qstat ' + ev.st + '">' + (ev.st === 'ok' ? '✓ Richtig' : ev.st === 'no' ? '✗ Nicht richtig' : '⚠ Nicht vollständig beantwortet') + '</div>';
+    h += '</div>';
+  });
+  const res = s.checked ? Q.qs.map((_, i) => qeval(id, i).st) : [];
+  const nOk = res.filter(x => x === 'ok').length, all = s.checked && nOk === Q.qs.length;
+  h += '<div class="actions">';
+  h += '<button class="b p" onclick="qcheck()"' + (s.checked ? ' disabled' : '') + '>Prüfen</button>';
+  h += '<button class="b k" onclick="qcorrect()"' + (s.checked && !all ? '' : ' disabled') + '>Korrigieren</button>';
+  h += '<button class="b s" onclick="qrepeat()">Wiederholen</button>';
+  h += '<button class="b s" onclick="closeModule()">← Übersicht</button></div>';
+  h += '<div class="msg" id="qmsg"></div>';
+  document.getElementById('view').innerHTML = h;
+  if (s.checked) {
+    if (all) msg('qmsg', '🎉 Alle ' + Q.qs.length + ' Fragen richtig! Quiz ' + Q.nr + ' bestanden.' + (s.first !== null && s.first < Q.qs.length ? ' Beim ersten Prüfen hatten Sie ' + s.first + ' von ' + Q.qs.length + ' Fragen richtig.' : ''), 'good');
+    else msg('qmsg', nOk + ' von ' + Q.qs.length + ' Fragen richtig. Klicken Sie auf „Korrigieren“ und beantworten Sie die markierten Fragen neu.', 'warn');
+  }
+}
+function qpick(i, j) {
+  const s = qst(cq); if (s.checked || (s.fix[i] || [])[0]) return;
+  s.a[i] = j; qsave();
+  QUIZ[cq].qs[i].o.forEach((_, x) => document.getElementById('qo' + i + '_' + x).classList.toggle('sel', x === j));
+}
+function qsel(i, k, v) {
+  const s = qst(cq); if (s.checked) return;
+  if (!s.a[i]) s.a[i] = []; s.a[i][k] = parseInt(v, 10); qsave();
+}
+function qcheck() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  s.checked = true;
+  const nOk = Q.qs.filter((_, i) => qeval(id, i).st === 'ok').length;
+  if (s.first === null) s.first = nOk;
+  if (nOk === Q.qs.length) qdone.add(id);
+  qsave(); renderQuiz(); refresh();
+  document.getElementById('qmsg').scrollIntoView({ block: 'center' });
+}
+function qcorrect() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  let first = -1;
+  Q.qs.forEach((q, i) => {
+    const ev = qeval(id, i);
+    if (ev.st !== 'ok' && first < 0) first = i;
+    if (q.t === 'mc') {
+      if (ev.parts[0] === true) s.fix[i] = [true]; else { delete s.a[i]; s.fix[i] = [false]; }
+    } else {
+      s.fix[i] = ev.parts.map(p => p === true);
+      if (!s.a[i]) s.a[i] = [];
+      ev.parts.forEach((p, k) => { if (p !== true) s.a[i][k] = -1; });
+    }
+  });
+  s.checked = false; qsave(); renderQuiz();
+  if (first >= 0) document.getElementById('qq' + first).scrollIntoView({ block: 'start' });
+}
+function qrepeat() {
+  qstate[cq] = { a: {}, checked: false, fix: {}, first: null }; qsave(); renderQuiz();
+  window.scrollTo(0, 0);
+}
+showArea(location.hash === '#bereich3' ? 3 : (location.hash === '#bereich2' ? 2 : 1));
+</script>
+</body>
+</html>

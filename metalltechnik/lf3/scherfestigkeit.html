@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wissensportal – Scherfestigkeit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0b5563;--teal2:#0e6b7c;--orange:#f39229;--bg:#f4f7f8;--line:#d6e0e3;--text:#1f2d33;--muted:#55666d}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px}
+.top .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:54px}
+.top .t1{font-weight:700;color:var(--teal);font-size:1.15rem}
+.top .t2{color:var(--muted);font-size:.9rem}
+.variant{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem}
+.variant a{padding:6px 12px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600}
+.variant a.on{background:var(--teal);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.back{font-size:.9rem;margin-bottom:10px}.back a{color:var(--teal2)}
+h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{flex:1 1 240px;padding:12px 16px;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;color:var(--muted);text-align:left;font-family:inherit}
+.tab small{display:block;font-weight:400;font-size:.85rem}
+.tab.on{border-color:var(--teal);color:var(--teal);background:#e6f1f3}
+.pwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 12px;margin-bottom:4px}
+.progress{position:relative;background:#e3eaec;border-radius:999px;height:28px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,#9fd8c9,#5cc08f);transition:width .4s}
+.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--text);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;position:relative;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
+.mcard:hover:not(.locked){border-color:var(--teal)}
+.mcard .ic{font-size:2rem}
+.mcard h3{color:var(--teal);font-size:1.1rem;margin:6px 0}
+.mcard p{color:var(--muted);font-size:.95rem}
+.mcard.done{border-color:#22a06b}
+.mcard.done::after{content:"✓";position:absolute;top:10px;right:12px;background:#22a06b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mcard.locked{opacity:.55;cursor:not-allowed;border-style:dashed}
+.mcard.locked::after{content:"🔒";position:absolute;top:10px;right:12px}
+.mcard.vertiefung{background:#fff8ef;border-color:#f6c58d}
+a.mcard{text-decoration:none;color:inherit;display:block}
+.mcard.zusatz{border-style:dotted}
+.mcard.quiz{background:#f2f8f9}
+.view{display:none;background:#fff;border:2px solid var(--line);border-radius:12px;padding:22px}
+.view.on{display:block}
+.view h2{color:var(--teal);font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
+.view p{margin-bottom:10px}
+.view ul{margin:0 0 12px 22px}.view li{margin-bottom:6px}
+.tablewrap{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #c5d2d6;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e6eef0;color:var(--teal)}
+img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
+.merke{background:#fff4cc;border:2px solid #e9c862;border-radius:8px;padding:12px 14px;margin:12px 0}
+figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.85rem;color:var(--muted)}
+.erkl{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;padding:10px 14px;margin:14px 0}.erkl p{margin:6px 0}
+.erk{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;margin:14px 0;overflow:hidden}
+.erk-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:none;padding:11px 14px;font-family:inherit;font-size:1rem;font-weight:700;color:#1d5e8f;cursor:pointer;text-align:left}
+.erk-h:hover{background:#d9ebf7}
+.erk-h:focus-visible{outline:3px solid #2a7ab8;outline-offset:-3px}
+.erk-h .arr{flex:0 0 22px;transition:transform .2s}
+.erk-h[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.erk-b{padding:2px 14px 10px}
+.erk-b[hidden]{display:none}
+.erk-b p{margin:6px 0}
+.skizzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+.skizzen figure{margin:0;background:#fff;border:1px solid #b9d3e6;border-radius:8px;padding:8px;text-align:left}
+.skizzen figure svg{width:100%;height:auto;display:block}
+.skizzen figcaption{font-size:.88rem;color:var(--text);margin-top:4px}
+.check{margin-top:22px;background:#f1f6f7;border-radius:10px;padding:16px}
+.check h3{color:var(--teal);margin-bottom:12px}
+.q{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.q.ok{border-color:#22a06b;background:#effaf4}.q.no{border-color:#d9534f;background:#fdf0ef}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.opt:hover{background:#e6f1f3}.opt.sel{border-color:var(--teal);border-width:2px}
+.fb{display:none;margin-top:8px;padding:10px;border-radius:6px;font-size:.95rem}
+.fb.ok{display:block;background:#22a06b;color:#fff}.fb.no{display:block;background:#d9534f;color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b{padding:12px 20px;border-radius:8px;border:none;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+.b.p{background:var(--teal);color:#fff}.b.s{background:#7a8a90;color:#fff}.b.k{background:var(--orange);color:#1f2d33}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:8px;font-weight:600}
+.msg.on{display:block}.msg.warn{background:#fdecc8;color:#7a4b00}.msg.good{background:#d7f3e3;color:#11603a}
+.badge{display:none;margin-top:16px;background:linear-gradient(135deg,var(--teal),#22a06b);color:#fff;border-radius:12px;padding:22px;text-align:center}
+.badge.on{display:block}.badge .big{font-size:2.6rem}
+.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+.qintro{color:var(--muted);margin-bottom:14px}
+.qq{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.qq.ok{border-color:#22a06b;background:#effaf4}.qq.no{border-color:#d9534f;background:#fdf0ef}.qq.open{border-color:#e0a030;background:#fff8e8}
+.qq .qt{font-weight:700;margin-bottom:8px}
+.qq .qn{display:inline-block;min-width:2em;color:var(--teal)}
+.qopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.qopt::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border:2px solid #7a8a90;border-radius:50%;background:#fff}
+.qopt.sel{border-color:var(--teal);border-width:2px;background:#e6f1f3}
+.qopt.sel::before{border-color:var(--teal);background:radial-gradient(circle,var(--teal) 45%,#fff 50%)}
+.qopt:hover:not(:disabled){background:#e6f1f3}
+.qopt:disabled{cursor:default;opacity:.75}
+.qopt.sel.r{border-color:#22a06b;background:#d7f3e3;opacity:1}.qopt.sel.r::before{border-color:#22a06b;background:radial-gradient(circle,#22a06b 45%,#fff 50%)}
+.qopt.sel.w{border-color:#d9534f;background:#fbdcdb;opacity:1}.qopt.sel.w::before{border-color:#d9534f;background:radial-gradient(circle,#d9534f 45%,#fff 50%)}
+.ddrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid #e3eaec}
+.ddrow:first-of-type{border-top:none}
+.ddrow .dx{flex:1 1 260px}
+.ddrow select{flex:0 1 300px;max-width:100%;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.ddrow select.r{border-color:#22a06b;background:#d7f3e3;opacity:1;color:inherit}.ddrow select.w{border-color:#d9534f;background:#fbdcdb;opacity:1;color:inherit}
+.ddrow select.e{border-color:#e0a030;background:#fff8e8}
+.mark{font-weight:700;margin-left:4px}.mark.r{color:#11603a}.mark.w{color:#b52b27}
+.qstat{margin-top:8px;font-size:.92rem;font-weight:600}.qstat.ok{color:#11603a}.qstat.no{color:#b52b27}.qstat.open{color:#7a4b00}
+
+.qopt.chk::before{border-radius:4px}
+.qopt.chk.sel::before{background:var(--teal);border-color:var(--teal)}
+.qopt.chk.sel.r::before{background:#22a06b;border-color:#22a06b}.qopt.chk.sel.w::before{background:#d9534f;border-color:#d9534f}
+table.mx th,table.mx td{text-align:center}table.mx td.mxt{text-align:left}
+table.mx th:first-child{border:none;background:none}
+table.mx input[type=radio]{width:22px;height:22px;accent-color:var(--teal)}
+tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{background:#fff8e8}
+.numrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:4px 0}
+.numin{width:9em;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.numin.wide{width:min(100%,20em)}
+.numin.r,.numrow select.r{border-color:#22a06b;background:#d7f3e3}.numin.w,.numrow select.w{border-color:#d9534f;background:#fbdcdb}.numin.e,.numrow select.e{border-color:#e0a030;background:#fff8e8}
+.numrow select{padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.unit{font-weight:700;color:var(--teal)}
+.sim{background:#f1f6f7;border:2px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.simrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px}
+.simrow label{flex:0 0 12em;font-weight:600}
+.simrow input[type=range]{flex:1 1 200px;accent-color:var(--teal);height:28px}
+.simrow select{padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff}
+#sim-svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.simcalc p{margin:4px 0}
+.simbar{position:relative;height:24px;background:#e3eaec;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0 4px}
+.simbar-fill{height:100%;width:0;transition:width .15s}.simbar-fill.ok{background:#5cc08f}.simbar-fill.no{background:#e57a76}
+.simbar-mark{position:absolute;top:0;bottom:0;left:47%;width:3px;background:#1f2d33}
+.simbarlbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.simverdict{font-weight:600;margin-top:8px}
+.banner{background:#fff4e0;border:2px solid #f6c58d;border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:700}
+.banner.tim{background:#e8f3fb;border-color:#9cc7e4;color:#1d5e8f}
+.zcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+.zn{flex:0 0 auto;background:var(--orange);color:#1f2d33;font-weight:800;border-radius:8px;padding:6px 12px}
+.hilfe{background:#fff;border:2px solid #cfe1ee;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.hilfe strong.hh{color:#1d5e8f}
+.term{color:#1d5e8f;font-weight:600;border-bottom:2px dotted #1d5e8f;cursor:pointer;position:relative;white-space:nowrap}
+.pop{position:absolute;z-index:50;background:#1f2d33;color:#fff;padding:8px 12px;border-radius:8px;font-size:.9rem;font-weight:400;line-height:1.4;white-space:normal;width:15em;max-width:80vw;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pop::after{content:"";position:absolute;top:100%;left:var(--ax,20px);border:7px solid transparent;border-top-color:#1f2d33}
+@media (max-width:600px){.simrow label{flex:1 1 100%}}
+@media (max-width:600px){
+ body{font-size:16px}table{font-size:.88rem}th,td{padding:6px}.view{padding:14px}main{padding:14px 10px 30px}
+ .variant{margin-left:0;width:100%}
+ .ddrow select{flex:1 1 100%}.actions .b{flex:1 1 45%}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+ table.stack tr{border:1px solid #c5d2d6;border-radius:8px;margin-bottom:10px;background:#fff;overflow:hidden}
+ table.stack td{border:none;border-bottom:1px solid #e3eaec;padding:6px 10px}
+ table.stack td:last-child{border-bottom:none}
+ table.stack td::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.03em}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <img src="../../assets/logo_rednitz_anlagenbau.png" alt="Rednitz Anlagenbau GmbH">
+  <div><div class="t1">Wissensportal</div><div class="t2">Rednitz Anlagenbau GmbH · Ausbildungsabteilung</div></div>
+  <div class="variant">Sprache: <a data-f="scherfestigkeit.html" href="scherfestigkeit.html" class="on">Standard</a><a data-f="scherfestigkeit_einfach.html" href="scherfestigkeit_einfach.html" class="">Einfach</a></div>
+</div></div>
+<main>
+  <div class="back"><a href="index.html">← Übersicht Grundlagen der Metalltechnik</a></div>
+  <h1>Scherfestigkeit</h1>
+  <p class="lead">Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check. Ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach können Sie die Quizzes bearbeiten. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
+  <div class="tabs">
+    <button class="tab" id="tab-1" onclick="showArea(1)">Bereich 1: Module<small>Module A bis D und Vertiefung E</small></button>
+    <button class="tab" id="tab-2" onclick="showArea(2)">Bereich 2: Quizzes<small>Zwei Quizzes zur Scherfestigkeit</small></button>
+  </div>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">Bereich 1: 0 von 5 Modulen abgeschlossen</span></div></div>
+  <div id="overview">
+    <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">✂️</div><h3>A  Abscheren und Scherfläche</h3><p>Wie wird ein Steckbolzen belastet? Abscheren, Scherfläche, einschnittig und zweischnittig.</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🔩</div><h3>B  Werkstoff und Grenzen eines Bolzens</h3><p>Werkstoff C45 und die zwei Grenzen eines Bolzens: Scherfließgrenze und Scherfestigkeit.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">🛡️</div><h3>C  Sicherheit</h3><p>Warum ein Bolzen nie bis an seine Grenze belastet wird und was die Sicherheitszahl macht.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">🧮</div><h3>D  Festigkeitsnachweis Schritt für Schritt</h3><p>Die fünf Schritte vom Festigkeitsnachweis, am Beispiel eines Absteckbolzens.</p></button><button class="mcard vertiefung" id="card-E" onclick="openModule('E')"><div class="ic">⭐</div><h3>E  Vertiefung: Scherspannung ausprobieren</h3><p>Vertiefung: Durchmesser, Kraft und Scherflächen verändern und die Scherspannung live sehen.</p></button><a class="mcard zusatz" href="scherfestigkeit_zusatz.html"><div class="ic">📋</div><h3>Zusatz: Schon fertig?</h3><p>Zusatzaufträge von Frau Keller und Tipps von Tim. Ohne Verständnis-Check.</p></a></div>
+    <div class="cards" id="cards-2"><button class="mcard quiz" id="card-Q1" onclick="openQuiz('Q1')"><div class="ic">🧩</div><h3>Quiz 1: Scherfestigkeit – Grundlagen</h3><p>15 Fragen zu Abscheren, Grenzen, Sicherheit und Nachweis. Zum Einstieg.</p></button><button class="mcard quiz" id="card-Q2" onclick="openQuiz('Q2')"><div class="ic">🏆</div><h3>Quiz 2: Scherfestigkeit – Praxis</h3><p>15 Fragen mit Fällen aus der Werkstatt und Rechnungen. Für Fortgeschrittene.</p></button></div>
+    <div class="msg" id="omsg"></div>
+    <div class="badge" id="badge"><div class="big">🏅</div><h2 id="badge-t"></h2><p id="badge-p"></p></div>
+  </div>
+  <div class="view" id="view"></div>
+</main>
+<div class="foot">Interne Schulungsunterlage der Ausbildungsabteilung · Rednitz Anlagenbau GmbH · Stand 12/2026</div>
+<template id="tpl-A"><p>Ein Steckbolzen verbindet Bauteile <strong>formschlüssig</strong>. Drückt ein Bauteil quer auf den Bolzen, will es ihn an der Fuge zum nächsten Bauteil abschneiden wie eine Schere (Bild 1). Diese Beanspruchung heißt <strong>Abscheren</strong>. Der gefährdete Querschnitt heißt <strong>Scherfläche</strong>.</p><figure><img src="../../assets/lf3/scher_bild1_laschenverbindung.png" alt="Bild 1: Zwei Laschen werden in entgegengesetzte Richtungen gezogen, der Bolzen steckt durch beide, die Scherfläche liegt in der Fuge"><figcaption>Bild 1: Laschenverbindung, einschnittig</figcaption></figure><ul><li>Eine Scherfläche liegt immer in der <strong>Fuge zwischen zwei Bauteilen</strong>, die sich gegeneinander verschieben wollen.</li><li>Zählen Sie die Fugen, durch die der Bolzen geht: eine Fuge = <strong>einschnittig</strong>, zwei Fugen = <strong>zweischnittig</strong>.</li><li>Tragen <strong>mehrere Bolzen</strong> gemeinsam eine Last, teilt sich die Kraft auf. Bei gleichmäßiger Verteilung trägt jeder Bolzen den gleichen Anteil.</li></ul><p>Bilder zu ein- und zweischnittig: Tabellenbuch, Stichwort <strong>„Abscherung“</strong>.</p><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Stellen Sie sich eine <strong>Schere</strong> vor: Zwei Klingen gleiten dicht aneinander vorbei und schneiden dazwischen das Papier. Beim Bolzen sind die zwei Bauteile die „Klingen“. Der Bolzen ist das „Papier“.</p><p>Die <strong>Fuge</strong> ist die Stelle, an der zwei Bauteile aneinanderliegen. Entscheidend ist, <strong>welche Bauteile sich gegeneinander verschieben wollen</strong>. Dort liegt eine Scherfläche.</p><p><strong>Kraft aufteilen:</strong> Hängen zwei gleiche Bolzen an einer Last, trägt jeder die Hälfte. Bei drei gleichen Bolzen trägt jeder ein Drittel.</p></div></div></template>
+<template id="tpl-B"><p>Unsere Steckbolzen bestehen aus dem Vergütungsstahl <strong>C45</strong> nach DIN EN ISO 683-1, Zustand <strong>normalgeglüht (+N)</strong>, Oberfläche blank und geölt. Die Festigkeitswerte R<sub>m</sub> und R<sub>e</sub> entnehmen Sie der Werkstoffnorm. Werte für C45: Tabellenbuch, Stichwort <strong>„Vergütungsstähle“</strong>.</p><p>In unserem Prüflabor scheren wir Bolzen in einer Prüfmaschine langsam ab (<strong>Scherversuch</strong>). Dabei zeigen sich zwei Grenzen:</p><div class="tablewrap"><table class="stack"><thead><tr><th>Grenze</th><th>Was passiert?</th><th>Folge beim Steckbolzen</th></tr></thead><tbody><tr><td data-l="Grenze"><strong>Scherfließgrenze</strong> τ<sub>aF</sub></td><td data-l="Was passiert?">Der Bolzen verformt sich <strong>bleibend</strong>, er verbiegt sich an den Fugen.</td><td data-l="Folge beim Steckbolzen">Er klemmt in der Bohrung und lässt sich nicht mehr ziehen.</td></tr><tr><td data-l="Grenze"><strong>Scherfestigkeit</strong> τ<sub>aB</sub></td><td data-l="Was passiert?">Der Bolzen <strong>schert ab</strong>.</td><td data-l="Folge beim Steckbolzen">Die gehaltenen Teile stürzen herab.</td></tr></tbody></table></div><figure><img src="../../assets/lf3/scher_bild2_ueberlastung.png" alt="Bild 2: Ein überlasteter Bolzen verformt sich erst bleibend, dann schert er ab"><figcaption>Bild 2: Ein überlasteter Bolzen verformt sich erst bleibend, dann schert er ab.</figcaption></figure><div class="merke"><strong>MERKE:</strong> Steckbolzen legen wir gegen die <strong>Scherfließgrenze</strong> aus. Sie wird aus der Streckgrenze R<sub>e</sub> des Werkstoffs abgeleitet.</div><p>Streckgrenze → Scherfließgrenze: Tabellenbuch, Stichwort <strong>„Festigkeitslehre“</strong>.</p><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Biegen Sie eine <strong>Büroklammer</strong> ein kleines Stück und lassen Sie los: Sie federt zurück. Biegen Sie weiter, bleibt sie <strong>verformt</strong>. Genau das passiert an der <strong>Scherfließgrenze</strong>. Biegen Sie noch weiter, bricht sie: Das entspricht der <strong>Scherfestigkeit</strong>.</p><p>Ein Steckbolzen, der sich bleibend verformt hat, klemmt in der Bohrung. Man bekommt ihn nicht mehr heraus. Darum darf er nicht einmal die Fließgrenze erreichen.</p></div></div></template>
+<template id="tpl-C"><p>Ein Bolzen darf nie bis an seine Grenze belastet werden. Gründe:</p><ul><li><strong>Stöße und Schwingungen</strong> im Betrieb, z. B. beim Anfahren und Bremsen von Maschinen</li><li><strong>Werkstofffehler</strong>, die man von außen nicht sieht</li><li><strong>unsichere Lastannahmen</strong>, z. B. Überlast durch Fehlbedienung</li></ul><p>Deshalb ist die <strong>zulässige Scherspannung</strong> um die <strong>Sicherheitszahl</strong> ν kleiner als die Grenze (Bild 3). Sicherheitszahl: Tabellenbuch, Stichwort <strong>„Festigkeitslehre“</strong>.</p><figure><img src="../../assets/lf3/scher_bild3_grenzen.png" alt="Bild 3: Schaubild mit Scherfestigkeit oben, darunter Scherfließgrenze, darunter die zulässige Scherspannung; zwischen den beiden unteren Linien liegt die Sicherheit"><figcaption>Bild 3: Grenzen und zulässige Scherspannung</figcaption></figure><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Eine Brücke mit einem Schild „Höchstens 30 t“ hält in Wirklichkeit viel mehr aus. Der Unterschied ist die <strong>Sicherheit</strong>. So ist es auch beim Bolzen: Wir rechnen nur mit einem Teil dessen, was er höchstens aushält.</p><p>Je <strong>größer die Sicherheitszahl</strong>, desto <strong>kleiner</strong> die zulässige Scherspannung und desto größer der Abstand zur Grenze.</p></div></div></template>
+<template id="tpl-D"><p>Anwendungsbeispiel: Absteckbolzen <strong>Ø10</strong> an einem Hubtisch, <strong>einschnittig</strong>, <strong>ein</strong> Bolzen trägt F = <strong>2000 N</strong>, Werkstoff <strong>S235JR</strong>.</p><div class="tablewrap"><table class="stack"><thead><tr><th>Schritt</th><th>Beispiel</th></tr></thead><tbody><tr><td data-l="Schritt"><strong>1  Kraft je Bolzen</strong></td><td data-l="Beispiel">ein Bolzen trägt alles: F = 2000 N</td></tr><tr><td data-l="Schritt"><strong>2  Scherfläche</strong></td><td data-l="Beispiel">einschnittig: S = π · (10 mm)² : 4 = 78,5 mm²</td></tr><tr><td data-l="Schritt"><strong>3  vorhandene Scherspannung</strong></td><td data-l="Beispiel">τ<sub>a</sub> = 2000 N : 78,5 mm² ≈ 25,5 N/mm²</td></tr><tr><td data-l="Schritt"><strong>4  zulässige Scherspannung</strong></td><td data-l="Beispiel">R<sub>e</sub> = 235 N/mm² (Werkstoffnorm) → τ<sub>aF</sub> ≈ 0,6 · 235 N/mm² ≈ 141 N/mm² → τ<sub>a zul</sub> = 141 N/mm² : 1,5 = 94 N/mm²</td></tr><tr><td data-l="Schritt"><strong>5  vergleichen</strong></td><td data-l="Beispiel">25,5 N/mm² ≤ 94 N/mm² → der Bolzen hält</td></tr></tbody></table></div><div class="merke"><strong>MERKE:</strong> Ein Bolzen hält, wenn die vorhandene Scherspannung τ<sub>a</sub> <strong>nicht größer</strong> ist als die zulässige Scherspannung τ<sub>a zul</sub>.</div><p>Formeln: Tabellenbuch, Stichwort <strong>„Abscherung“</strong>.</p><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Die Schritte hängen aufeinander auf: Aus der <strong>Kraft</strong> und der <strong>Scherfläche</strong> folgt die <strong>vorhandene</strong> Spannung. Aus dem <strong>Werkstoff</strong> und der <strong>Sicherheitszahl</strong> folgt die <strong>zulässige</strong> Spannung. Zum Schluss vergleichen Sie beide.</p><p>Achten Sie auf die <strong>Einheiten</strong>: Kraft in N, Fläche in mm², dann kommt die Spannung in N/mm² heraus.</p></div></div></template>
+<template id="tpl-E"><p>Hier können Sie ausprobieren, wie sich die <strong>Scherspannung</strong> ändert. Stellen Sie Durchmesser, Kraft und Zahl der Scherflächen ein und beobachten Sie die Rechnung. Als Vergleich dient der Beispielbolzen aus Abschnitt 6.5 (S235JR, ν = 1,5).</p><div class="sim"><div class="simrow"><label for="sim-d">Durchmesser d: <span id="sim-dv"></span></label><input type="range" id="sim-d" min="4" max="24" step="1" value="12"></div><div class="simrow"><label for="sim-f">Kraft F: <span id="sim-fv"></span></label><input type="range" id="sim-f" min="500" max="8000" step="100" value="3000"></div><div class="simrow"><label for="sim-n">Zahl der Scherflächen:</label><select id="sim-n"><option value="1">1 (einschnittig)</option><option value="2">2 (zweischnittig)</option></select></div><svg id="sim-svg" viewBox="0 0 440 140" role="img" aria-label="Querschnitt des Bolzens"></svg><div class="simcalc"><p id="sim-s"></p><p id="sim-t"></p></div><div class="simbar"><div class="simbar-fill ok" id="sim-bar"></div><div class="simbar-mark"></div></div><div class="simbarlbl"><span>0</span><span>Marke: 94 N/mm² (Beispielbolzen)</span><span>200 N/mm²</span></div><p class="simverdict" id="sim-v"></p></div><p>Probieren Sie nacheinander aus: Was passiert mit der Scherspannung, wenn Sie nur den <strong>Durchmesser</strong>, nur die <strong>Kraft</strong> oder nur die <strong>Zahl der Scherflächen</strong> verändern? Beantworten Sie danach den Verständnis-Check.</p></template>
+<script>
+const CFG = {"sk": "lf3_040", "order": ["A", "B", "C", "D", "E"], "qorder": ["Q1", "Q2"], "vert": "E", "lock": {"E": ["A", "B", "C", "D"]}, "lockText": "A bis D", "qintro": "Beantworten Sie alle 15 Fragen. Klicken Sie danach ganz unten auf <strong>Prüfen</strong>. Mit <strong>Korrigieren</strong> werden nur die falschen Antworten entfernt und Sie können diese neu beantworten. Mit <strong>Wiederholen</strong> löschen Sie alle Antworten."};
+const MODS = {"A": {"title": "A  Abscheren und Scherfläche", "quiz": [{"q": "Zwei Bleche liegen übereinander und werden in entgegengesetzte Richtungen gezogen. Ein Bolzen steckt durch beide. Wo liegt die Scherfläche?", "o": ["im Bolzenkopf", "in der Fuge zwischen den beiden Blechen", "am unteren Bolzenende", "in der Mitte des oberen Blechs"], "c": 1, "h": "Die Scherfläche liegt dort, wo sich zwei Bauteile gegeneinander verschieben wollen.", "e": "Dort wollen sich die Bleche gegeneinander verschieben. Die Fuge ist die Scherfläche."}, {"q": "Ein Bolzen geht durch zwei Fugen. Wie heißt diese Belastung?", "o": ["einschnittig", "dreischnittig", "zweischnittig"], "c": 2, "h": "Zählen Sie die Fugen: eine Fuge = einschnittig.", "e": "Zwei Fugen bedeuten zwei Scherflächen: zweischnittig."}, {"q": "Zwei gleiche Bolzen tragen gemeinsam eine Last, die Kraft verteilt sich gleichmäßig. Die Gesamtkraft beträgt 6000 N. Wie viel trägt jeder Bolzen?", "o": ["3000 N", "6000 N", "12 000 N", "1500 N"], "c": 0, "h": "Bei gleichmäßiger Verteilung trägt jeder Bolzen den gleichen Anteil.", "e": "6000 N : 2 = 3000 N je Bolzen."}, {"q": "Wie heißt die Beanspruchung, wenn ein Bauteil quer auf den Bolzen drückt und ihn abschneiden will?", "o": ["Knicken", "Verdrehen", "Dehnen", "Abscheren"], "c": 3, "h": "Denken Sie an eine Schere.", "e": "Quer wirkende Kräfte, die den Bolzen abschneiden wollen: Abscheren."}]}, "B": {"title": "B  Werkstoff und Grenzen eines Bolzens", "quiz": [{"q": "Ein Steckbolzen wird so stark belastet, dass er die Scherfließgrenze überschreitet. Was passiert?", "o": ["Er schert sofort ab.", "Er verformt sich bleibend und klemmt in der Bohrung.", "Er bleibt unverändert.", "Er wird härter und lässt sich leichter ziehen."], "c": 1, "h": "Lesen Sie in der Tabelle die Zeile „Scherfließgrenze“.", "e": "An der Scherfließgrenze verformt sich der Bolzen bleibend. Er klemmt in der Bohrung."}, {"q": "Welche der beiden Grenzen liegt höher?", "o": ["Die Scherfestigkeit liegt höher als die Scherfließgrenze.", "Die Scherfließgrenze liegt höher als die Scherfestigkeit.", "Beide liegen gleich hoch."], "c": 0, "h": "Betrachten Sie Bild 2: Was passiert zuerst, was danach?", "e": "Zuerst verformt sich der Bolzen bleibend (Scherfließgrenze), erst bei noch höherer Belastung schert er ab (Scherfestigkeit)."}, {"q": "Aus welchem Wert des Werkstoffs wird die Scherfließgrenze abgeleitet?", "o": ["aus der Dichte", "aus dem Preis", "aus der Streckgrenze", "aus der Bolzenlänge"], "c": 2, "h": "Lesen Sie den MERKE-Kasten.", "e": "Die Scherfließgrenze wird aus der Streckgrenze R<sub>e</sub> abgeleitet."}, {"q": "Sandra Keller hat einen Bolzen gefunden, der in zwei Teile zerfallen ist. Welche Grenze wurde erreicht?", "o": ["die Scherfließgrenze", "die Scherfestigkeit", "die zulässige Scherspannung"], "c": 1, "h": "Der Bolzen ist nicht nur verformt, sondern abgeschert.", "e": "Ein abgescherter Bolzen hat die Scherfestigkeit erreicht."}]}, "C": {"title": "C  Sicherheit", "quiz": [{"q": "Warum wird ein Bolzen nie bis an seine Grenze belastet?", "o": ["Weil die Grenze nur geschätzt ist und deshalb immer falsch ist.", "Weil sich ein Bolzen im Betrieb immer erwärmt.", "Weil sonst die Bohrung zu groß wird.", "Im Betrieb können Stöße, unsichtbare Werkstofffehler und unsichere Lastannahmen auftreten."], "c": 3, "h": "Im Abschnitt stehen drei Gründe.", "e": "Das sind die drei Gründe: Stöße und Schwingungen, Werkstofffehler, unsichere Lastannahmen."}, {"q": "Welche Aussage zur zulässigen Scherspannung stimmt?", "o": ["Sie ist um die Sicherheitszahl kleiner als die Grenze.", "Sie ist gleich groß wie die Grenze.", "Sie ist um die Sicherheitszahl größer als die Grenze.", "Sie hat nichts mit der Grenze zu tun."], "c": 0, "h": "Schauen Sie sich Bild 3 an.", "e": "Die zulässige Scherspannung liegt um die Sicherheitszahl unter der Grenze."}, {"q": "Ein Förderband wird oft ruckartig angefahren und gebremst. Welcher Grund für die Sicherheit trifft hier besonders zu?", "o": ["Werkstofffehler", "Stöße und Schwingungen", "unsichere Lastannahmen"], "c": 1, "h": "Was geschieht beim ruckartigen Anfahren?", "e": "Beim Anfahren und Bremsen entstehen Stöße und Schwingungen."}]}, "D": {"title": "D  Festigkeitsnachweis Schritt für Schritt", "quiz": [{"q": "Womit beginnt der Festigkeitsnachweis?", "o": ["Mit dem Vergleichen der Spannungen", "Mit der zulässigen Scherspannung", "Mit der Kraft je Bolzen", "Mit dem Bolzendurchmesser aus dem Katalog"], "c": 2, "h": "Ohne Kraft kann man keine Spannung berechnen.", "e": "Zuerst bestimmen Sie die Kraft je Bolzen, dann die Scherfläche."}, {"q": "Ein einschnittiger Bolzen hat die Scherfläche S. Welche Fläche setzen Sie ein?", "o": ["Die Kreisfläche des Bolzenquerschnitts, einmal.", "Die Kreisfläche des Bolzenquerschnitts, zweimal.", "Die Fläche des Bolzenkopfes.", "Die Mantelfläche des Bolzens."], "c": 0, "h": "Eine Fuge = eine Scherfläche.", "e": "Einschnittig: eine Scherfläche, also die Kreisfläche einmal."}, {"q": "Bei einem Bolzen ist die vorhandene Scherspannung 40 N/mm², die zulässige 60 N/mm². Was gilt?", "o": ["Der Bolzen hält nicht.", "Der Bolzen hält.", "Man kann es nicht sagen."], "c": 1, "h": "Lesen Sie den MERKE-Kasten.", "e": "40 N/mm² ist nicht größer als 60 N/mm²: Der Bolzen hält."}, {"q": "Bei einem anderen Bolzen ist die vorhandene Scherspannung 70 N/mm², die zulässige 65 N/mm². Was gilt?", "o": ["Der Bolzen hält nicht.", "Der Bolzen hält.", "Man kann es nicht sagen."], "c": 0, "h": "Ist die vorhandene Scherspannung größer als die zulässige?", "e": "70 N/mm² ist größer als 65 N/mm²: Der Bolzen hält nicht."}]}, "E": {"title": "E  Vertiefung: Scherspannung ausprobieren", "quiz": [{"q": "Vertiefung: Dieselbe Kraft wirkt auf denselben Bolzen, einmal einschnittig und einmal zweischnittig. Wie unterscheidet sich die Scherspannung?", "o": ["Zweischnittig ist sie halb so groß.", "Zweischnittig ist sie doppelt so groß.", "Sie ist gleich groß.", "Zweischnittig ist sie viermal so groß."], "c": 0, "h": "Mit der Zahl der Scherflächen ändert sich die Fläche, auf die sich die Kraft verteilt.", "e": "Zwei Scherflächen verteilen die Kraft auf die doppelte Fläche: Die Spannung halbiert sich."}, {"q": "Vertiefung: Die Kraft auf einen Bolzen verdoppelt sich, alles andere bleibt gleich. Was passiert mit der Scherspannung?", "o": ["Sie halbiert sich.", "Sie verdoppelt sich.", "Sie bleibt gleich.", "Sie vervierfacht sich."], "c": 1, "h": "Probieren Sie es oben in der Simulation aus.", "e": "Spannung = Kraft : Fläche. Doppelte Kraft bei gleicher Fläche bedeutet doppelte Spannung."}, {"q": "Vertiefung: Der Bolzendurchmesser wird verdoppelt, alles andere bleibt gleich. Was passiert mit der Scherspannung?", "o": ["Sie sinkt auf die Hälfte.", "Sie bleibt gleich.", "Sie sinkt auf ein Viertel.", "Sie verdoppelt sich."], "c": 2, "h": "Die Fläche enthält den Durchmesser zum Quadrat.", "e": "Die Fläche wächst mit dem Quadrat des Durchmessers: doppelter Durchmesser, vierfache Fläche, ein Viertel der Spannung."}]}};
+const QUIZ = {"Q1": {"title": "Quiz 1: Scherfestigkeit – Grundlagen", "name": "Quiz 1", "qs": [{"t": "txt", "k": "W", "q": "Kräfte wirken quer auf einen Bolzen und wollen ihn wie eine Schere abschneiden. Diese Beanspruchung heißt … (ein Wort, Begriff eintippen)", "a": ["Abscheren", "Abscherung", "Scheren", "Abscherbeanspruchung"]}, {"t": "mc", "k": "W", "q": "Wie heißt der gefährdete Querschnitt, an dem ein Bolzen abgeschert würde?", "o": ["Auflagefläche", "Scherfläche", "Stirnfläche", "Mantelfläche"], "c": 1}, {"t": "dd", "k": "W", "q": "Einschnittig oder zweischnittig? Ordnen Sie zu.", "r": [{"x": "Der Bolzen geht durch eine Fuge.", "o": ["einschnittig", "zweischnittig"], "c": 0}, {"x": "Der Bolzen hat zwei Scherflächen.", "o": ["einschnittig", "zweischnittig"], "c": 1}, {"x": "Der Bolzen geht durch zwei Fugen.", "o": ["einschnittig", "zweischnittig"], "c": 1}]}, {"t": "multi", "k": "W", "q": "Welche Aussagen zur Scherfläche stimmen? Wählen Sie 2 Antworten.", "o": ["Sie liegt in der Fuge zwischen zwei Bauteilen.", "Sie liegt im Kopf des Bolzens.", "Sie liegt dort, wo sich zwei Bauteile gegeneinander verschieben wollen.", "Sie liegt immer in der Mitte der Bohrung."], "c": [0, 2], "n": 2}, {"t": "mc", "k": "W", "q": "Bei welcher Grenze verformt sich ein Bolzen bleibend?", "o": ["Scherfestigkeit", "zulässige Scherspannung", "vorhandene Scherspannung", "Scherfließgrenze"], "c": 3}, {"t": "mc", "k": "W", "q": "Was passiert, wenn ein Bolzen die Scherfestigkeit erreicht?", "o": ["Er schert ab.", "Er verformt sich nur bleibend.", "Er wird fester.", "Nichts, das ist die zulässige Grenze."], "c": 0}, {"t": "mc", "k": "W", "q": "Gegen welche Grenze legen wir Steckbolzen aus?", "o": ["gegen die Scherfestigkeit", "gegen die Dichte des Werkstoffs", "gegen die Scherfließgrenze", "gegen die Zugfestigkeit der Bohrung"], "c": 2}, {"t": "mx", "k": "W", "q": "Ist das ein Grund, einen Bolzen nicht bis an seine Grenze zu belasten?", "cols": ["Grund", "kein Grund"], "r": [{"x": "Stöße und Schwingungen im Betrieb", "c": 0}, {"x": "die Farbe des Bolzens", "c": 1}, {"x": "Werkstofffehler, die man von außen nicht sieht", "c": 0}, {"x": "unsichere Lastannahmen", "c": 0}]}, {"t": "dd", "k": "W", "q": "Bringen Sie die Schritte des Festigkeitsnachweises in die richtige Reihenfolge.", "r": [{"x": "vorhandene Scherspannung berechnen", "o": ["1.", "2.", "3.", "4.", "5."], "c": 2}, {"x": "mit der zulässigen Scherspannung vergleichen", "o": ["1.", "2.", "3.", "4.", "5."], "c": 4}, {"x": "Kraft je Bolzen bestimmen", "o": ["1.", "2.", "3.", "4.", "5."], "c": 0}, {"x": "zulässige Scherspannung bestimmen", "o": ["1.", "2.", "3.", "4.", "5."], "c": 3}, {"x": "Scherfläche berechnen", "o": ["1.", "2.", "3.", "4.", "5."], "c": 1}]}, {"t": "mc", "k": "W", "q": "Wann hält ein Bolzen?", "o": ["wenn die vorhandene Scherspannung größer ist als die zulässige", "wenn die vorhandene Scherspannung nicht größer ist als die zulässige", "wenn die zulässige Scherspannung gleich null ist", "wenn der Bolzen mindestens 100 mm lang ist"], "c": 1}, {"t": "mc", "k": "T", "q": "Murat Arslan baut eine Lasche zwischen zwei Gabelschenkel. Ein Bolzen geht durch alle drei Teile. Zwischen der Lasche und jedem Gabelschenkel liegt eine Fuge. Wie ist der Bolzen belastet?", "o": ["zweischnittig", "einschnittig", "gar nicht auf Abscheren"], "c": 0}, {"t": "num", "k": "T", "q": "Ein Hubtisch (Eigenmasse 120 kg) trägt 480 kg Ladung. Zwei gleiche Bolzen tragen die Last gleichmäßig, g = 9,81 m/s². Berechnen Sie die Kraft je Bolzen in N. Geben Sie das Ergebnis ohne Nachkommastellen an.", "v": 2943.0, "dec": 0, "u": "N"}, {"t": "num", "k": "T", "q": "Ein einschnittig belasteter Absteckbolzen hat den Durchmesser 12 mm. Berechnen Sie die Scherfläche in mm². Geben Sie das Ergebnis mit 1 Nachkommastelle an.", "v": 113.1, "dec": 1, "u": "mm²"}, {"t": "num", "k": "T", "q": "Ein Bolzen trägt die Kraft 2400 N. Seine Scherfläche beträgt 80,0 mm². Berechnen Sie die vorhandene Scherspannung in N/mm². Geben Sie das Ergebnis mit 1 Nachkommastelle an.", "v": 30.0, "dec": 1, "u": "N/mm²"}, {"t": "mc", "k": "T", "q": "Sandra Keller meldet: Ein Bolzen ist nach der Prüfbelastung nicht abgeschert, lässt sich aber nicht mehr aus der Bohrung ziehen. Welche Grenze wurde überschritten?", "o": ["die Scherfestigkeit", "keine Grenze, der Bolzen ist nur verschmutzt", "die zulässige Scherspannung, aber nicht die Scherfließgrenze", "die Scherfließgrenze"], "c": 3}]}, "Q2": {"title": "Quiz 2: Scherfestigkeit – Praxis", "name": "Quiz 2", "qs": [{"t": "mc", "k": "W", "q": "Welche Aussage zur zulässigen Scherspannung stimmt?", "o": ["Sie ist um die Sicherheitszahl größer als die Grenze.", "Sie ist immer genau so groß wie die Streckgrenze.", "Sie ist um die Sicherheitszahl kleiner als die Grenze.", "Sie hängt nicht vom Werkstoff ab."], "c": 2}, {"t": "multi", "k": "W", "q": "Ein Steckbolzen überschreitet die Scherfließgrenze. Welche Folgen sind möglich? (mehrere richtig)", "o": ["Er verformt sich bleibend.", "Er schert sofort ab.", "Er klemmt in der Bohrung.", "Er wird dadurch leichter ziehbar."], "c": [0, 2], "n": null}, {"t": "mc", "k": "T", "q": "Frau Keller verlangt, dass kein Bolzen bleibend verformt wird. Gegen welche Grenze muss Herr Wagner den Bolzen auslegen?", "o": ["gegen die Scherfließgrenze", "gegen die Scherfestigkeit", "gegen die Bohrungsgröße", "gegen die Bolzenlänge"], "c": 0}, {"t": "num", "k": "T", "q": "Ein zweischnittig belasteter Bolzen hat den Durchmesser 10 mm. Berechnen Sie die gesamte Scherfläche in mm². Geben Sie das Ergebnis mit 1 Nachkommastelle an.", "v": 157.1, "dec": 1, "u": "mm²"}, {"t": "num", "k": "T", "q": "Ein Werkstoff hat die Streckgrenze R<sub>e</sub> = 355 N/mm². Es gilt τ<sub>aF</sub> ≈ 0,6 · R<sub>e</sub> und ν = 1,5. Berechnen Sie die zulässige Scherspannung in N/mm². Geben Sie das Ergebnis ohne Nachkommastellen an.", "v": 142.0, "dec": 0, "u": "N/mm²"}, {"t": "dd", "k": "T", "q": "Selin fasst zusammen. Vervollständigen Sie den Satz.", "r": [{"x": "Ein Bolzen hält, wenn die ___ Scherspannung", "o": ["vorhandene", "zulässige", "maximale"], "c": 0}, {"x": "nicht größer ist als die ___ Scherspannung.", "o": ["vorhandene", "zulässige", "minimale"], "c": 1}]}, {"t": "mx", "k": "T", "q": "Hält der Bolzen? Beurteilen Sie jeden Fall.", "cols": ["hält", "hält nicht"], "r": [{"x": "vorhanden 30 N/mm², zulässig 94 N/mm²", "c": 0}, {"x": "vorhanden 120 N/mm², zulässig 94 N/mm²", "c": 1}, {"x": "vorhanden 94 N/mm², zulässig 94 N/mm²", "c": 0}, {"x": "vorhanden 95 N/mm², zulässig 94 N/mm²", "c": 1}]}, {"t": "mc", "k": "T", "q": "Tim fragt: „Warum rechnen wir nicht bis zur Scherfestigkeit?“ Was antworten Sie?", "o": ["Weil die Scherfestigkeit nur für Gussteile gilt.", "Weil man die Scherfestigkeit nicht messen kann.", "Weil Bolzen bei der Scherfestigkeit gar nicht belastet sind.", "Weil Stöße, unsichtbare Fehler im Werkstoff und unsichere Lastannahmen auftreten können."], "c": 3}, {"t": "num", "k": "T", "q": "An einer Traverse hängt eine Masse von 840 kg an vier gleichen Bolzen, die sich die Last gleichmäßig teilen, g = 9,81 m/s². Berechnen Sie die Kraft je Bolzen in N. Geben Sie das Ergebnis ohne Nachkommastellen an.", "v": 2060.0, "dec": 0, "u": "N"}, {"t": "num", "k": "T", "q": "Ein zweischnittig belasteter Bolzen Ø10 mm trägt die Kraft 5000 N. Berechnen Sie die vorhandene Scherspannung in N/mm². Geben Sie das Ergebnis mit 1 Nachkommastelle an.", "v": 31.8, "dec": 1, "u": "N/mm²"}, {"t": "mc", "k": "T", "q": "Vertiefung: Dieselbe Kraft wirkt auf einen Bolzen, einmal einschnittig, einmal zweischnittig. Wie ändert sich die Scherspannung bei zweischnittig?", "o": ["Sie verdoppelt sich.", "Sie halbiert sich.", "Sie bleibt gleich.", "Sie vervierfacht sich."], "c": 1}, {"t": "mc", "k": "T", "q": "Vertiefung: Der Bolzendurchmesser wird verdoppelt, Kraft und Zahl der Scherflächen bleiben gleich. Was passiert mit der Scherspannung?", "o": ["Sie sinkt auf die Hälfte.", "Sie bleibt gleich.", "Sie sinkt auf ein Viertel.", "Sie verdoppelt sich."], "c": 2}, {"t": "mx", "k": "T", "q": "Welche Wirkung hat die Maßnahme auf die Scherspannung im Bolzen?", "cols": ["senkt", "erhöht", "ändert nichts"], "r": [{"x": "größerer Bolzendurchmesser", "c": 0}, {"x": "die Last auf zwei gleiche Bolzen verteilen", "c": 0}, {"x": "mehr Ladung auflegen", "c": 1}, {"x": "den Bolzen mit Öl einreiben", "c": 2}]}, {"t": "dd", "k": "T", "q": "Eine Maschine wird immer stärker belastet. Bringen Sie die Zustände des Bolzens in die Reihenfolge, in der sie nacheinander auftreten.", "r": [{"x": "Der Bolzen schert ab.", "o": ["1.", "2.", "3."], "c": 2}, {"x": "Der Bolzen bleibt im erlaubten Bereich.", "o": ["1.", "2.", "3."], "c": 0}, {"x": "Der Bolzen verformt sich bleibend.", "o": ["1.", "2.", "3."], "c": 1}]}, {"t": "mc", "k": "T", "q": "Jonas Wagner schlägt einen Bolzen vor, bei dem die vorhandene Scherspannung 140 N/mm² und die zulässige 94 N/mm² beträgt. Was empfehlen Sie Meister Brandl?", "o": ["nicht freigeben: Durchmesser vergrößern oder die Kraft auf mehr Scherflächen verteilen", "freigeben, weil 140 größer ist als 94", "freigeben, weil jeder Bolzen eine Reserve hat", "nicht freigeben, aber nur weil der Bolzen zu lang ist"], "c": 0}]}};
+
+const SK = CFG.sk;
+let area = 1, current = null, cq = null, answered = {};
+function sget(k, d) { try { const v = sessionStorage.getItem(SK + '_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function sset(k, v) { try { sessionStorage.setItem(SK + '_' + k, JSON.stringify(v)); } catch (e) {} }
+let done = new Set(sget('done', [])), qdone = new Set(sget('quiz_done', [])), qstate = sget('quiz_state', {}), mstate = sget('mod_state', {});
+function save() { sset('done', [...done]); }
+function qsave() { sset('quiz_done', [...qdone]); sset('quiz_state', qstate); }
+function msave() { sset('mod_state', mstate); }
+function $(id) { return document.getElementById(id); }
+function msg(id, text, kind) { const m = $(id); m.className = 'msg on ' + kind; m.textContent = text; }
+function clearMsg(id) { $(id).className = 'msg'; }
+function syncLang() { document.querySelectorAll('.variant a').forEach(a => { a.href = a.getAttribute('data-f') + location.hash; }); }
+function setHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} syncLang(); }
+function locked(k) { const r = CFG.lock[k]; return !!r && !r.every(x => done.has(x)); }
+function de(x, dec) { return x.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+
+function showArea(a) {
+  area = a; closeModule();
+  [1, 2].forEach(x => {
+    $('tab-' + x).classList.toggle('on', a === x);
+    $('cards-' + x).style.display = a === x ? 'grid' : 'none';
+  });
+  setHash('bereich' + a);
+  refresh();
+}
+function refresh() {
+  CFG.order.forEach(k => {
+    const c = $('card-' + k);
+    c.classList.toggle('done', done.has(k)); c.classList.toggle('locked', locked(k));
+  });
+  CFG.qorder.forEach(k => $('card-' + k).classList.toggle('done', qdone.has(k)));
+  const b = $('badge');
+  if (area === 2) {
+    const n = CFG.qorder.filter(k => qdone.has(k)).length, N = CFG.qorder.length;
+    $('prog').style.width = (n / N * 100) + '%';
+    $('plbl').textContent = 'Bereich 2: ' + n + ' von ' + N + ' Quizzes bestanden';
+    b.classList.toggle('on', n === N);
+    if (n === N) { $('badge-t').textContent = 'Bereich 2 geschafft!'; $('badge-p').textContent = 'Sie haben beide Quizzes bestanden.'; }
+    return;
+  }
+  const n = CFG.order.filter(k => done.has(k)).length, N = CFG.order.length;
+  $('prog').style.width = (n / N * 100) + '%';
+  $('plbl').textContent = 'Bereich 1: ' + n + ' von ' + N + ' Modulen abgeschlossen';
+  const basic = CFG.order.filter(k => k !== CFG.vert);
+  const allBasic = basic.every(k => done.has(k));
+  b.classList.toggle('on', n === N);
+  if (n === N) { $('badge-t').textContent = 'Bereich 1 geschafft!'; $('badge-p').textContent = 'Sie haben alle Module einschließlich der Vertiefung abgeschlossen.'; }
+}
+function openModule(k) {
+  clearMsg('omsg');
+  if (locked(k)) { msg('omsg', '🔒 Die Vertiefung ' + k + ' wird freigeschaltet, wenn die Module ' + CFG.lockText + ' abgeschlossen sind.', 'warn'); return; }
+  current = k; cq = null; answered = {};
+  const m = MODS[k];
+  let h = '<h2>' + m.title + '</h2>' + $('tpl-' + k).innerHTML;
+  h += '<div class="check"><h3>📝 Verständnis-Check</h3>';
+  m.quiz.forEach((q, i) => {
+    h += '<div class="q" id="q' + i + '"><div class="qt">' + (i + 1) + '. ' + q.q + '</div>';
+    q.o.forEach((o, j) => { h += '<button class="opt" id="o' + i + '_' + j + '" onclick="pick(' + i + ',' + j + ')">' + o + '</button>'; });
+    h += '<div class="fb" id="fb' + i + '"></div></div>';
+  });
+  h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
+  const v = $('view'); v.innerHTML = h; v.classList.add('on');
+  $('overview').style.display = 'none';
+  const st = mstate[k] || {};
+  Object.keys(st).forEach(i => pick(parseInt(i, 10), st[i], true));
+  if (k === 'E') initSim();
+  setHash(k);
+  window.scrollTo(0, 0);
+}
+function pick(i, j, silent) {
+  const q = MODS[current].quiz[i];
+  q.o.forEach((_, x) => $('o' + i + '_' + x).classList.toggle('sel', x === j));
+  const ok = j === q.c; answered[i] = ok;
+  const box = $('q' + i), fb = $('fb' + i);
+  box.className = 'q ' + (ok ? 'ok' : 'no');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '✓ Richtig! ' + q.e : '✗ Noch nicht richtig. Hinweis: ' + q.h;
+  if (!silent) { if (!mstate[current]) mstate[current] = {}; mstate[current][i] = j; msave(); }
+}
+function finish() {
+  const n = MODS[current].quiz.length;
+  for (let i = 0; i < n; i++) if (!answered[i]) { msg('vmsg', 'Beantworten Sie zuerst alle Fragen richtig.', 'warn'); return; }
+  const before = {}; Object.keys(CFG.lock).forEach(k => { before[k] = !locked(k); });
+  done.add(current); save();
+  const fin = current;
+  showArea(1);
+  let extra = '';
+  Object.keys(CFG.lock).forEach(k => { if (!before[k] && !locked(k)) extra += ' 🔓 Die Vertiefung ' + k + ' ist freigeschaltet.'; });
+  msg('omsg', '🎉 Modul ' + fin + ' abgeschlossen!' + extra, 'good');
+}
+function closeModule() {
+  cq = null; current = null;
+  const v = $('view'); v.classList.remove('on'); v.innerHTML = '';
+  $('overview').style.display = 'block';
+  setHash('bereich' + area);
+}
+$('view').addEventListener('click', e => {
+  const h = e.target.closest('.erk-h'); if (!h) return;
+  const open = h.getAttribute('aria-expanded') === 'true';
+  h.setAttribute('aria-expanded', open ? 'false' : 'true');
+  h.nextElementSibling.hidden = open;
+});
+
+/* ---------- Simulation (Modul E) ---------- */
+function initSim() {
+  const d = $('sim-d'), f = $('sim-f'), n = $('sim-n');
+  if (!d) return;
+  const TAU_ZUL = 94;
+  function upd() {
+    const dv = +d.value, fv = +f.value, nv = +n.value;
+    $('sim-dv').textContent = dv + ' mm';
+    $('sim-fv').textContent = de(fv, 0) + ' N';
+    const S = nv * Math.PI * dv * dv / 4, tau = fv / S;
+    $('sim-s').innerHTML = 'Scherfläche: S = ' + nv + ' · π · (' + dv + ' mm)² : 4 = <strong>' + de(S, 1) + ' mm²</strong>';
+    $('sim-t').innerHTML = 'vorhandene Scherspannung: τ<sub>a</sub> = ' + de(fv, 0) + ' N : ' + de(S, 1) + ' mm² ≈ <strong>' + de(tau, 1) + ' N/mm²</strong>';
+    const pct = Math.min(tau / 200, 1) * 100;
+    const bar = $('sim-bar'); bar.style.width = pct + '%';
+    const ok = tau <= TAU_ZUL; bar.className = 'simbar-fill ' + (ok ? 'ok' : 'no');
+    $('sim-v').innerHTML = ok ? '✓ Vergleich mit dem Beispielbolzen (S235JR, τ<sub>a zul</sub> = 94 N/mm²): Er würde <strong>halten</strong>.' : '✗ Vergleich mit dem Beispielbolzen (S235JR, τ<sub>a zul</sub> = 94 N/mm²): Er würde <strong>nicht halten</strong>.';
+    const r = dv * 2.2, cy = 62;
+    let svg = '';
+    const xs = nv === 1 ? [220] : [220 - r - 8, 220 + r + 8];
+    xs.forEach(x => { svg += '<circle cx="' + x + '" cy="' + cy + '" r="' + r + '" fill="#cfe9e4" stroke="#0b5563" stroke-width="3"/><text x="' + x + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="15" fill="#1f2d33">Ø' + dv + '</text>'; });
+    svg += '<text x="220" y="132" text-anchor="middle" font-size="14" fill="#55666d">Scherfläche' + (nv === 2 ? 'n' : '') + ' im Querschnitt, maßstäblich</text>';
+    $('sim-svg').innerHTML = svg;
+  }
+  ['input', 'change'].forEach(ev => { d.addEventListener(ev, upd); f.addEventListener(ev, upd); n.addEventListener(ev, upd); });
+  upd();
+}
+
+/* ---------- Quizzes ---------- */
+function qst(id) {
+  if (!qstate[id]) qstate[id] = { a: {}, checked: false, fix: {}, first: null };
+  return qstate[id];
+}
+function normT(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ''); }
+function parseNum(s) {
+  s = String(s || '').trim().replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+// Auswertung: st = 'ok' | 'no' | 'open'; parts = Ergebnis je Antwortfeld (true/false/null)
+function qeval(id, i) {
+  const q = QUIZ[id].qs[i], s = qst(id), a = s.a[i];
+  if (q.t === 'mc') {
+    if (a === undefined || a === null) return { st: 'open', parts: [null] };
+    return { st: a === q.c ? 'ok' : 'no', parts: [a === q.c] };
+  }
+  if (q.t === 'multi') {
+    const sel = a || [];
+    const parts = q.o.map((_, j) => sel.includes(j) ? q.c.includes(j) : null);
+    if (!sel.length) return { st: 'open', parts };
+    const bad = parts.some(p => p === false);
+    const missing = q.c.some(j => !sel.includes(j));
+    return { st: (bad || missing) ? 'no' : 'ok', parts, missing: !bad && missing };
+  }
+  if (q.t === 'num') {
+    const v = a && a.v !== undefined ? a.v : '';
+    const n = parseNum(v);
+    const pv = String(v).trim() === '' ? null : (n !== null && Math.abs(n - q.v) < 1e-6);
+    const parts = [pv];
+    if (q.uo) { const u = a && a.u !== undefined ? a.u : -1; parts.push(u < 0 ? null : u === q.uc); }
+    const st = parts.some(p => p === false) ? 'no' : (parts.some(p => p === null) ? 'open' : 'ok');
+    return { st, parts };
+  }
+  if (q.t === 'txt') {
+    const v = normT(a);
+    if (!v) return { st: 'open', parts: [null] };
+    const ok = q.a.some(x => normT(x) === v);
+    return { st: ok ? 'ok' : 'no', parts: [ok] };
+  }
+  // dd, mx: je Zeile ein Feld
+  const parts = q.r.map((r, k) => (a && a[k] !== undefined && a[k] !== null && a[k] >= 0) ? a[k] === r.c : null);
+  const st = parts.some(p => p === false) ? 'no' : (parts.some(p => p === null) ? 'open' : 'ok');
+  return { st, parts };
+}
+function mk(ok) { return ' <span class="mark ' + (ok ? 'r' : 'w') + '">' + (ok ? '✓' : '✗') + '</span>'; }
+function openQuiz(id) {
+  clearMsg('omsg'); cq = id; current = null;
+  renderQuiz(); $('overview').style.display = 'none';
+  $('view').classList.add('on');
+  setHash(id);
+  window.scrollTo(0, 0);
+}
+function renderQuiz() {
+  const id = cq, Q = QUIZ[id], s = qst(id);
+  let h = '<h2>' + Q.title + '</h2><p class="qintro">' + CFG.qintro + '</p>';
+  Q.qs.forEach((q, i) => {
+    const ev = s.checked ? qeval(id, i) : null;
+    const fx = s.fix[i] || [];
+    const show = s.checked;
+    h += '<div class="qq' + (ev ? ' ' + ev.st : '') + '" id="qq' + i + '"><div class="qt"><span class="qn">' + (i + 1) + '.</span> ' + q.q + '</div>';
+    if (q.t === 'mc') {
+      const a = s.a[i], lock = s.checked || fx[0];
+      q.o.forEach((o, j) => {
+        let cls = 'qopt' + (a === j ? ' sel' : '');
+        const shown = a === j && (s.checked || fx[0]);
+        if (shown) cls += (j === q.c ? ' r' : ' w');
+        h += '<button class="' + cls + '" id="qo' + i + '_' + j + '" onclick="qpick(' + i + ',' + j + ')"' + (lock ? ' disabled' : '') + '><span>' + o + (shown ? mk(j === q.c) : '') + '</span></button>';
+      });
+    } else if (q.t === 'multi') {
+      const a = s.a[i] || [];
+      q.o.forEach((o, j) => {
+        const on = a.includes(j), lock = s.checked || fx[j];
+        let cls = 'qopt chk' + (on ? ' sel' : '');
+        const shown = on && (s.checked || fx[j]);
+        if (shown) cls += (q.c.includes(j) ? ' r' : ' w');
+        h += '<button class="' + cls + '" id="qo' + i + '_' + j + '" onclick="qtog(' + i + ',' + j + ')"' + (lock ? ' disabled' : '') + '><span>' + o + (shown ? mk(q.c.includes(j)) : '') + '</span></button>';
+      });
+    } else if (q.t === 'dd') {
+      const a = s.a[i] || [];
+      q.r.forEach((r, k) => {
+        const v = (a[k] === undefined || a[k] === null) ? -1 : a[k];
+        const lock = s.checked || fx[k];
+        let cls = '';
+        if (s.checked || fx[k]) cls = v < 0 ? (s.checked ? 'e' : '') : (v === r.c ? 'r' : 'w');
+        h += '<div class="ddrow"><span class="dx">' + r.x + '</span><select id="qs' + i + '_' + k + '" class="' + cls + '" aria-label="Antwort ' + (k + 1) + '" onchange="qsel(' + i + ',' + k + ',this.value)"' + (lock ? ' disabled' : '') + '><option value="-1">– bitte wählen –</option>';
+        r.o.forEach((o, j) => { h += '<option value="' + j + '"' + (v === j ? ' selected' : '') + '>' + o + '</option>'; });
+        h += '</select>' + (cls === 'r' ? '<span class="mark r">✓</span>' : cls === 'w' ? '<span class="mark w">✗</span>' : '') + '</div>';
+      });
+    } else if (q.t === 'mx') {
+      const a = s.a[i] || [];
+      h += '<div class="tablewrap"><table class="mx"><thead><tr><th></th>' + q.cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+      q.r.forEach((r, k) => {
+        const v = (a[k] === undefined || a[k] === null) ? -1 : a[k];
+        const lock = s.checked || fx[k];
+        let cls = '';
+        if (s.checked || fx[k]) cls = v < 0 ? (s.checked ? 'e' : '') : (v === r.c ? 'r' : 'w');
+        h += '<tr class="mxr ' + cls + '"><td class="mxt">' + r.x + (cls === 'r' ? mk(true) : cls === 'w' ? mk(false) : '') + '</td>';
+        q.cols.forEach((c, j) => {
+          h += '<td class="mxc"><input type="radio" name="qm' + i + '_' + k + '" aria-label="' + c + '" ' + (v === j ? 'checked ' : '') + (lock ? 'disabled ' : '') + 'onchange="qsel(' + i + ',' + k + ',' + j + ')"></td>';
+        });
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+    } else if (q.t === 'num') {
+      const a = s.a[i] || {};
+      const lockV = s.checked || fx[0];
+      let clsV = ''; if (s.checked || fx[0]) { const p = qeval(id, i).parts[0]; clsV = p === null ? (s.checked ? 'e' : '') : (p ? 'r' : 'w'); }
+      h += '<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" class="numin ' + clsV + '" id="qn' + i + '" aria-label="Ergebnis" value="' + (a.v !== undefined ? String(a.v).replace(/"/g, '') : '') + '" oninput="qnum(' + i + ',this.value)"' + (lockV ? ' disabled' : '') + '>';
+      if (q.uo) {
+        const lockU = s.checked || fx[1];
+        let clsU = ''; if (s.checked || fx[1]) { const p = qeval(id, i).parts[1]; clsU = p === null ? (s.checked ? 'e' : '') : (p ? 'r' : 'w'); }
+        h += '<select class="' + clsU + '" aria-label="Einheit" onchange="qunit(' + i + ',this.value)"' + (lockU ? ' disabled' : '') + '><option value="-1">– Einheit –</option>';
+        q.uo.forEach((o, j) => { h += '<option value="' + j + '"' + (a.u === j ? ' selected' : '') + '>' + o + '</option>'; });
+        h += '</select>';
+      } else if (q.u) h += '<span class="unit">' + q.u + '</span>';
+      h += (clsV === 'r' ? mk(true) : clsV === 'w' ? mk(false) : '') + '</div>';
+    } else if (q.t === 'txt') {
+      const lock = s.checked || fx[0];
+      let cls = ''; if (s.checked || fx[0]) { const p = qeval(id, i).parts[0]; cls = p === null ? (s.checked ? 'e' : '') : (p ? 'r' : 'w'); }
+      h += '<div class="numrow"><input type="text" autocomplete="off" class="numin wide ' + cls + '" id="qn' + i + '" aria-label="Begriff" value="' + (s.a[i] ? String(s.a[i]).replace(/"/g, '') : '') + '" oninput="qtxt(' + i + ',this.value)"' + (lock ? ' disabled' : '') + '>' + (cls === 'r' ? mk(true) : cls === 'w' ? mk(false) : '') + '</div>';
+    }
+    if (ev) {
+      let t = ev.st === 'ok' ? '✓ Richtig' : ev.st === 'no' ? '✗ Nicht richtig' : '⚠ Nicht vollständig beantwortet';
+      if (ev.missing) t = '✗ Nicht richtig: Es fehlen noch richtige Antworten.';
+      h += '<div class="qstat ' + ev.st + '">' + t + '</div>';
+    }
+    h += '</div>';
+  });
+  const res = s.checked ? Q.qs.map((_, i) => qeval(id, i).st) : [];
+  const nOk = res.filter(x => x === 'ok').length, all = s.checked && nOk === Q.qs.length;
+  h += '<div class="actions">';
+  h += '<button class="b p" onclick="qcheck()"' + (s.checked ? ' disabled' : '') + '>Prüfen</button>';
+  h += '<button class="b k" onclick="qcorrect()"' + (s.checked && !all ? '' : ' disabled') + '>Korrigieren</button>';
+  h += '<button class="b s" onclick="qrepeat()">Wiederholen</button>';
+  h += '<button class="b s" onclick="showArea(2)">← Übersicht</button></div>';
+  h += '<div class="msg" id="qmsg"></div>';
+  $('view').innerHTML = h;
+  if (s.checked) {
+    if (all) msg('qmsg', '🎉 ' + (s.first !== null && s.first < Q.qs.length ? 'Alle ' + Q.qs.length + ' Fragen richtig! ' + Q.name + ' bestanden. Beim ersten Prüfen hatten Sie ' + s.first + ' von ' + Q.qs.length + ' Fragen richtig.' : 'Alle ' + Q.qs.length + ' Fragen richtig beim ersten Prüfen! ' + Q.name + ' bestanden.'), 'good');
+    else msg('qmsg', nOk + ' von ' + Q.qs.length + ' Fragen richtig. Klicken Sie auf „Korrigieren“ und beantworten Sie die markierten Fragen neu.', 'warn');
+  }
+}
+function qpick(i, j) {
+  const s = qst(cq); if (s.checked || (s.fix[i] || [])[0]) return;
+  s.a[i] = j; qsave();
+  QUIZ[cq].qs[i].o.forEach((_, x) => $('qo' + i + '_' + x).classList.toggle('sel', x === j));
+}
+function qtog(i, j) {
+  const s = qst(cq); if (s.checked || (s.fix[i] || [])[j]) return;
+  const a = s.a[i] || []; const p = a.indexOf(j);
+  if (p >= 0) a.splice(p, 1); else a.push(j);
+  s.a[i] = a; qsave();
+  $('qo' + i + '_' + j).classList.toggle('sel', a.includes(j));
+}
+function qsel(i, k, v) {
+  const s = qst(cq); if (s.checked) return;
+  if (!s.a[i]) s.a[i] = []; s.a[i][k] = parseInt(v, 10); qsave();
+}
+function qnum(i, v) { const s = qst(cq); if (s.checked) return; if (!s.a[i] || typeof s.a[i] !== 'object') s.a[i] = {}; s.a[i].v = v; qsave(); }
+function qunit(i, v) { const s = qst(cq); if (s.checked) return; if (!s.a[i] || typeof s.a[i] !== 'object') s.a[i] = {}; s.a[i].u = parseInt(v, 10); qsave(); }
+function qtxt(i, v) { const s = qst(cq); if (s.checked) return; s.a[i] = v; qsave(); }
+function qcheck() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  s.checked = true;
+  const nOk = Q.qs.filter((_, i) => qeval(id, i).st === 'ok').length;
+  if (s.first === null) s.first = nOk;
+  if (nOk === Q.qs.length) qdone.add(id);
+  qsave(); renderQuiz(); refresh();
+  $('qmsg').scrollIntoView({ block: 'center' });
+}
+function qcorrect() {
+  const id = cq, s = qst(id), Q = QUIZ[id];
+  let first = -1;
+  Q.qs.forEach((q, i) => {
+    const ev = qeval(id, i);
+    if (ev.st !== 'ok' && first < 0) first = i;
+    if (ev.st === 'ok') { s.fix[i] = q.t === 'multi' ? q.o.map((_, j) => (s.a[i] || []).includes(j)) : ev.parts.map(() => true); return; }
+    if (q.t === 'mc') { delete s.a[i]; s.fix[i] = [false]; }
+    else if (q.t === 'multi') {
+      const sel = s.a[i] || [];
+      s.fix[i] = q.o.map((_, j) => ev.parts[j] === true);
+      s.a[i] = sel.filter(j => ev.parts[j] === true);
+    } else if (q.t === 'num') {
+      const a = s.a[i] || {}; s.fix[i] = ev.parts.map(p => p === true);
+      if (ev.parts[0] !== true) a.v = '';
+      if (q.uo && ev.parts[1] !== true) a.u = -1;
+      s.a[i] = a;
+    } else if (q.t === 'txt') {
+      if (ev.parts[0] !== true) s.a[i] = ''; s.fix[i] = [ev.parts[0] === true];
+    } else {
+      s.fix[i] = ev.parts.map(p => p === true);
+      if (!s.a[i]) s.a[i] = [];
+      ev.parts.forEach((p, k) => { if (p !== true) s.a[i][k] = -1; });
+    }
+  });
+  s.checked = false; qsave(); renderQuiz();
+  if (first >= 0) $('qq' + first).scrollIntoView({ block: 'start' });
+}
+function qrepeat() {
+  qstate[cq] = { a: {}, checked: false, fix: {}, first: null }; qsave(); renderQuiz();
+  window.scrollTo(0, 0);
+}
+function route() {
+  const h = location.hash.replace('#', '');
+  if (MODS[h]) { showArea(1); openModule(h); }
+  else if (QUIZ[h]) { showArea(2); openQuiz(h); }
+  else showArea(h === 'bereich2' ? 2 : 1);
+}
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  const shown = current || cq || ('bereich' + area);
+  if (h !== shown) route();
+});
+route();
+
+</script>
+</body>
+</html>

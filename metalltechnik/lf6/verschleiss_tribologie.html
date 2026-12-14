@@ -4,30 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verschleiß und Tribologie – Wissensportal RothTec</title>
+<script>function logoFail(i){var s=document.createElement('span');s.className='logotxt';s.textContent='RothTec Präzisionsteile GmbH';i.replaceWith(s);}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--teal:#0b5563;--teal2:#0e6b7c;--orange:#f39229;--bg:#f4f7f8;--line:#d6e0e3;--text:#1f2d33;--muted:#55666d}
-body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
-.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px}
+:root{--teal:#0B5563;--teal2:#0B5563;--orange:#F28C28;--hell:#D9EEF0;--bg:#f4f8f9;--line:#bcd6da;--text:#1A1A1A;--muted:#6B6B6B;--hh:96px}
+html{scroll-padding-top:150px}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6;hyphens:auto;-webkit-hyphens:auto;text-align:left}
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px;position:sticky;top:0;z-index:40}
 .top .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .top img{height:54px;width:auto}
+.logotxt{font-weight:800;color:var(--teal);font-size:1.1rem}
+.top.small{padding:4px 16px}.top.small img{height:30px}.top.small .t2{display:none}.top.small .t1{font-size:1rem}
 .top .t1{font-weight:700;color:var(--teal);font-size:1.15rem}
 .top .t2{color:var(--muted);font-size:.9rem}
 .variant{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem}
 .variant a{padding:6px 12px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600}
 .variant a.on{background:var(--teal);color:#fff}
 main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
-.back{font-size:.9rem;margin-bottom:10px}.back a{color:var(--teal2)}
+.crumbs{font-size:.9rem;margin-bottom:10px;color:var(--muted)}.crumbs a{color:var(--teal);font-weight:600}.crumbs .sep{margin:0 6px}
 h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 .lead{color:var(--muted);margin-bottom:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{flex:1 1 240px;padding:12px 16px;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;color:var(--muted);text-align:left;font-family:inherit}
-.tab small{display:block;font-weight:400;font-size:.85rem}
-.tab.on{border-color:var(--teal);color:var(--teal);background:#e6f1f3}
-.pwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 10px}
-.progress{position:relative;background:#e3eaec;border-radius:999px;height:30px;overflow:hidden;border:1px solid var(--line)}
-.progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#22a06b);transition:width .4s}
-.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:#13323a;text-shadow:0 0 4px #fff,0 0 4px #fff;white-space:nowrap;padding:0 8px}
+.pwrap{position:sticky;top:var(--hh);z-index:30;background:var(--bg);padding:6px 0 10px}
+.progress{position:relative;background:var(--hell);border-radius:999px;height:30px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:var(--teal);transition:width .4s}
+.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:#1A1A1A;text-shadow:0 0 4px #fff,0 0 4px #fff;white-space:nowrap;padding:0 8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;position:relative;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
 .mcard:hover:not(.locked){border-color:var(--teal)}
@@ -36,10 +36,11 @@ h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 .mcard p{color:var(--muted);font-size:.95rem}
 .mcard.done{border-color:#22a06b}
 .mcard.done::after{content:"✓";position:absolute;top:10px;right:12px;background:#22a06b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
-.mcard.locked{opacity:.55;cursor:not-allowed;border-style:dashed}
+.mcard.locked{opacity:.6;cursor:not-allowed;border-style:dashed}
+.qh{color:var(--teal);font-size:1.3rem;margin:26px 0 4px}.qsub{color:var(--muted);margin-bottom:6px}.qlbl{font-weight:700;margin:6px 0 10px;color:var(--teal)}
 .mcard.locked::after{content:"🔒";position:absolute;top:10px;right:12px}
 .mcard.vertiefung{background:#fff8ef;border-color:#f6c58d}
-.mcard.quiz{background:#f3f9fb}
+.mcard.quiz{background:var(--hell)}
 .view{display:none;background:#fff;border:2px solid var(--line);border-radius:12px;padding:22px}
 .view.on{display:block}
 .view h2{color:var(--teal);font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
@@ -49,26 +50,28 @@ h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
 .tablewrap{overflow-x:auto;margin:10px 0 14px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{border:1px solid #c5d2d6;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#e6eef0;color:var(--teal)}
+th{background:var(--hell);color:var(--teal)}
 .merke{background:#fff4cc;border:2px solid #e9c862;border-radius:8px;padding:12px 14px;margin:12px 0}
-.hand{color:var(--text);background:#eef4f6;border-left:4px solid var(--teal);border-radius:4px;padding:6px 12px;margin:8px 0 12px;font-size:.95rem}
+.hand{color:var(--text);background:var(--hell);border-left:4px solid var(--teal);border-radius:4px;padding:6px 12px;margin:8px 0 12px;font-size:.95rem}
 .hand .pen{color:var(--teal);font-weight:700}
-.term{color:#1d5e8f;border-bottom:2px dotted #1d5e8f;cursor:pointer}
+.term{color:#1d5e8f;border-bottom:2px dotted #1d5e8f;cursor:help}
 .term:focus{outline:2px solid #1d5e8f;outline-offset:2px;border-radius:2px}
-.tpop{position:fixed;z-index:60;max-width:300px;background:#fff;color:var(--text);border:2px solid #1d5e8f;border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.tpop{position:fixed;z-index:60;max-width:min(320px,90vw);background:#fff;color:var(--text);border:2px solid #1d5e8f;border-radius:8px;padding:10px 12px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .tpop b{display:block;color:#1d5e8f;margin-bottom:2px}
 .tpop::after{content:"";position:absolute;left:var(--ax,20px);width:12px;height:12px;background:#fff;border:2px solid #1d5e8f;border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg);bottom:-8px}
 .tpop.below::after{bottom:auto;top:-8px;border-width:2px 0 0 2px}
+.tpop.bar{left:0;right:0;bottom:0;top:auto;max-width:none;border-radius:12px 12px 0 0;border-width:3px 0 0 0;padding:14px 16px 18px;font-size:1.05rem}
+.tpop.bar::after{display:none}
 figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 figcaption{font-size:.85rem;color:var(--muted)}
 .imgtext{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.check{margin-top:22px;background:#f1f6f7;border-radius:10px;padding:16px}
+.check{margin-top:22px;background:var(--hell);border-radius:10px;padding:16px}
 .check h3{color:var(--teal);margin-bottom:12px}
 .q{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
 .q.ok{border-color:#22a06b;background:#effaf4}.q.no{border-color:#d9534f;background:#fdf0ef}
 .q .qt{font-weight:700;margin-bottom:8px}
 .opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
-.opt:hover{background:#e6f1f3}.opt.sel{border-color:var(--teal);border-width:2px}
+.opt:hover{background:var(--hell)}.opt.sel{border-color:var(--teal);border-width:2px}
 .fb{display:none;margin-top:8px;padding:10px;border-radius:6px;font-size:.95rem}
 .fb.ok{display:block;background:#22a06b;color:#fff}.fb.no{display:block;background:#d9534f;color:#fff}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -79,15 +82,18 @@ figcaption{font-size:.85rem;color:var(--muted)}
 .msg.on{display:block}.msg.warn{background:#fdecc8;color:#7a4b00}.msg.good{background:#d7f3e3;color:#11603a}
 .badge{display:none;margin-top:16px;background:linear-gradient(135deg,var(--teal),#22a06b);color:#fff;border-radius:12px;padding:22px;text-align:center}
 .badge.on{display:block}.badge .big{font-size:2.6rem}
-.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}.foot p{margin-bottom:4px}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#overview,.view.on{animation:fin .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Quizzes */
-.qintro{background:#f1f6f7;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.qintro{background:var(--hell);border-radius:8px;padding:10px 14px;margin-bottom:14px}
 .qq{background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .qq.ok{border-color:#22a06b}.qq.no{border-color:#d9534f}.qq.open{border-color:#e0a030}
 .qq .qt{font-weight:700;margin-bottom:8px}.qq .qn{color:var(--teal)}
 .qopt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid #c5d2d6;border-radius:8px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
 .qopt::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border:2px solid #7a8a90;border-radius:50%;background:#fff}
-.qopt:hover:not(:disabled){background:#e6f1f3}
+.qopt:hover:not(:disabled){background:var(--hell)}
 .qopt.sel{border-color:var(--teal)}.qopt.sel::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px #fff}
 .qopt.chk::before{border-radius:4px}
 .qopt.chk.sel::before{background:var(--teal);border-color:var(--teal)}
@@ -111,7 +117,7 @@ tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{backgr
 /* Spiel */
 .game{margin:12px 0}
 .gbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.gdot{min-width:2.4em;min-height:2.4em;text-align:center;padding:3px 8px;border-radius:999px;background:#e3eaec;font-size:.9rem;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.gdot{min-width:2.4em;min-height:2.4em;text-align:center;padding:3px 8px;border-radius:999px;background:var(--hell);font-size:.9rem;border:2px solid transparent;cursor:pointer;font-family:inherit}
 .gdot.on{border-color:var(--teal)}.gdot.ok{background:#5cc08f;color:#fff}
 .gorder{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
 .ghead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-weight:700}
@@ -135,41 +141,40 @@ tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{backgr
 </style>
 </head>
 <body>
-<div class="top"><div class="in">
-  <img src="../../assets/logo_rothtec_praezisionsteile.png" alt="RothTec Präzisionsteile GmbH">
+<div class="top" id="top"><div class="in">
+  <img src="../../assets/logo_rothtec_praezisionsteile.png" alt="RothTec Präzisionsteile GmbH" onerror="logoFail(this)">
   <div><div class="t1">Wissensportal</div><div class="t2">RothTec Präzisionsteile GmbH · Instandhaltung und Ausbildung</div></div>
   <div class="variant">Textfassung: <a data-f="verschleiss_tribologie.html" href="verschleiss_tribologie.html" class="on">Standard</a><a data-f="verschleiss_tribologie_einfach.html" href="verschleiss_tribologie_einfach.html" class="">Einfach</a></div>
 </div></div>
 <main>
-  <div class="back"><a href="index.html">← Übersicht Lernfeld 6</a></div>
+  <nav class="crumbs" id="crumbs" aria-label="Brotkrumen"></nav>
   <h1>Verschleiß und Tribologie</h1>
-  <p class="lead">Auszug aus dem Handbuch der CNC-Drehmaschine HDZ 320, Kapitel 4 Hauptgetriebe. Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check. Ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach können Sie die Quizzes bearbeiten. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
-  <div class="tabs">
-    <button class="tab" id="tab-1" onclick="showArea(1)">Bereich 1: Module<small>Module A bis D und Spiel F</small></button>
-    <button class="tab" id="tab-2" onclick="showArea(2)">Bereich 2: Quizzes<small>Zwei Quizzes zu Verschleiß und Tribologie</small></button>
-  </div>
-  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">Bereich 1: 0 von 5 Modulen abgeschlossen</span></div></div>
+  <p class="lead">Auszug aus dem Handbuch der CNC-Drehmaschine HDZ 320, Kapitel 4 Hauptgetriebe. Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes freigeschaltet. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span></div></div>
   <div id="overview">
     <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">💧</div><h3>A  Reibung, Verschleiß und Schmierung</h3><p>Wie Reibung entsteht, was ein Schmierfilm leistet und welche drei Reibungszustände es gibt (Tribologie).</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">⚙️</div><h3>B  Belastungen im Getriebe</h3><p>Mechanische Belastung, Stöße, Ermüdung und thermische Belastung: Was sie an Bauteilen anrichten.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">🔍</div><h3>C  Verschleißmechanismen und Erscheinungsformen</h3><p>Vier Verschleißmechanismen und ihre Erscheinungsformen: Woran Sie einen Schaden erkennen.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">🔩</div><h3>D  Einflussgrößen und Wälzlager richtig einbauen</h3><p>Welche Größen den Verschleiß beeinflussen und wie ein Wälzlager richtig eingebaut wird.</p></button><button class="mcard vertiefung" id="card-F" onclick="openModule('F')"><div class="ic">🎮</div><h3>F  Spiel: Schadensbilder erkennen</h3><p>Vertiefung: Schadensmeldungen aus der Werkstatt auswerten. Erscheinungsform, Mechanismus und Ursache bestimmen.</p></button></div>
-    <div class="cards" id="cards-2"><button class="mcard quiz" id="card-Q1" onclick="openQuiz('Q1')"><div class="ic">🧩</div><h3>Quiz 1: Grundlagen</h3><p>15 Fragen zu Reibung, Schmierung, Belastungen und Verschleißmechanismen. Zum Einstieg.</p></button><button class="mcard quiz" id="card-Q2" onclick="openQuiz('Q2')"><div class="ic">🏆</div><h3>Quiz 2: Praxis</h3><p>15 Fragen mit Fällen aus der Werkstatt. Für Fortgeschrittene, mit Vertiefungsfragen.</p></button></div>
+    <h2 class="qh">Quizzes</h2>
+    <p class="qsub">Zwei Quizzes mit je 15 Fragen. Sie werden freigeschaltet, sobald die Module A bis D abgeschlossen sind.</p>
+    <div class="qlbl" id="qlbl">0 von 2 Quizzes bestanden</div>
+    <div class="cards" id="cards-2"><button class="mcard quiz locked" id="card-Q1" onclick="openQuiz('Q1')"><div class="ic">🧩</div><h3>Quiz 1: Grundlagen</h3><p>15 Fragen zu Reibung, Schmierung, Belastungen und Verschleißmechanismen. Zum Einstieg.</p></button><button class="mcard quiz locked" id="card-Q2" onclick="openQuiz('Q2')"><div class="ic">🏆</div><h3>Quiz 2: Praxis</h3><p>15 Fragen mit Fällen aus der Werkstatt. Für Fortgeschrittene, mit Vertiefungsfragen.</p></button></div>
     <div class="msg" id="omsg"></div>
     <div class="badge" id="badge"><div class="big">🏅</div><h2 id="badge-t"></h2><p id="badge-p"></p></div>
   </div>
   <div class="view" id="view"></div>
 </main>
-<div class="foot">Interne Schulungsunterlagen · RothTec Präzisionsteile GmbH · Brentwoodstraße 77 · 91154 Roth · Stand 12/2026</div>
+<div class="foot"><p><strong>Quellen und Bildnachweise:</strong> Textauszug aus dem Betriebs- und Wartungshandbuch der CNC-Drehmaschine HDZ 320 (Typ HDZ 320-2S), Kapitel 4. Bild 1, Bild 2 und die Schadensbilder im Spiel sind eigene Darstellungen von RothTec; es werden keine fremden Bilder, Schriften oder Skripte eingebunden.</p><p><strong>Hinweis:</strong> Interne Schulungsunterlage · RothTec Präzisionsteile GmbH · Brentwoodstraße 77 · 91154 Roth · Stand 12/2026</p></div>
 <template id="tpl-A"><p>Bewegen sich zwei Bauteile <strong>unter Belastung</strong> gegeneinander, entsteht <strong>Reibung</strong>, z. B. zwischen Zahnflanken, in Lagern oder auf Führungen. Reibung erzeugt <strong>Wärme</strong> und trägt Werkstoff von den Oberflächen ab: Es entsteht <strong>Verschleiß</strong>. Ein <strong>Schmierstoff</strong> soll die Oberflächen voneinander trennen. Den Zusammenhang von Reibung, Verschleiß und Schmierung nennt man <strong>Tribologie</strong>.</p><p>Wie gut der Schmierfilm trennt, beschreibt der <strong>Reibungszustand</strong> (Bild 1):</p><figure><img src="../../assets/lf6/verschleiss_bild1_reibungszustaende.png" alt="Bild 1: Drei Schnittbilder. Festkörperreibung: Der Schmierfilm ist abgerissen, Reibstellen zwischen Grundkörper und Gegenkörper. Mischreibung: Der Schmierstoff füllt die Lücken, an wenigen Stellen berühren sich die Rauheitsspitzen. Flüssigkeitsreibung: Der Schmierstoff trennt beide Körper vollständig."><figcaption>Bild 1: Reibungszustände zwischen Grundkörper und Gegenkörper (Sternchen = Reibstelle)</figcaption></figure><ul><li><strong>Festkörperreibung:</strong> Der Schmierfilm ist abgerissen, Metall reibt auf Metall. Starker Verschleiß, sehr viel Wärme.</li><li><strong>Mischreibung:</strong> Der Schmierfilm ist zu dünn, einzelne Rauheitsspitzen berühren sich. Mehr Verschleiß und Wärme.</li><li><strong>Flüssigkeitsreibung:</strong> Der Schmierfilm trennt die Oberflächen vollständig. Kaum Verschleiß, wenig Wärme.</li></ul><p>Mischreibung tritt z. B. beim Anfahren auf. Dauerhaft entsteht sie bei <strong>unzureichender Schmierung</strong>: Es ist <strong>zu wenig</strong> Schmierstoff da, er ist <strong>verschmutzt</strong> oder <strong>gealtert</strong>, oder Belastung oder Temperatur sind <strong>zu hoch</strong>. Fehlt der Schmierstoff ganz, herrscht Festkörperreibung.</p><div class="hand"><span class="pen">✎</span> Reibungszahlen: TB „Reibung“</div></template>
 <template id="tpl-B"><ul><li><strong>Mechanische Belastung:</strong> Kräfte wirken auf Zähne, Wellen und Lager. Wie sie sich zeitlich verändern, beschreiben die Belastungsfälle.</li><li><strong>Stöße:</strong> Schlagartige Kräfte (z. B. Blockieren eines Werkzeugs, Hammerschläge) sind kurzzeitig sehr hoch und hinterlassen Dellen, Risse und Ausbrüche.</li><li><strong>Ermüdung:</strong> Sehr oft be- und entlastete Bauteile können brechen, obwohl die Kraft weit unter ihrer Festigkeit liegt. Die Bruchfläche dieses <strong>Dauerbruchs</strong> zeigt eine glatte Fläche mit <strong>Rastlinien</strong> und eine kleine, raue <strong>Restbruchfläche</strong>.</li><li><strong>Thermische Belastung:</strong> Wärme entsteht durch Reibung in Lagern und Zahneingriff, durch Motor, Zerspanung und Umgebung. Bei zu hoher Temperatur wird das Öl dünnflüssiger, der Schmierfilm dünner, und Bauteile dehnen sich aus.</li></ul><div class="hand"><span class="pen">✎</span> statisch, schwellend, wechselnd: TB „Belastungsfälle“</div></template>
 <template id="tpl-C"><div class="tablewrap"><table class="stack"><thead><tr><th style="width:17%">Mechanismus</th><th style="width:29%">Was passiert?</th><th style="width:29%">Erscheinungsform</th><th style="width:25%">begünstigt durch</th></tr></thead><tbody><tr><td data-l="Mechanismus"><strong>Oberflächen­zerrüttung</strong></td><td data-l="Was passiert?">Ständiges Be- und Entlasten erzeugt feine Risse unter der Oberfläche, Teilchen brechen heraus.</td><td data-l="Erscheinungsform"><strong>Grübchen</strong> (Pitting): kleine, muschelförmige Ausbrüche; <strong>Mikropitting</strong>: matte, graue Flecken; bei Stößen auch <strong>Risse, Brüche</strong></td><td data-l="begünstigt durch">Über­beanspruchung, Stöße, zu dünner Schmierfilm, zu hohe Temperatur</td></tr><tr><td data-l="Mechanismus"><strong>Adhäsion</strong></td><td data-l="Was passiert?">Ohne Schmierfilm verschweißen Rauheitsspitzen punktweise und reißen wieder ab.</td><td data-l="Erscheinungsform"><strong>Fressen</strong>: raue, aufgerissene Stellen, aufgeschweißter Werkstoff, Riefen, Löcher, oft Anlauffarben</td><td data-l="begünstigt durch">Festkörperreibung, fehlender Schmierstoff, hohe Temperatur</td></tr><tr><td data-l="Mechanismus"><strong>Abrasion</strong></td><td data-l="Was passiert?">Harte Teilchen (Späne, Abrieb, Staub) ritzen die Oberfläche wie Schleifpapier.</td><td data-l="Erscheinungsform"><strong>Kratzer, Riefen</strong> in Bewegungsrichtung, <strong>Mikrospäne</strong>, matt geschliffene Flächen</td><td data-l="begünstigt durch">verschmutzter Schmierstoff, undichtes Gehäuse</td></tr><tr><td data-l="Mechanismus"><strong>Tribo­chemische Reaktion</strong></td><td data-l="Was passiert?">Kleinste Bewegungen in einer Passung reiben die Oberfläche blank, sie reagiert mit Luft und Feuchtigkeit.</td><td data-l="Erscheinungsform"><strong>Passungsrost</strong>: rotbraune bis schwarze, fest haftende Flecken auf Passflächen</td><td data-l="begünstigt durch">zu lose Passung, Formfehler der Passflächen, Feuchtigkeit</td></tr></tbody></table></div><div class="merke"><strong>MERKE:</strong> Erst die <strong>Erscheinungsform</strong> erkennen, dann auf <strong>Mechanismus</strong> und <strong>Ursache</strong> schließen. Nur wer die Ursache kennt, kann Verschleiß gezielt verringern.</div></template>
 <template id="tpl-D"><h3 class="sec">4.4  Einflussgrößen auf den Verschleiß</h3><p><strong>Werkstoffpaarung</strong> (Werkstoff, Härte, Oberfläche) · <strong>Belastung</strong> (Größe, zeitlicher Verlauf, Stöße) · <strong>Temperatur</strong> (Höhe, Dauer) · <strong>Schmierung</strong> (Menge, Art, Sauberkeit, Alter) · <strong>Bewegung</strong> (Gleiten, Wälzen, kleinste Schwingungen) · <strong>Umgebung</strong> (Feuchtigkeit, Kühlschmierstoff, Späne)</p><h3 class="sec">4.5  Wälzlager richtig einbauen</h3><div class="imgtext"><div><ul><li>Die Einbaukraft <strong>nur über den Ring</strong> leiten, der fest gefügt wird (Bild 2), <strong>nie über die Wälzkörper</strong> oder den anderen Ring.</li><li><strong>Nie direkt mit dem Hammer</strong> auf Lagerringe schlagen; <strong>Montagehülse</strong> mit Presse verwenden oder Lager nach Herstellerangabe <strong>anwärmen</strong>.</li><li>Sitzflächen vorher <strong>prüfen</strong>: sauber, gratfrei, maßhaltig und ohne Formfehler.</li></ul></div><figure><img src="../../assets/lf6/verschleiss_bild2_lagermontage.png" alt="Bild 2: Ein Wälzlager wird mit einer Montagehülse auf eine Welle aufgezogen, die Kraft wirkt nur über den fest gefügten Ring."><figcaption>Bild 2: Lager mit Montagehülse aufziehen</figcaption></figure></div></template>
 <template id="tpl-F"><p>Hier werten Sie Schadensmeldungen aus der Werkstatt aus. Jede Meldung zeigt ein Bauteil, eine Skizze der Oberfläche und eine Beobachtung. Bestimmen Sie die <strong>Erscheinungsform</strong>, den <strong>Verschleißmechanismus</strong> und die <strong>wahrscheinliche Ursache</strong>. Gehen Sie vor wie im MERKE-Kasten in Abschnitt 4.3: erst erkennen, dann auf Mechanismus und Ursache schließen. Es gibt 8 Meldungen. Das Modul ist abgeschlossen, wenn Sie alle Meldungen richtig bearbeitet haben.</p><div class="game" id="game"></div></template>
 <script>
-const CFG = {"sk": "lf6_040", "order": ["A", "B", "C", "D", "F"], "qorder": ["Q1", "Q2"], "lock": {"F": ["A", "B", "C", "D"]}, "lockText": "A bis D", "qintro": "Beantworten Sie alle 15 Fragen. Klicken Sie danach ganz unten auf <strong>Prüfen</strong>. Mit <strong>Korrigieren</strong> werden nur die falschen Antworten entfernt und Sie können diese neu beantworten. Mit <strong>Wiederholen</strong> löschen Sie alle Antworten.", "game": [{"id": "g1", "teil": "Kettenrad einer Förderanlage, Rollenlaufflächen", "wer": "Tim", "x": "Auf den Laufflächen sitzen viele kleine, muschelförmige Ausbrüche.", "d": "pits", "f": 0, "m": 0, "u": 0}, {"id": "g2", "teil": "Kolben einer Presse, Kolbenfläche", "wer": "Sandra Keller", "x": "Raue, aufgerissene Stellen mit aufgeschweißtem Werkstoff, bläuliche Anlauffarben. Der Schmierstoffbehälter war leer.", "d": "weld", "f": 3, "m": 1, "u": 1}, {"id": "g3", "teil": "Führungsleiste einer Fräsmaschine", "wer": "Murat Arslan", "x": "Feine Riefen in Bewegungsrichtung, die Fläche ist matt. Im Schmierfett liegen Späne.", "d": "scratch", "f": 4, "m": 2, "u": 2}, {"id": "g4", "teil": "Riemenscheibe auf der Motorwelle, Passfläche", "wer": "Jonas Wagner", "x": "Rotbraune, fest haftende Flecken auf der Passfläche. Die Scheibe saß locker auf der Welle.", "d": "rust", "f": 5, "m": 3, "u": 4}, {"id": "g5", "teil": "Spindellager, Laufbahn des Innenrings", "wer": "Lea", "x": "Matte, graue Flecken ohne Ausbrüche. Das Öl im Lager ist im Dauerbetrieb stark erwärmt.", "d": "mikro", "f": 1, "m": 0, "u": 0}, {"id": "g6", "teil": "Spannbacke eines Spannfutters", "wer": "Selin", "x": "Nach einer Kollision: Dellen, ein Riss und ein ausgebrochenes Stück an der Kante.", "d": "crack", "f": 2, "m": 0, "u": 5}, {"id": "g7", "teil": "Zylinderlaufbahn eines Kompressors", "wer": "Murat Arslan", "x": "Die Laufbahn ist matt geschliffen und hat feine Kratzer. Das Gehäuse ist undicht, im Innenraum liegt Staub.", "d": "scratch2", "f": 4, "m": 2, "u": 3}, {"id": "g8", "teil": "Kupplungsnabe, Passfläche", "wer": "Sandra Keller", "x": "Rotbraune, fest haftende Flecken. Die Maschine steht in einer feuchten Halle, die Passfläche hat Formfehler.", "d": "rust2", "f": 5, "m": 3, "u": 6}], "terms": [{"t": "Rauheitsspitzen", "e": "Winzige Erhebungen auf einer Oberfläche. Man sieht sie meist nur unter dem Mikroskop, fühlen kann man sie manchmal.", "s": ["Rauheitsspitze"]}, {"t": "unzureichend", "e": "Nicht genug. Es ist weniger da, als man braucht.", "s": ["unzureichend"]}, {"t": "gealtert", "e": "Durch lange Benutzung verbraucht und schlechter als im neuen Zustand.", "s": ["gealtert"]}, {"t": "begünstigt", "e": "Macht es wahrscheinlicher, dass etwas passiert. Es hilft beim Entstehen.", "s": ["begünstigt"]}, {"t": "schlagartig", "e": "Plötzlich und mit großer Wucht, wie ein Schlag.", "s": ["schlagartig"]}, {"t": "Ausbruch", "e": "Stelle an einem Bauteil, an der ein Stück herausgebrochen ist.", "s": ["Ausbruch", "Ausbrüche"]}, {"t": "Überbeanspruchung", "e": "Ein Teil wird stärker belastet, als es aushalten kann.", "s": ["Überbeanspruchung"]}, {"t": "dünnflüssig", "e": "Flüssigkeit, die leicht fließt, ähnlich wie Wasser. Das Gegenteil ist zähflüssig, ähnlich wie Honig.", "s": ["dünnflüssig"]}, {"t": "Kühlschmierstoff", "e": "Flüssigkeit, die beim Zerspanen Werkzeug und Werkstück kühlt und schmiert.", "s": ["Kühlschmierstoff"]}, {"t": "undicht", "e": "Das Gehäuse lässt etwas durch, z. B. Flüssigkeit oder Staub.", "s": ["undicht"]}, {"t": "Passung", "e": "Stelle, an der zwei Teile genau ineinander passen müssen, z. B. eine Welle im Lager.", "s": ["Passung", "Passfläche"]}, {"t": "Formfehler", "e": "Das Teil hat nicht genau die vorgesehene Form, z. B. ist es nicht ganz rund.", "s": ["Formfehler"]}, {"t": "maßhaltig", "e": "Das Teil hat genau die Maße aus der Zeichnung.", "s": ["maßhaltig"]}, {"t": "gratfrei", "e": "Ohne Grat. Ein Grat ist ein scharfer, rauer Rand, der beim Bearbeiten an der Kante stehen bleibt.", "s": ["gratfrei"]}, {"t": "Montagehülse", "e": "Rohrstück, das beim Einbau (Montage) auf ein Teil gesetzt wird.", "s": ["Montagehülse"]}], "gForm": ["Grübchen (Pitting)", "Mikropitting", "Risse, Brüche", "Fressen", "Kratzer, Riefen", "Passungsrost"], "gMech": ["Oberflächenzerrüttung", "Adhäsion", "Abrasion", "tribochemische Reaktion"], "gUrs": ["Überbeanspruchung bei dünnem Schmierfilm oder hoher Temperatur", "Festkörperreibung: Schmierstoff fehlt, hohe Temperatur", "harte Teilchen im Schmierstoff", "harte Teilchen von außen durch ein undichtes Gehäuse", "zu lose Passung: kleinste Bewegungen", "schlagartige Kraft (Stoß)", "Feuchtigkeit und Formfehler der Passfläche"]};
+const CFG = {"sk": "lf6_040", "thema": "Verschleiß und Tribologie", "order": ["A", "B", "C", "D", "F"], "main": ["A", "B", "C", "D"], "qorder": ["Q1", "Q2"], "lock": {"F": ["A", "B", "C", "D"]}, "lockText": "A bis D", "qintro": "Beantworten Sie alle 15 Fragen. Klicken Sie danach ganz unten auf <strong>Prüfen</strong>. Mit <strong>Korrigieren</strong> werden nur die falschen Antworten entfernt und Sie können diese neu beantworten. Mit <strong>Wiederholen</strong> löschen Sie alle Antworten.", "game": [{"id": "g1", "teil": "Kettenrad einer Förderanlage, Rollenlaufflächen", "wer": "Tim", "x": "Auf den Laufflächen sitzen viele kleine, muschelförmige Ausbrüche.", "d": "pits", "f": 0, "m": 0, "u": 0}, {"id": "g2", "teil": "Kolben einer Presse, Kolbenfläche", "wer": "Sandra Keller", "x": "Raue, aufgerissene Stellen mit aufgeschweißtem Werkstoff, bläuliche Anlauffarben. Der Schmierstoffbehälter war leer.", "d": "weld", "f": 3, "m": 1, "u": 1}, {"id": "g3", "teil": "Führungsleiste einer Fräsmaschine", "wer": "Murat Arslan", "x": "Feine Riefen in Bewegungsrichtung, die Fläche ist matt. Im Schmierfett liegen Späne.", "d": "scratch", "f": 4, "m": 2, "u": 2}, {"id": "g4", "teil": "Riemenscheibe auf der Motorwelle, Passfläche", "wer": "Jonas Wagner", "x": "Rotbraune, fest haftende Flecken auf der Passfläche. Die Scheibe saß locker auf der Welle.", "d": "rust", "f": 5, "m": 3, "u": 4}, {"id": "g5", "teil": "Spindellager, Laufbahn des Innenrings", "wer": "Lea", "x": "Matte, graue Flecken ohne Ausbrüche. Das Öl im Lager ist im Dauerbetrieb stark erwärmt.", "d": "mikro", "f": 1, "m": 0, "u": 0}, {"id": "g6", "teil": "Spannbacke eines Spannfutters", "wer": "Selin", "x": "Nach einer Kollision: Dellen, ein Riss und ein ausgebrochenes Stück an der Kante.", "d": "crack", "f": 2, "m": 0, "u": 5}, {"id": "g7", "teil": "Zylinderlaufbahn eines Kompressors", "wer": "Murat Arslan", "x": "Die Laufbahn ist matt geschliffen und hat feine Kratzer. Das Gehäuse ist undicht, im Innenraum liegt Staub.", "d": "scratch2", "f": 4, "m": 2, "u": 3}, {"id": "g8", "teil": "Kupplungsnabe, Passfläche", "wer": "Sandra Keller", "x": "Rotbraune, fest haftende Flecken. Die Maschine steht in einer feuchten Halle, die Passfläche hat Formfehler.", "d": "rust2", "f": 5, "m": 3, "u": 6}], "terms": [{"t": "Rauheitsspitzen", "e": "Winzige Erhebungen auf einer Oberfläche. Man sieht sie meist nur unter dem Mikroskop, fühlen kann man sie manchmal.", "s": ["Rauheitsspitze"]}, {"t": "unzureichend", "e": "Nicht genug. Es ist weniger da, als man braucht.", "s": ["unzureichend"]}, {"t": "gealtert", "e": "Durch lange Benutzung verbraucht und schlechter als im neuen Zustand.", "s": ["gealtert"]}, {"t": "begünstigt", "e": "Macht es wahrscheinlicher, dass etwas passiert. Es hilft beim Entstehen.", "s": ["begünstigt"]}, {"t": "schlagartig", "e": "Plötzlich und mit großer Wucht, wie ein Schlag.", "s": ["schlagartig"]}, {"t": "Ausbruch", "e": "Stelle an einem Bauteil, an der ein Stück herausgebrochen ist.", "s": ["Ausbruch", "Ausbrüche"]}, {"t": "Überbeanspruchung", "e": "Ein Teil wird stärker belastet, als es aushalten kann.", "s": ["Überbeanspruchung"]}, {"t": "dünnflüssig", "e": "Flüssigkeit, die leicht fließt, ähnlich wie Wasser. Das Gegenteil ist zähflüssig, ähnlich wie Honig.", "s": ["dünnflüssig"]}, {"t": "Kühlschmierstoff", "e": "Flüssigkeit, die beim Zerspanen Werkzeug und Werkstück kühlt und schmiert.", "s": ["Kühlschmierstoff"]}, {"t": "undicht", "e": "Das Gehäuse lässt etwas durch, z. B. Flüssigkeit oder Staub.", "s": ["undicht"]}, {"t": "Passung", "e": "Stelle, an der zwei Teile genau ineinander passen müssen, z. B. eine Welle im Lager.", "s": ["Passung", "Passfläche"]}, {"t": "Formfehler", "e": "Das Teil hat nicht genau die vorgesehene Form, z. B. ist es nicht ganz rund.", "s": ["Formfehler"]}, {"t": "maßhaltig", "e": "Das Teil hat genau die Maße aus der Zeichnung.", "s": ["maßhaltig"]}, {"t": "gratfrei", "e": "Ohne Grat. Ein Grat ist ein scharfer, rauer Rand, der beim Bearbeiten an der Kante stehen bleibt.", "s": ["gratfrei"]}, {"t": "Montagehülse", "e": "Rohrstück, das beim Einbau (Montage) auf ein Teil gesetzt wird.", "s": ["Montagehülse"]}], "gForm": ["Grübchen (Pitting)", "Mikropitting", "Risse, Brüche", "Fressen", "Kratzer, Riefen", "Passungsrost"], "gMech": ["Oberflächenzerrüttung", "Adhäsion", "Abrasion", "tribochemische Reaktion"], "gUrs": ["Überbeanspruchung bei dünnem Schmierfilm oder hoher Temperatur", "Festkörperreibung: Schmierstoff fehlt, hohe Temperatur", "harte Teilchen im Schmierstoff", "harte Teilchen von außen durch ein undichtes Gehäuse", "zu lose Passung: kleinste Bewegungen", "schlagartige Kraft (Stoß)", "Feuchtigkeit und Formfehler der Passfläche"]};
 const MODS = {"A": {"title": "A  Reibung, Verschleiß und Schmierung", "quiz": [{"q": "Zwei Bauteile gleiten unter Belastung aufeinander. Was entsteht dabei neben Wärme?", "o": ["Eine Verfestigung der Oberflächen, die weiteren Verschleiß verhindert", "Ein Schmierfilm, der sich von selbst bildet", "Verschleiß, weil Werkstoff von den Oberflächen abgetragen wird", "Eine feste Verbindung der beiden Bauteile"], "c": 2, "h": "Lesen Sie den ersten Absatz: Was trägt die Reibung ab?", "e": "Reibung erzeugt Wärme und trägt Werkstoff von den Oberflächen ab. Das nennt man Verschleiß."}, {"q": "Wofür ist der Schmierstoff zwischen zwei bewegten Bauteilen da?", "o": ["Er soll die Oberflächen voneinander trennen.", "Er soll die Reibung erhöhen, damit nichts rutscht.", "Er soll die Bauteile fest miteinander verbinden.", "Er soll Werkstoff von den Oberflächen abtragen."], "c": 0, "h": "Betrachten Sie den Schmierfilm in Bild 1.", "e": "Der Schmierstoff trennt die Oberflächen. Bei vollständiger Trennung gibt es kaum Verschleiß und wenig Wärme."}, {"q": "In einem Lager berühren sich einzelne Rauheitsspitzen, der Schmierfilm ist aber noch vorhanden. Welcher Reibungszustand liegt vor?", "o": ["Festkörperreibung", "Mischreibung", "Flüssigkeitsreibung"], "c": 1, "h": "Vergleichen Sie die drei Schnittbilder in Bild 1.", "e": "Berühren sich nur einzelne Rauheitsspitzen, ist der Schmierfilm zu dünn: Mischreibung."}, {"q": "Wann herrscht Festkörperreibung?", "o": ["Wenn der Schmierfilm die beiden Oberflächen vollständig voneinander trennt.", "Wenn der Schmierstoff gerade frisch in die Maschine eingefüllt wurde.", "Nur kurz beim Anfahren der Maschine nach einer Pause.", "Wenn der Schmierfilm abgerissen ist oder der Schmierstoff ganz fehlt."], "c": 3, "h": "Bei diesem Zustand reibt Metall auf Metall.", "e": "Ohne trennenden Schmierfilm reibt Metall auf Metall: Festkörperreibung mit starkem Verschleiß und sehr viel Wärme."}]}, "B": {"title": "B  Belastungen im Getriebe", "quiz": [{"q": "Ein Werkzeug blockiert plötzlich in der Spindel. Welche Belastung ist das?", "o": ["Ermüdung", "Stoß", "thermische Belastung", "eine ruhende Dauerlast"], "c": 1, "h": "Wie wirkt die Kraft: langsam oder schlagartig?", "e": "Schlagartige, kurzzeitig sehr hohe Kräfte sind Stöße. Sie hinterlassen Dellen, Risse und Ausbrüche."}, {"q": "Die Bruchfläche eines Bauteils ist glatt, zeigt Rastlinien und hat eine kleine raue Restbruchfläche. Was ist passiert?", "o": ["Ein Bruch durch einen einzigen Stoß", "Ein Bruch durch zu hohe Temperatur allein", "Ein Bruch durch harte Teilchen im Öl", "Ein Dauerbruch durch Ermüdung"], "c": 3, "h": "Rastlinien und eine kleine raue Restbruchfläche sind typische Merkmale.", "e": "Rastlinien und eine kleine raue Restbruchfläche zeigen einen Dauerbruch durch Ermüdung."}, {"q": "Welche Wärmequelle nennt das Handbuch?", "o": ["Reibung in Lagern und im Zahneingriff", "Ein ausreichend dicker Schmierfilm im Lager", "Die Schwerkraft der bewegten Bauteile", "Das langsame Abkühlen des Gehäuses nachts"], "c": 0, "h": "Lesen Sie den Punkt „Thermische Belastung“.", "e": "Wärme entsteht durch Reibung in Lagern und Zahneingriff, durch Motor, Zerspanung und Umgebung."}, {"q": "Ein Schmieröl wird im Betrieb zu heiß. Was folgt daraus?", "o": ["Das Öl wird zähflüssiger, der Schmierfilm wird dicker und trägt besser.", "Nichts, der Schmierfilm bleibt bei jeder Temperatur gleich.", "Das Öl wird dünnflüssiger, der Schmierfilm wird dünner.", "Der Schmierfilm kann dann nicht mehr abreißen, weil er wärmer ist."], "c": 2, "h": "Denken Sie an Honig, den man erwärmt.", "e": "Zu hohe Temperatur macht das Öl dünnflüssiger. Der Schmierfilm wird dünner und trennt schlechter."}]}, "C": {"title": "C  Verschleißmechanismen und Erscheinungsformen", "quiz": [{"q": "Was passiert bei Adhäsion?", "o": ["Rauheitsspitzen verschweißen punktweise und reißen wieder ab.", "Harte Teilchen ritzen die Oberfläche wie Schleifpapier.", "Kleinste Bewegungen reiben eine Passfläche blank und lassen sie reagieren.", "Feine Risse unter der Oberfläche lassen Teilchen ausbrechen."], "c": 0, "h": "Lesen Sie die Zeile „Adhäsion“ in der Tabelle.", "e": "Ohne Schmierfilm verschweißen Rauheitsspitzen punktweise und reißen wieder ab: Es entsteht Fressen."}, {"q": "Eine Fläche ist matt geschliffen und zeigt feine Riefen in Bewegungsrichtung. Welcher Mechanismus steckt dahinter?", "o": ["Adhäsion", "Oberflächenzerrüttung", "Abrasion", "tribochemische Reaktion"], "c": 2, "h": "Harte Teilchen wirken wie Schleifpapier.", "e": "Kratzer, Riefen und matt geschliffene Flächen sind Erscheinungsformen der Abrasion."}, {"q": "Welcher Mechanismus erzeugt Grübchen (Pitting)?", "o": ["Abrasion", "Oberflächenzerrüttung", "Adhäsion", "tribochemische Reaktion"], "c": 1, "h": "Grübchen entstehen durch ständiges Be- und Entlasten.", "e": "Ständiges Be- und Entlasten erzeugt feine Risse unter der Oberfläche. Teilchen brechen heraus: Oberflächenzerrüttung."}, {"q": "Wie gehen Sie bei einem Schaden vor?", "o": ["Erst eine Ursache vermuten, dann die Erscheinungsform suchen.", "Gleich das Bauteil tauschen und den Schaden nicht weiter beurteilen.", "Nur die Erscheinungsform notieren, die Ursache ist nicht wichtig.", "Erst die Erscheinungsform erkennen, dann auf Mechanismus und Ursache schließen."], "c": 3, "h": "Lesen Sie den MERKE-Kasten.", "e": "Aus der Erscheinungsform folgt der Mechanismus, daraus die Ursache. Nur wer die Ursache kennt, kann Verschleiß gezielt verringern."}]}, "D": {"title": "D  Einflussgrößen und Wälzlager richtig einbauen", "quiz": [{"q": "Zu den Einflussgrößen auf den Verschleiß gehört die Umgebung. Was zählt dazu?", "o": ["Nur die Beleuchtung der Halle und die Lautstärke", "Die Farbe und die Form der Bauteile", "Der Einkaufspreis des Schmierstoffs", "Feuchtigkeit, Kühlschmierstoff und Späne"], "c": 3, "h": "Lesen Sie die Aufzählung der Einflussgrößen.", "e": "Zur Umgebung zählen Feuchtigkeit, Kühlschmierstoff und Späne."}, {"q": "Wie wird die Einbaukraft beim Montieren eines Wälzlagers geleitet?", "o": ["Über die Wälzkörper, damit das Lager gleichmäßig sitzt", "Nur über den Ring, der fest gefügt wird", "Über den Ring, der nicht gefügt wird", "Über beide Ringe gleichzeitig"], "c": 1, "h": "Lesen Sie den ersten Punkt in 4.5 und betrachten Sie Bild 2.", "e": "Die Einbaukraft wird nur über den Ring geleitet, der fest gefügt wird, nie über die Wälzkörper oder den anderen Ring."}, {"q": "Ein Lager soll aufgezogen werden, ohne mit dem Hammer direkt auf die Ringe zu schlagen. Was ist nach dem Handbuch erlaubt?", "o": ["Montagehülse mit Presse verwenden oder das Lager nach Herstellerangabe anwärmen", "Einen Hammer mit weichem Kopf direkt auf den Innenring schlagen, aber nur leicht", "Das Lager mit reichlich Öl übergießen und dann kräftig einschlagen", "Das Lager mit einem Schraubendreher in die Bohrung eintreiben"], "c": 0, "h": "Lesen Sie den zweiten Punkt in 4.5.", "e": "Montagehülse mit Presse oder Anwärmen nach Herstellerangabe. Direkte Hammerschläge auf Lagerringe sind verboten."}, {"q": "Welche Eigenschaften müssen die Sitzflächen vor dem Einbau haben?", "o": ["möglichst rau, damit das Lager besser hält", "leicht korrodiert, das gibt zusätzliche Haftung", "sauber, gratfrei, maßhaltig und ohne Formfehler", "auch verschmutzt, solange sie maßhaltig sind"], "c": 2, "h": "Lesen Sie den dritten Punkt in 4.5.", "e": "Sitzflächen vorher prüfen: sauber, gratfrei, maßhaltig und ohne Formfehler."}]}, "F": {"title": "F  Spiel: Schadensbilder erkennen", "quiz": []}};
 const QUIZ = {"Q1": {"title": "Quiz 1: Verschleiß und Tribologie – Grundlagen", "name": "Quiz 1", "qs": [{"t": "mc", "q": "Was bedeutet Tribologie?", "o": ["Die Lehre von der Wärmebehandlung von Stahl", "Die Lehre von der Zerspanung", "Der Zusammenhang von Reibung, Verschleiß und Schmierung", "Die Lehre von der Festigkeit von Bauteilen"], "c": 2}, {"t": "dd", "q": "Ordnen Sie jedem Merkmal den Reibungszustand zu.", "r": [{"x": "Der Schmierfilm trennt die Oberflächen vollständig.", "o": ["Festkörperreibung", "Mischreibung", "Flüssigkeitsreibung"], "c": 2}, {"x": "Metall reibt auf Metall, der Schmierfilm ist abgerissen.", "o": ["Festkörperreibung", "Mischreibung", "Flüssigkeitsreibung"], "c": 0}, {"x": "Einzelne Rauheitsspitzen berühren sich, der Schmierfilm ist dünn.", "o": ["Festkörperreibung", "Mischreibung", "Flüssigkeitsreibung"], "c": 1}]}, {"t": "mc", "q": "Murat Arslan findet an der Führungsbahn einer Fräsmaschine raue, aufgerissene Stellen mit aufgeschweißtem Werkstoff. Die Zentralschmierung war ausgefallen. Welcher Mechanismus passt?", "o": ["Abrasion", "Oberflächenzerrüttung", "tribochemische Reaktion", "Adhäsion"], "c": 3}, {"t": "multi", "q": "Welche Ursachen führen auf Dauer zu Mischreibung? Wählen Sie 2 Antworten.", "o": ["Zu wenig Schmierstoff", "Ein Schmierfilm, der die Oberflächen vollständig trennt", "Verschmutzter Schmierstoff", "Eine sehr niedrige Belastung"], "c": [0, 2]}, {"t": "txt", "q": "Wie heißt der Verschleißmechanismus, bei dem harte Teilchen die Oberfläche wie Schleifpapier ritzen?", "a": ["Abrasion"]}, {"t": "mc", "q": "Sandra Keller prüft den Kugelgewindetrieb einer Drehmaschine und findet feine Kratzer in Bewegungsrichtung. Im Schmierfett liegen Späne. Was ist die wahrscheinliche Ursache?", "o": ["Harte Teilchen im Schmierstoff ritzen die Oberfläche.", "Der Schmierfilm war zu dick.", "Eine zu lose Passung bewegt sich minimal.", "Ein einmaliger Stoß hat die Spindel getroffen."], "c": 0}, {"t": "mx", "q": "Ordnen Sie jeder Erscheinungsform den Verschleißmechanismus zu.", "cols": ["Oberflächen­zerrüttung", "Adhäsion", "Abrasion", "Tribochem. Reaktion"], "r": [{"x": "Passungsrost", "c": 3}, {"x": "Grübchen (Pitting)", "c": 0}, {"x": "Kratzer und Riefen", "c": 2}, {"x": "Fressen", "c": 1}]}, {"t": "mc", "q": "Woran erkennt man einen Dauerbruch an der Bruchfläche?", "o": ["Nur an einer rauen, zerklüfteten Fläche ohne glatte Bereiche", "An einer glatten Fläche mit Rastlinien und einer kleinen rauen Restbruchfläche", "An rotbraunen, fest haftenden Flecken auf der Bruchfläche", "An muschelförmigen Ausbrüchen über die gesamte Bruchfläche verteilt"], "c": 1}, {"t": "dd", "q": "Welche Belastung beschreibt die Situation?", "r": [{"x": "Ein Hammerschlag trifft ein Bauteil.", "o": ["Ermüdung", "thermische Belastung", "Stoß"], "c": 2}, {"x": "Eine Welle wird millionenfach belastet und entlastet und bricht.", "o": ["Ermüdung", "thermische Belastung", "Stoß"], "c": 0}, {"x": "Zerspanung und Motor heizen ein Gehäuse stark auf.", "o": ["Ermüdung", "thermische Belastung", "Stoß"], "c": 1}]}, {"t": "mc", "q": "Woran erkennt man Passungsrost?", "o": ["An matten, grauen Flecken ohne Ausbrüche auf der Laufbahn", "An tiefen Riefen in Bewegungsrichtung und feinen Mikrospänen", "An aufgeschweißtem Werkstoff mit bläulichen Anlauffarben", "An rotbraunen bis schwarzen, fest haftenden Flecken auf einer Passfläche"], "c": 3}, {"t": "mc", "q": "Welche Gruppe nennt Einflussgrößen auf den Verschleiß?", "o": ["Preis, Farbe, Gewicht, Lieferzeit, Hersteller, Baujahr", "Drehzahl, Spannung, Stromstärke, Frequenz, Leistung, Wirkungsgrad", "Werkstoffpaarung, Belastung, Temperatur, Schmierung, Bewegung, Umgebung", "Länge, Breite, Höhe, Volumen, Fläche, Dichte"], "c": 2}, {"t": "mc", "q": "Tim zeigt Ihnen das Bruchstück einer Antriebswelle aus einer Förderschnecke: glatte Fläche mit feinen Linien, daneben eine kleine raue Fläche. Die Kraft lag immer weit unter der Festigkeit. Was folgt daraus?", "o": ["Ein Bruch durch einen einzigen, sehr hohen Stoß", "Ein Dauerbruch durch häufiges Be- und Entlasten", "Ein Bruch durch Fressen der Flächen", "Ein Bruch, weil das Schmieröl verschmutzt war"], "c": 1}, {"t": "mc", "q": "Wie sieht Mikropitting aus?", "o": ["Matte, graue Flecken", "Rotbraune, fest haftende Flecken", "Tiefe Riefen in Bewegungsrichtung", "Aufgeschweißter Werkstoff mit Anlauffarben"], "c": 0}, {"t": "mc", "q": "Bei einer Drehmaschine fällt die Schmierölpumpe aus, der Behälter ist leer. Welcher Reibungszustand stellt sich ein?", "o": ["Flüssigkeitsreibung", "Mischreibung beim Anfahren", "Gar keine Reibung", "Festkörperreibung"], "c": 3}, {"t": "mc", "q": "Welcher Reibungszustand kann beim Anfahren auftreten?", "o": ["Flüssigkeitsreibung", "Festkörperreibung, immer", "Mischreibung", "Keiner"], "c": 2}]}, "Q2": {"title": "Quiz 2: Verschleiß und Tribologie – Praxis", "name": "Quiz 2", "qs": [{"t": "mc", "q": "Am Kettenrad einer Förderanlage zeigen die Rollenlaufflächen viele kleine, muschelförmige Ausbrüche. Welcher Mechanismus steckt dahinter?", "o": ["Abrasion", "Oberflächenzerrüttung", "Adhäsion", "tribochemische Reaktion"], "c": 1}, {"t": "mx", "q": "Tim hat drei Schäden fotografiert. Ordnen Sie jedem Schaden den Mechanismus zu.", "cols": ["Adhäsion", "Abrasion", "Tribochem. Reaktion"], "r": [{"x": "Rotbraune, fest haftende Flecken auf der Passfläche einer Riemenscheibe", "c": 2}, {"x": "Matt geschliffene Fläche mit feinen Riefen an einer Führungsleiste", "c": 1}, {"x": "Raue, aufgerissene Stelle mit aufgeschweißtem Werkstoff an einer Kolbenfläche", "c": 0}]}, {"t": "multi", "q": "Eine Riemenscheibe sitzt auf der Motorwelle und zeigt an der Passfläche rotbraune Flecken. Welche Umstände begünstigen solchen Verschleiß? (mehrere richtig)", "o": ["Ein sehr sauberer Schmierstoff", "Eine zu lose Passung", "Formfehler an der Passfläche", "Ein dickerer Schmierfilm", "Feuchtigkeit in der Umgebung"], "c": [1, 2, 4]}, {"t": "txt", "q": "Wie heißt der Verschleißmechanismus, bei dem kleinste Bewegungen in einer Passung die Oberfläche blank reiben? (Fachbegriff aus dem Handbuch, zwei Wörter)", "a": ["tribochemische Reaktion", "Tribochemische Reaktion"]}, {"t": "dd", "q": "Der Schmierfilm einer Spindel wird über Wochen immer dünner, bis der Schmierstoff ganz fehlt. In welcher Reihenfolge treten die Reibungszustände auf?", "r": [{"x": "Mischreibung", "o": ["1.", "2.", "3."], "c": 1}, {"x": "Festkörperreibung", "o": ["1.", "2.", "3."], "c": 2}, {"x": "Flüssigkeitsreibung", "o": ["1.", "2.", "3."], "c": 0}]}, {"t": "mc", "q": "Das Hydrauliköl einer Presse läuft im Sommer deutlich wärmer als sonst. Warum steigt dadurch der Verschleiß?", "o": ["Das Öl wird dickflüssiger und der Schmierfilm dicker.", "Die Presse läuft dann langsamer.", "Der Schmierfilm wird dünner, weil das Öl dünnflüssiger wird."], "c": 2}, {"t": "multi", "q": "Welche Größen beeinflussen den Verschleiß an der Führungsbahn einer Fräsmaschine? (mehrere richtig)", "o": ["Späne auf der Bahn", "Der Preis der Maschine", "Die Werkstoffpaarung von Bahn und Schlitten", "Die Farbe der Maschinenverkleidung", "Kühlschmierstoff in der Umgebung"], "c": [0, 2, 4]}, {"t": "multi", "q": "Lea soll ein Spindellager mit dem Innenring fest auf eine Welle aufziehen. Welche Schritte sind richtig? (mehrere richtig)", "o": ["Die Kraft über die Wälzkörper in den Innenring leiten", "Die Sitzfläche der Welle auf Grate und Formfehler prüfen", "Mit dem Hammer auf den Außenring schlagen", "Die Montagehülse so ansetzen, dass sie nur am Innenring anliegt"], "c": [1, 3]}, {"t": "mx", "q": "Sind die Aussagen richtig oder falsch?", "cols": ["richtig", "falsch"], "r": [{"x": "Ein Dauerbruch kann auftreten, obwohl die Kraft weit unter der Festigkeit liegt.", "c": 0}, {"x": "Bei zu hoher Temperatur wird das Öl dickflüssiger und der Schmierfilm dicker.", "c": 1}, {"x": "Stöße hinterlassen meist keine Spuren am Bauteil.", "c": 1}, {"x": "Schlagartige Kräfte sind kurzzeitig sehr hoch.", "c": 0}]}, {"t": "mc", "q": "Welche Aufzählung enthält nur Erscheinungsformen der Oberflächenzerrüttung?", "o": ["Grübchen, Mikropitting, Risse und Brüche", "Grübchen, Fressen, Passungsrost und Anlauffarben", "Mikropitting, Riefen, Mikrospäne und matte Flächen", "Fressen, Kratzer, Anlauffarben und Löcher"], "c": 0}, {"t": "dd", "q": "Ordnen Sie jedem Schaden die begünstigende Ursache zu.", "r": [{"x": "Kratzer und Riefen", "o": ["Überbeanspruchung, Stöße oder dünner Schmierfilm", "verschmutzter Schmierstoff oder undichtes Gehäuse", "Festkörperreibung durch fehlenden Schmierstoff"], "c": 1}, {"x": "Fressen", "o": ["Überbeanspruchung, Stöße oder dünner Schmierfilm", "verschmutzter Schmierstoff oder undichtes Gehäuse", "Festkörperreibung durch fehlenden Schmierstoff"], "c": 2}, {"x": "Grübchen", "o": ["Überbeanspruchung, Stöße oder dünner Schmierfilm", "verschmutzter Schmierstoff oder undichtes Gehäuse", "Festkörperreibung durch fehlenden Schmierstoff"], "c": 0}]}, {"t": "mc", "q": "Selin berichtet: Beim Rüsten einer Drehmaschine ist das Werkzeug gegen das Futter gefahren. Welche Spuren sind am getroffenen Bauteil typisch?", "o": ["Rotbraune, fest haftende Flecken", "Matte, graue Flecken auf der ganzen Fläche", "Dellen, Risse und Ausbrüche", "Gleichmäßig feine Riefen in Bewegungsrichtung"], "c": 2}, {"t": "mc", "q": "Vertiefung: Murat Arslan sagt: „Wo Schmierstoff ist, gibt es keinen Verschleiß.“ Was stimmt?", "o": ["Richtig, denn Schmierstoff trägt grundsätzlich keinen Werkstoff von den Oberflächen ab.", "Falsch: Schmierstoff erhöht immer den Verschleiß der gesamten Maschine.", "Richtig, solange der Schmierstoff nicht älter ist als ein Jahr.", "Falsch: Auch mit Schmierstoff gibt es Verschleiß, z. B. bei Mischreibung. Nur bei vollständig trennendem Film ist er kaum vorhanden."], "c": 3}, {"t": "mc", "q": "Die Zentralschmierung einer Fräsmaschine läuft seit Jahren mit demselben, dunklen und gealterten Öl. Welcher Reibungszustand stellt sich dauerhaft ein?", "o": ["Mischreibung", "Flüssigkeitsreibung", "Gar keine Reibung", "Festkörperreibung, weil das Öl dunkel ist"], "c": 0}, {"t": "mc", "q": "Vertiefung: Lea meint, Kratzer und Fressen hätten beide mit der Schmierung zu tun. Was stimmt?", "o": ["Falsch: Kratzer entstehen nur durch Stöße.", "Richtig: Bei Kratzern ist der Schmierstoff verschmutzt, beim Fressen fehlt er oder der Film ist abgerissen.", "Richtig: Bei beiden ist der Schmierstoff zu dick.", "Falsch: Fressen entsteht nur durch Passungsrost."], "c": 1}]}};
 
 const SK = CFG.sk;
-let area = 1, current = null, cq = null, answered = {};
+let current = null, cq = null, answered = {};
 function sget(k, d) { try { const v = sessionStorage.getItem(SK + '_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
 function sset(k, v) { try { sessionStorage.setItem(SK + '_' + k, JSON.stringify(v)); } catch (e) {} }
 let done = new Set(sget('done', [])), qdone = new Set(sget('quiz_done', [])), qstate = sget('quiz_state', {}), mstate = sget('mod_state', {});
@@ -183,41 +188,38 @@ function syncLang() { document.querySelectorAll('.variant a').forEach(a => { a.h
 function setHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} syncLang(); }
 function locked(k) { const r = CFG.lock[k]; return !!r && !r.every(x => done.has(x)); }
 
-function showArea(a) {
-  area = a; closeModule();
-  [1, 2].forEach(x => {
-    $('tab-' + x).classList.toggle('on', a === x);
-    $('cards-' + x).style.display = a === x ? 'grid' : 'none';
-  });
-  setHash('bereich' + a);
+function setCrumbs(mod) {
+  let h = '<a href="index.html">Übersicht</a><span class="sep">›</span>';
+  if (mod) h += '<a href="#start" onclick="showArea();return false">' + CFG.thema + '</a><span class="sep">›</span>' + mod;
+  else h += CFG.thema;
+  $('crumbs').innerHTML = h;
+}
+function showArea() {
+  closeModule();
   refresh();
 }
+function qlocked() { return !CFG.main.every(x => done.has(x)); }
 function refresh() {
   CFG.order.forEach(k => {
     const c = $('card-' + k);
     c.classList.toggle('done', done.has(k)); c.classList.toggle('locked', locked(k));
   });
-  CFG.qorder.forEach(k => $('card-' + k).classList.toggle('done', qdone.has(k)));
-  const b = $('badge');
-  if (area === 2) {
-    const n = CFG.qorder.filter(k => qdone.has(k)).length, N = CFG.qorder.length;
-    $('prog').style.width = (n / N * 100) + '%';
-    $('plbl').textContent = 'Bereich 2: ' + n + ' von ' + N + ' Quizzes bestanden';
-    b.classList.toggle('on', n === N);
-    if (n === N) { $('badge-t').textContent = 'Bereich 2 geschafft!'; $('badge-p').textContent = 'Sie haben beide Quizzes bestanden.'; }
-    return;
-  }
-  const n = CFG.order.filter(k => done.has(k)).length, N = CFG.order.length;
+  const ql = qlocked();
+  CFG.qorder.forEach(k => { const c = $('card-' + k); c.classList.toggle('done', qdone.has(k)); c.classList.toggle('locked', ql); });
+  const n = CFG.main.filter(k => done.has(k)).length, N = CFG.main.length;
   $('prog').style.width = (n / N * 100) + '%';
-  $('plbl').textContent = 'Bereich 1: ' + n + ' von ' + N + ' Modulen abgeschlossen';
-  b.classList.toggle('on', n === N);
-  if (n === N) { $('badge-t').textContent = 'Bereich 1 geschafft!'; $('badge-p').textContent = 'Sie haben alle Module einschließlich Spiel abgeschlossen.'; }
+  $('plbl').textContent = n + ' von ' + N + ' Modulen abgeschlossen';
+  const nq = CFG.qorder.filter(k => qdone.has(k)).length, NQ = CFG.qorder.length;
+  $('qlbl').textContent = nq + ' von ' + NQ + ' Quizzes bestanden' + (ql ? ' (gesperrt bis Module A bis D abgeschlossen sind)' : '');
+  const b = $('badge');
+  b.classList.toggle('on', nq === NQ);
+  if (nq === NQ) { $('badge-t').textContent = 'Alle Quizzes bestanden!'; $('badge-p').textContent = 'Sie haben beide Quizzes zu Verschleiß und Tribologie bestanden.'; }
 }
 function openModule(k) {
   clearMsg('omsg');
   if (locked(k)) { msg('omsg', '🔒 Die Vertiefung ' + k + ' wird freigeschaltet, wenn die Module ' + CFG.lockText + ' abgeschlossen sind.', 'warn'); return; }
   current = k; cq = null; answered = {};
-  const m = MODS[k];
+  const m = MODS[k]; setCrumbs(m.title);
   let h = '<h2>' + m.title + '</h2>' + markTerms($('tpl-' + k).innerHTML);
   if (m.quiz.length) h += '<div class="check"><h3>📝 Verständnis-Check</h3>';
   m.quiz.forEach((q, i) => {
@@ -249,19 +251,21 @@ function finish() {
   if (current === 'F') { if (!gAllDone()) { msg('vmsg', 'Bearbeiten Sie zuerst alle 8 Schadensmeldungen richtig.', 'warn'); return; } }
   const n = MODS[current].quiz.length;
   for (let i = 0; i < n; i++) if (!answered[i]) { msg('vmsg', 'Beantworten Sie zuerst alle Fragen richtig.', 'warn'); return; }
-  const before = {}; Object.keys(CFG.lock).forEach(k => { before[k] = !locked(k); });
+  const qwasOpen = !qlocked(); const before = {}; Object.keys(CFG.lock).forEach(k => { before[k] = !locked(k); });
   done.add(current); save();
   const fin = current;
   showArea(1);
   let extra = '';
   Object.keys(CFG.lock).forEach(k => { if (!before[k] && !locked(k)) extra += ' 🔓 Die Vertiefung ' + k + ' ist freigeschaltet.'; });
+  if (qlocked() === false && !qwasOpen) extra += ' 🔓 Die Quizzes sind freigeschaltet.';
   msg('omsg', '🎉 Modul ' + fin + ' abgeschlossen!' + extra, 'good');
 }
 function closeModule() {
   cq = null; current = null;
   const v = $('view'); v.classList.remove('on'); v.innerHTML = '';
   $('overview').style.display = 'block';
-  setHash('bereich' + area);
+  setCrumbs(null);
+  setHash('start');
 }
 
 /* ---------- Spiel „Schadensbilder erkennen“ (Modul F) ---------- */
@@ -375,32 +379,44 @@ function markTerms(html) {
   });
   return box.innerHTML;
 }
-let tpop = null;
+let tpop = null, tpopT = 0;
 function closeTpop() { if (tpop) { tpop.remove(); tpop = null; } }
 function openTpop(el) {
-  const same = tpop && tpop._el === el; closeTpop(); if (same) return;
+  if (tpop && tpop._el === el) return;
+  closeTpop();
   const T = CFG.terms[parseInt(el.dataset.ti, 10)];
   const d = document.createElement('div'); d.className = 'tpop'; d.setAttribute('role', 'tooltip'); d._el = el;
   d.innerHTML = '<b>' + T.t + '</b>' + T.e;
-  document.body.appendChild(d);
+  document.body.appendChild(d); tpopT = Date.now();
+  if (window.innerWidth < 640) { d.classList.add('bar'); tpop = d; return; }
   const r = el.getBoundingClientRect(), pw = d.offsetWidth, ph = d.offsetHeight;
-  let left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width / 2 - pw / 2));
+  const left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width / 2 - pw / 2));
   let top = r.top - ph - 12, below = false;
   if (top < 8) { top = r.bottom + 12; below = true; }
-  d.style.left = left + 'px'; d.style.top = top + 'px'; d.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+  d.style.left = left + 'px'; d.style.top = top + 'px'; d.style.setProperty('--ax', Math.max(14, Math.min(pw - 14, r.left + r.width / 2 - left)) + 'px');
   if (below) d.classList.add('below');
   tpop = d;
 }
+const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+const termOf = e => (e.target && e.target.closest) ? e.target.closest('.term') : null;
+document.addEventListener('mouseover', e => { if (!canHover) return; const t = termOf(e); if (t) openTpop(t); });
+document.addEventListener('mouseout', e => {
+  if (!canHover || !tpop) return; const t = termOf(e); if (!t) return;
+  const to = e.relatedTarget; if (to && to.closest && (to.closest('.term') === t || to.closest('.tpop'))) return;
+  if (document.activeElement !== t) closeTpop();
+});
+document.addEventListener('focusin', e => { const t = termOf(e); if (t) openTpop(t); });
+document.addEventListener('focusout', e => { const t = termOf(e); if (t && tpop && tpop._el === t) closeTpop(); });
 document.addEventListener('click', e => {
-  const t = e.target.closest ? e.target.closest('.term') : null;
-  if (t) { openTpop(t); return; }
+  const t = termOf(e);
+  if (t) { if (tpop && tpop._el === t && Date.now() - tpopT > 500) closeTpop(); else openTpop(t); return; }
   if (!(e.target.closest && e.target.closest('.tpop'))) closeTpop();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeTpop();
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); openTpop(e.target); }
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); if (tpop && tpop._el === e.target) closeTpop(); else openTpop(e.target); }
 });
-window.addEventListener('scroll', closeTpop, { passive: true });
+window.addEventListener('scroll', () => { if (tpop && window.innerWidth >= 640) closeTpop(); }, { passive: true });
 window.addEventListener('resize', closeTpop);
 /* ---------- Quizzes ---------- */
 function qst(id) {
@@ -450,7 +466,9 @@ function qeval(id, i) {
 }
 function mk(ok) { return ' <span class="mark ' + (ok ? 'r' : 'w') + '">' + (ok ? '✓' : '✗') + '</span>'; }
 function openQuiz(id) {
-  clearMsg('omsg'); cq = id; current = null;
+  clearMsg('omsg');
+  if (qlocked()) { msg('omsg', '🔒 Die Quizzes werden freigeschaltet, wenn die Module A bis D abgeschlossen sind.', 'warn'); return; }
+  cq = id; current = null; setCrumbs(QUIZ[id].title);
   renderQuiz(); $('overview').style.display = 'none';
   $('view').classList.add('on');
   setHash(id);
@@ -538,7 +556,7 @@ function renderQuiz() {
   h += '<button class="b p" onclick="qcheck()"' + (s.checked ? ' disabled' : '') + '>Prüfen</button>';
   h += '<button class="b k" onclick="qcorrect()"' + (s.checked && !all ? '' : ' disabled') + '>Korrigieren</button>';
   h += '<button class="b s" onclick="qrepeat()">Wiederholen</button>';
-  h += '<button class="b s" onclick="showArea(2)">← Übersicht</button></div>';
+  h += '<button class="b s" onclick="showArea()">← Übersicht</button></div>';
   h += '<div class="msg" id="qmsg"></div>';
   $('view').innerHTML = h;
   if (s.checked) {
@@ -608,15 +626,21 @@ function qrepeat() {
 }
 function route() {
   const h = location.hash.replace('#', '');
-  if (MODS[h]) { showArea(1); openModule(h); }
-  else if (QUIZ[h]) { showArea(2); openQuiz(h); }
-  else showArea(h === 'bereich2' ? 2 : 1);
+  if (MODS[h] && !locked(h)) { showArea(); openModule(h); }
+  else if (QUIZ[h] && !qlocked()) { showArea(); openQuiz(h); }
+  else showArea();
 }
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace('#', '');
-  const shown = current || cq || ('bereich' + area);
+  const shown = current || cq || 'start';
   if (h !== shown) route();
 });
+function fitHead() {
+  const t = $('top'); if (window.scrollY > 70) t.classList.add('small'); else if (window.scrollY < 10) t.classList.remove('small');
+  document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px');
+}
+window.addEventListener('scroll', fitHead, { passive: true }); window.addEventListener('resize', fitHead);
+fitHead();
 route();
 
 </script>

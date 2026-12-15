@@ -641,7 +641,7 @@ window.addEventListener('scroll', fitHead, { passive: true }); window.addEventLi
    Zustände: 0 zulässig · 1 Sicherheit aufgebraucht (elastisch) · 2 bleibend verformt · 3 abgeschert. */
 function de1(x) { return x.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 1 }); }
 function de(x, dec) { return x.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
-const SIMC = { fill: ['#cfe9e4', '#ffe08a', '#F28C28', '#e57a76'], zone: ['#bfe6d2', '#fff0b8', '#fbd3ad', '#f6c3c1'] };
+const SIMC = { fill: ['#00B050', '#FFD600', '#FF6A00', '#E3001B'], zone: ['#bfe6d2', '#fff0b8', '#fbd3ad', '#f6c3c1'] };
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let simAnim = 0;
 function simBand(m, d) {
@@ -681,7 +681,7 @@ function simSide(n, d, u, sep, ph, Ftxt) {
     for (let k = 1; k < P; k++) { const a = L[k - 1], b = L[k], ym = (a[3] + b[1]) / 2; p += ' C' + a[2] + ',' + ym + ' ' + b[0] + ',' + ym + ' ' + b[0] + ',' + b[1] + ' L' + b[2] + ',' + b[3]; }
     p += ' L' + R[P - 1][2] + ',' + R[P - 1][3] + ' L' + R[P - 1][0] + ',' + R[P - 1][1];
     for (let k = P - 2; k >= 0; k--) { const a = R[k + 1], b = R[k], ym = (a[1] + b[3]) / 2; p += ' C' + a[0] + ',' + ym + ' ' + b[2] + ',' + ym + ' ' + b[2] + ',' + b[3] + ' L' + b[0] + ',' + b[1]; }
-    s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#0B5563" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
   } else {
     // abgeschert: je Lasche ein Bolzenstück mit Bruchkante an den Fugen
     for (let k = 0; k < P; k++) {
@@ -693,7 +693,7 @@ function simSide(n, d, u, sep, ph, Ftxt) {
       else p += ' L' + x1 + ',' + y0;
       p += ' L' + x1 + ',' + y1;
       if (k < P - 1) p += zig(y1, 1); else p += ' L' + x0 + ',' + y1;
-      s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#0B5563" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
     }
   }
   // Scherflächen (Fugen) gestrichelt
@@ -749,7 +749,7 @@ function initSim() {
     const sc = 1.25, r = Math.max(dv * sc, 4), cy = 62, gap = 14;
     const xs = nv === 1 ? [220] : nv === 2 ? [220 - r - gap / 2, 220 + r + gap / 2] : [220 - 2 * r - gap, 220, 220 + 2 * r + gap];
     let svg = '';
-    xs.forEach(x => { svg += '<circle cx="' + x + '" cy="' + cy + '" r="' + r + '" fill="#cfe9e4" stroke="#0B5563" stroke-width="3"/><text x="' + x + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="' + (r < 14 ? 11 : 15) + '" fill="#1A1A1A">' + (r < 11 ? '' : 'Ø' + fmt(dv)) + '</text>'; });
+    xs.forEach(x => { svg += '<circle cx="' + x + '" cy="' + cy + '" r="' + r + '" fill="' + SIMC.fill[c.ph] + '" stroke="#1A1A1A" stroke-width="3"/><text x="' + x + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="' + (r < 14 ? 11 : 15) + '" font-weight="700" fill="' + (c.ph === 1 ? '#1A1A1A' : '#fff') + '">' + (r < 11 ? '' : 'Ø' + fmt(dv)) + '</text>'; });
     svg += '<text x="220" y="132" text-anchor="middle" font-size="14" fill="#6B6B6B">Scherfläche' + (nv > 1 ? 'n' : '') + ' im Querschnitt, maßstäblich</text>';
     $('sim-svg').innerHTML = svg;
     endState(c);

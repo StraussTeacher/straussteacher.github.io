@@ -144,6 +144,8 @@ a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
 /* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
 .progress .lbl{text-shadow:none}
+body.mopen #lead{display:none}
+main>.pwrap:first-child{padding-top:10px}
 .progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
@@ -177,10 +179,10 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
   <div class="variant">Textfassung: <a data-f="fertigungsverfahren.html" href="fertigungsverfahren.html" class="on">Standard</a><a data-f="fertigungsverfahren_einfach.html" href="fertigungsverfahren_einfach.html" class="">Einfach</a></div>
 </div></div>
 <main>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 2 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
   <nav class="crumbs" id="crumbs" aria-label="Brotkrumen"></nav>
   <h1>Fertigungsverfahren</h1>
-  <p class="lead">Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes unten freigeschaltet. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
-  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 2 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
+  <p class="lead" id="lead">Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes unten freigeschaltet. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
   <div id="overview">
     <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">🏭</div><h3>A  Die sechs Hauptgruppen der Fertigungsverfahren</h3><p>Die sechs Hauptgruppen nach DIN 8580: von Urformen bis Stoffeigenschaft ändern.</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🔢</div><h3>B  Folgen für die Fertigung</h3><p>In welcher Reihenfolge wird gefertigt, damit nichts beschädigt wird? Dazu weitere Folgen für die Fertigung.</p></button><a class="mcard zusatz" href="fertigungsverfahren_uebersicht.html"><div class="ic">📚</div><h3>Zusatz: Alle Fertigungsverfahren im Überblick</h3><p>Für Interessierte: die ausführliche Übersicht mit allen Arten der Fertigung. Ohne Verständnis-Check.</p></a></div>
     <h2 class="qh" id="qh">Quizzes</h2>
@@ -262,7 +264,7 @@ function openModule(k) {
   if (m.quiz.length) h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
   else h += '<div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button>' + ((CFG.finishNoQuiz || []).includes(k) ? '<button class="b p" onclick="finish()">Modul abschließen ✓</button>' : '') + '</div><div class="msg" id="vmsg"></div>';
   const v = $('view'); v.innerHTML = h; v.classList.add('on');
-  $('overview').style.display = 'none';
+  $('overview').style.display = 'none'; document.body.classList.add('mopen');
   const st = mstate[k] || {};
   Object.keys(st).forEach(i => pick(parseInt(i, 10), st[i], true));
   if (HOOK.init[k]) HOOK.init[k]();
@@ -295,7 +297,7 @@ function finish() {
 function closeModule() {
   cq = null; current = null;
   const v = $('view'); v.classList.remove('on'); v.innerHTML = '';
-  $('overview').style.display = 'block';
+  $('overview').style.display = 'block'; document.body.classList.remove('mopen');
   setCrumbs(null);
   setHash('start');
 }
@@ -420,7 +422,7 @@ function openQuiz(id) {
   clearMsg('omsg');
   if (qlocked()) { msg('omsg', '🔒 Die Quizzes werden freigeschaltet, wenn ' + CFG.mainText + ' abgeschlossen ' + (CFG.main.length > 1 ? 'sind' : 'ist') + '.', 'warn'); return; }
   cq = id; current = null; setCrumbs(QUIZ[id].title);
-  renderQuiz(); $('overview').style.display = 'none';
+  renderQuiz(); $('overview').style.display = 'none'; document.body.classList.add('mopen');
   $('view').classList.add('on');
   setHash(id);
   window.scrollTo(0, 0);

@@ -144,6 +144,8 @@ a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
 /* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
 .progress .lbl{text-shadow:none}
+body.mopen #lead{display:none}
+main>.pwrap:first-child{padding-top:10px}
 .progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
@@ -177,6 +179,7 @@ td.grp{background:#f3f6f7}</style>
   
 </div></div>
 <main id="overview">
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 2 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
   <nav class="crumbs" aria-label="Brotkrumen"><a href="index.html">Übersicht</a><span class="sep">›</span><a href="fertigungsverfahren.html">Fertigungsverfahren</a><span class="sep">›</span>Alle Fertigungsverfahren im Überblick</nav>
   <h1>Alle Fertigungsverfahren im Überblick</h1>
   <p class="lead">Zusatzseite für Interessierte: Nach DIN 8580 wird jede der sechs Hauptgruppen nach der Art der Fertigung weiter unterteilt. Die Tabelle zeigt alle Arten mit Beispielen für Verfahren.</p>
@@ -196,6 +199,15 @@ document.addEventListener('click', e => {
   h.nextElementSibling.hidden = open;
 });
 document.querySelectorAll('.variant a').forEach(a => { a.href = a.getAttribute('data-f') + location.hash; });
+window.PBAR = {"sk": "lf3_fert", "main": ["A", "B"]};
+(function () {
+  const P = window.PBAR; if (!P) return;
+  let d = []; try { d = JSON.parse(sessionStorage.getItem(P.sk + '_done') || '[]'); } catch (e) {}
+  const n = P.main.filter(k => d.includes(k)).length, N = P.main.length, t = n + ' von ' + N + ' Modulen abgeschlossen';
+  document.getElementById('prog').style.width = (n / N * 100) + '%';
+  document.getElementById('plbl').textContent = t;
+  const w = document.getElementById('plblw'); w.textContent = t; w.style.clipPath = 'inset(0 ' + (100 - n / N * 100) + '% 0 0)';
+})();
 </script>
 </body>
 </html>

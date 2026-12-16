@@ -144,6 +144,8 @@ a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
 /* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
 .progress .lbl{text-shadow:none}
+body.mopen #lead{display:none}
+main>.pwrap:first-child{padding-top:10px}
 .progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
@@ -181,8 +183,13 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
 .sc-l{font-weight:600;color:var(--teal);background:var(--hell)}
 .sc-f{border-left:3px solid var(--teal)}.sc-fo{display:inline-block;background:#f1f6f7;border:1px solid #c5d2d6;border-radius:5px;padding:0 6px;font-weight:600;white-space:nowrap}
 .sc-n{grid-column:1/-1;margin:0;padding:5px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
-#sim-side,#sim-svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:8px}
-.simwv{margin:-4px 0 10px;font-size:.95rem}.simnote{color:var(--muted);font-size:.85rem}
+#sim-side{width:100%;max-width:720px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.simwv{margin:-4px 0 10px;font-size:.95rem}
+.simhint{text-align:center;font-size:.85rem;color:var(--muted);margin:2px 0 6px}
+#sim-side .simq{cursor:pointer;outline:none}#sim-side .simq:focus-visible rect{stroke:var(--orange);stroke-width:2}
+.sc-tg{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;padding:7px 12px;border:none;border-top:1px solid var(--line);background:var(--hell);font-family:inherit;font-size:1rem;font-weight:600;color:var(--teal);cursor:pointer;text-align:left}
+.sc-tg.open{grid-column:auto}
+.sc-tg .sc-ar{display:inline-block;transition:transform .2s}.sc-tg[aria-expanded="true"] .sc-ar{transform:rotate(180deg)}.simnote{color:var(--muted);font-size:.85rem}
 .simbtns{display:flex;flex-wrap:nowrap;gap:10px;justify-content:center;align-items:center;margin:8px 0}
 .simspeed{display:flex;flex-direction:column;flex:0 1 170px;min-width:80px;font-size:.8rem;line-height:1.2;color:var(--muted)}
 .simspeed b{color:var(--teal)}
@@ -239,10 +246,10 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
   <div class="variant">Textfassung: <a data-f="scherfestigkeit.html" href="scherfestigkeit.html" class="">Standard</a><a data-f="scherfestigkeit_einfach.html" href="scherfestigkeit_einfach.html" class="on">Einfach</a></div>
 </div></div>
 <main>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
   <nav class="crumbs" id="crumbs" aria-label="Brotkrumen"></nav>
   <h1>Scherfestigkeit</h1>
-  <p class="lead">Auszug aus dem Technischen Handbuch Steckbolzen, Abschnitt 6. Arbeiten Sie die Module A bis D durch. Am Ende jedes Moduls stehen Fragen (Verständnis-Check). Ein Modul ist fertig, wenn alle Fragen richtig sind. Danach können Sie unten die Quizzes machen. Simulation E und Spiel F können Sie immer nutzen. Oben rechts können Sie zwischen Standard und Einfach wechseln.</p>
-  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
+  <p class="lead" id="lead">Auszug aus dem Technischen Handbuch Steckbolzen, Abschnitt 6. Arbeiten Sie die Module A bis D durch. Am Ende jedes Moduls stehen Fragen (Verständnis-Check). Ein Modul ist fertig, wenn alle Fragen richtig sind. Danach können Sie unten die Quizzes machen. Simulation E und Spiel F können Sie immer nutzen. Oben rechts können Sie zwischen Standard und Einfach wechseln.</p>
   <div id="overview">
     <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">✂️</div><h3>A  Abscheren und Scherfläche</h3><p>Wie wird ein Steckbolzen belastet? Abscheren, Scherfläche, einschnittig und zweischnittig.</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🔩</div><h3>B  Werkstoff und Grenzen eines Bolzens</h3><p>Werkstoff C45 und die zwei Grenzen eines Bolzens: Scherfließgrenze und Scherfestigkeit.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">🛡️</div><h3>C  Sicherheit</h3><p>Warum ein Bolzen nie bis an seine Grenze belastet wird und was die Sicherheitszahl macht.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">🧮</div><h3>D  Festigkeitsnachweis Schritt für Schritt</h3><p>Die fünf Schritte vom Festigkeitsnachweis, am Beispiel eines Absteckbolzens.</p></button><button class="mcard vertiefung" id="card-E" onclick="openModule('E')"><div class="ic">🧪</div><h3>E  Simulation: Scherspannung ausprobieren</h3><p>Simulation: Durchmesser, Kraft, Scherflächen, Werkstoff und Sicherheit einstellen. Sehen Sie live, ob der Bolzen hält, sich bleibend verformt oder abschert.</p></button><button class="mcard vertiefung" id="card-F" onclick="openModule('F')"><div class="ic">🎮</div><h3>F  Spiel: Bolzen-Ausgabe</h3><p>Spiel: Wählen Sie für jeden Auftrag den passenden Bolzen. Er muss halten, soll aber nicht unnötig groß sein.</p></button></div>
     <h2 class="qh" id="qh">Quizzes</h2>
@@ -259,7 +266,7 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
 <template id="tpl-B"><p>Unsere Steckbolzen bestehen aus dem Stahl <strong>C45</strong> (Vergütungsstahl nach DIN EN ISO 683-1). Der Zustand ist <strong>normalgeglüht (+N)</strong>. Die Oberfläche ist blank und geölt. Die Werte R<sub>m</sub> und R<sub>e</sub> stehen in der Werkstoffnorm. Werte für C45: Tabellenbuch, Stichwort <strong>„Vergütungsstähle“</strong>.</p><p>Im Prüflabor scheren wir Bolzen langsam ab (<strong>Scherversuch</strong>). Dabei gibt es zwei Grenzen:</p><div class="tablewrap"><table class="stack"><thead><tr><th>Grenze</th><th>Was passiert?</th><th>Folge beim Steckbolzen</th></tr></thead><tbody><tr><td data-l="Grenze"><strong>Scherfließgrenze</strong> τ<sub>aF</sub></td><td data-l="Was passiert?">Der Bolzen verformt sich <strong>bleibend</strong>. Er verbiegt sich an den Fugen.</td><td data-l="Folge beim Steckbolzen">Er klemmt in der Bohrung. Man kann ihn nicht mehr ziehen.</td></tr><tr><td data-l="Grenze"><strong>Scherfestigkeit</strong> τ<sub>aB</sub></td><td data-l="Was passiert?">Der Bolzen <strong>schert ab</strong>.</td><td data-l="Folge beim Steckbolzen">Die gehaltenen Teile fallen herunter.</td></tr></tbody></table></div><figure><img src="../../assets/lf3/scher_bild2_ueberlastung.png" alt="Bild 2: Ein überlasteter Bolzen verformt sich erst bleibend, dann schert er ab"><figcaption>Bild 2: Ein überlasteter Bolzen verformt sich erst bleibend, dann schert er ab.</figcaption></figure><div class="merke"><strong>MERKE:</strong> Steckbolzen legen wir gegen die <strong>Scherfließgrenze</strong> aus. Sie wird aus der Streckgrenze R<sub>e</sub> des Werkstoffs abgeleitet.</div><p>Von der Streckgrenze zur Scherfließgrenze: Tabellenbuch, Stichwort <strong>„Festigkeitslehre“</strong>.</p><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Biegen Sie eine <strong>Büroklammer</strong> ein kleines Stück: Sie federt zurück. Biegen Sie weiter: Sie bleibt verbogen. Das ist die <strong>Scherfließgrenze</strong>. Biegen Sie noch weiter: Sie bricht. Das ist die <strong>Scherfestigkeit</strong>.</p><p>Ein verformter Steckbolzen klemmt in der Bohrung. Darum darf er die Fließgrenze nie erreichen.</p></div></div></template>
 <template id="tpl-C"><p>Ein Bolzen darf nie bis an seine Grenze belastet werden. Gründe:</p><ul><li><strong>Stöße und Schwingungen</strong> im Betrieb, z. B. beim Anfahren und Bremsen von Maschinen</li><li><strong>Werkstofffehler</strong>, die man von außen nicht sieht</li><li><strong>unsichere Lastannahmen</strong>, z. B. zu viel Last durch Fehlbedienung</li></ul><p>Darum ist die <strong>zulässige Scherspannung</strong> kleiner als die Grenze. Der Unterschied ist die <strong>Sicherheitszahl</strong> ν (Bild 3). Sicherheitszahl: Tabellenbuch, Stichwort <strong>„Festigkeitslehre“</strong>.</p><figure><img src="../../assets/lf3/scher_bild3_grenzen.png" alt="Bild 3: Schaubild mit Scherfestigkeit oben, darunter Scherfließgrenze, darunter die zulässige Scherspannung; zwischen den beiden unteren Linien liegt die Sicherheit"><figcaption>Bild 3: Grenzen und zulässige Scherspannung</figcaption></figure><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Auf einem Brückenschild steht „Höchstens 30 t“. Die Brücke hält aber viel mehr aus. Der Unterschied ist die <strong>Sicherheit</strong>. Beim Bolzen ist es genauso.</p><p>Je <strong>größer</strong> die Sicherheitszahl, desto <strong>kleiner</strong> ist die zulässige Scherspannung.</p></div></div></template>
 <template id="tpl-D"><p>Beispiel: Absteckbolzen <strong>Ø10</strong> an einem Hubtisch. Er ist <strong>einschnittig</strong>. <strong>Ein</strong> Bolzen trägt F = <strong>2000 N</strong>. Werkstoff: <strong>S235JR</strong>.</p><div class="tablewrap"><table class="stack"><thead><tr><th>Schritt</th><th>Beispiel</th></tr></thead><tbody><tr><td data-l="Schritt"><strong>1  Kraft je Bolzen</strong></td><td data-l="Beispiel">ein Bolzen trägt alles: F = 2000 N</td></tr><tr><td data-l="Schritt"><strong>2  Scherfläche</strong></td><td data-l="Beispiel">einschnittig: S = π · (10 mm)² : 4 = 78,5 mm²</td></tr><tr><td data-l="Schritt"><strong>3  vorhandene Scherspannung</strong></td><td data-l="Beispiel">τ<sub>a</sub> = 2000 N : 78,5 mm² ≈ 25,5 N/mm²</td></tr><tr><td data-l="Schritt"><strong>4  zulässige Scherspannung</strong></td><td data-l="Beispiel">R<sub>e</sub> = 235 N/mm² (Werkstoffnorm) → τ<sub>aF</sub> ≈ 0,6 · 235 N/mm² ≈ 141 N/mm² → τ<sub>a zul</sub> = 141 N/mm² : 1,5 = 94 N/mm²</td></tr><tr><td data-l="Schritt"><strong>5  vergleichen</strong></td><td data-l="Beispiel">25,5 N/mm² ≤ 94 N/mm² → der Bolzen hält</td></tr></tbody></table></div><div class="merke"><strong>MERKE:</strong> Ein Bolzen hält, wenn die vorhandene Scherspannung τ<sub>a</sub> <strong>nicht größer</strong> ist als die zulässige Scherspannung τ<sub>a zul</sub>.</div><p>Formeln: Tabellenbuch, Stichwort <strong>„Abscherung“</strong>.</p><div class="erk"><button type="button" class="erk-h" aria-expanded="false"><span>Genaue Erklärung?</span><svg class="arr" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="erk-b" hidden><p>Die Schritte bauen aufeinander auf. Aus <strong>Kraft</strong> und <strong>Scherfläche</strong> folgt die <strong>vorhandene</strong> Spannung. Aus <strong>Werkstoff</strong> und <strong>Sicherheitszahl</strong> folgt die <strong>zulässige</strong> Spannung. Dann vergleichen Sie beide.</p><p>Achten Sie auf die <strong>Einheiten</strong>: Kraft in N und Fläche in mm² ergibt Spannung in N/mm².</p></div></div></template>
-<template id="tpl-E"><p>Hier können Sie ausprobieren, wie sich die <strong>Scherspannung</strong> ändert. Stellen Sie Durchmesser und Kraft ein (Schieberegler oder Eingabefeld). Wählen Sie Scherflächen, Werkstoff und Sicherheitszahl ν. Die Werte R<sub>e</sub> und R<sub>m</sub> hängen vom Durchmesser ab. Die Simulation nimmt den passenden Wert. Sie rechnet wie in 6.5 und vergleicht die Spannungen.</p><p>Klicken Sie auf <strong>Belastung aufbringen</strong>. Dann sehen Sie, was mit dem Bolzen passiert: Er hält, er verbiegt sich oder er schert ab (wie in Bild 2).</p><div class="sim"><div class="simrow"><label for="sim-d">Durchmesser d:</label><input type="range" id="sim-d" min="0" max="10" step="1" value="4" aria-label="Durchmesser Schieberegler"><span class="siminw"><input type="text" inputmode="decimal" autocomplete="off" class="simin" id="sim-din" aria-label="Durchmesser in mm"> mm</span></div><div class="simrow"><label for="sim-f">Kraft F:</label><input type="range" id="sim-f" min="500" max="8000" step="100" value="3000" aria-label="Kraft Schieberegler"><span class="siminw"><input type="text" inputmode="decimal" autocomplete="off" class="simin" id="sim-fin" aria-label="Kraft in N"> N</span></div><div class="simrow simpair"><div class="simgrp"><label for="sim-n">Zahl der Scherflächen:</label><select id="sim-n"><option value="1">1 (einschnittig)</option><option value="2">2 (zweischnittig)</option><option value="3">3 (dreischnittig)</option></select></div><div class="simgrp"><label for="sim-nu">Sicherheitszahl ν:</label><select id="sim-nu"><option value="1,2">1,2</option><option value="1,5" selected>1,5</option><option value="2,0">2,0</option><option value="2,5">2,5</option><option value="3,0">3,0</option></select></div></div><div class="simrow"><label for="sim-w">Werkstoff:</label><select id="sim-w"><optgroup label="Unlegierte Baustähle"><option value="0" selected>S235JR</option><option value="1">S275JR</option><option value="2">S355J2</option><option value="3">E295</option><option value="4">E335</option><option value="5">E360</option></optgroup><optgroup label="Vergütungsstähle, normalgeglüht"><option value="6">C25 +N</option><option value="7">C35 +N</option><option value="8">C45 +N</option><option value="9">C55 +N</option><option value="10">C60 +N</option><option value="11">28Mn6 +N</option></optgroup></select></div><p class="simwv" id="sim-wv"></p><p class="simmsg" id="sim-msg" role="status"></p><svg id="sim-side" viewBox="0 0 440 200" role="img" aria-label="Seitenansicht der Bolzenverbindung unter Last"></svg><div class="simbtns"><div class="simspeed"><label for="sim-sp">Ablauf: <b id="sim-spl">normal</b></label><input type="range" id="sim-sp" min="0" max="3" step="1" value="1" aria-label="Ablaufgeschwindigkeit der Animation" aria-valuetext="normal"></div><button type="button" class="b p" id="sim-play">Belastung aufbringen ▶</button><button type="button" class="b s" id="sim-reset" aria-label="Zurücksetzen" title="Zurücksetzen"><span class="rtxt">Zurücksetzen</span><span class="ricon" aria-hidden="true">↺</span></button></div><p class="simverdict" id="sim-v" role="status"></p><div class="simbar" id="sim-bar"></div><div class="simbarlbl"><span>0</span><span id="sim-lmax"></span></div><div class="simleg" id="sim-leg"></div><svg id="sim-svg" viewBox="0 0 440 140" role="img" aria-label="Querschnitt des Bolzens"></svg><div class="simcalc" id="sim-calc"></div></div><p>Ändern Sie immer nur <strong>eine</strong> Sache: Durchmesser, Kraft, Scherflächen, Werkstoff oder Sicherheitszahl. Was ändert sich bei der Scherspannung? Machen Sie die Kraft so groß, bis sich der Bolzen <strong>verbiegt</strong> und bis er <strong>abschert</strong>. Danach folgt der Verständnis-Check.</p></template>
+<template id="tpl-E"><p>Hier können Sie ausprobieren, wie sich die <strong>Scherspannung</strong> ändert. Stellen Sie Durchmesser und Kraft ein (Schieberegler oder Eingabefeld). Wählen Sie Scherflächen, Werkstoff und Sicherheitszahl ν. Die Werte R<sub>e</sub> und R<sub>m</sub> hängen vom Durchmesser ab. Die Simulation nimmt den passenden Wert. Sie rechnet wie in 6.5 und vergleicht die Spannungen.</p><p>Klicken Sie auf <strong>Belastung aufbringen</strong>. Dann sehen Sie, was mit dem Bolzen passiert: Er hält, er verbiegt sich oder er schert ab (wie in Bild 2).</p><div class="sim"><div class="simrow"><label for="sim-d">Durchmesser d:</label><input type="range" id="sim-d" min="0" max="10" step="1" value="4" aria-label="Durchmesser Schieberegler"><span class="siminw"><input type="text" inputmode="decimal" autocomplete="off" class="simin" id="sim-din" aria-label="Durchmesser in mm"> mm</span></div><div class="simrow"><label for="sim-f">Kraft F:</label><input type="range" id="sim-f" min="500" max="8000" step="100" value="3000" aria-label="Kraft Schieberegler"><span class="siminw"><input type="text" inputmode="decimal" autocomplete="off" class="simin" id="sim-fin" aria-label="Kraft in N"> N</span></div><div class="simrow simpair"><div class="simgrp"><label for="sim-n">Zahl der Scherflächen:</label><select id="sim-n"><option value="1">1 (einschnittig)</option><option value="2">2 (zweischnittig)</option><option value="3">3 (dreischnittig)</option></select></div><div class="simgrp"><label for="sim-nu">Sicherheitszahl ν:</label><select id="sim-nu"><option value="1,2">1,2</option><option value="1,5" selected>1,5</option><option value="2,0">2,0</option><option value="2,5">2,5</option><option value="3,0">3,0</option></select></div></div><div class="simrow"><label for="sim-w">Werkstoff:</label><select id="sim-w"><optgroup label="Unlegierte Baustähle"><option value="0" selected>S235JR</option><option value="1">S275JR</option><option value="2">S355J2</option><option value="3">E295</option><option value="4">E335</option><option value="5">E360</option></optgroup><optgroup label="Vergütungsstähle, normalgeglüht"><option value="6">C25 +N</option><option value="7">C35 +N</option><option value="8">C45 +N</option><option value="9">C55 +N</option><option value="10">C60 +N</option><option value="11">28Mn6 +N</option></optgroup></select></div><p class="simwv" id="sim-wv"></p><p class="simmsg" id="sim-msg" role="status"></p><svg id="sim-side" viewBox="0 0 640 220" role="img" aria-label="Seitenansicht der Bolzenverbindung unter Last und Querschnitte an den Scherflächen"></svg><p class="simhint">Tippen Sie auf einen Querschnitt, um die Scherflächen zu sehen.</p><div class="simbtns"><div class="simspeed"><label for="sim-sp">Ablauf: <b id="sim-spl">normal</b></label><input type="range" id="sim-sp" min="0" max="3" step="1" value="1" aria-label="Ablaufgeschwindigkeit der Animation" aria-valuetext="normal"></div><button type="button" class="b p" id="sim-play">Belastung aufbringen ▶</button><button type="button" class="b s" id="sim-reset" aria-label="Zurücksetzen" title="Zurücksetzen"><span class="rtxt">Zurücksetzen</span><span class="ricon" aria-hidden="true">↺</span></button></div><p class="simverdict" id="sim-v" role="status"></p><div class="simbar" id="sim-bar"></div><div class="simbarlbl"><span>0</span><span id="sim-lmax"></span></div><div class="simleg" id="sim-leg"></div><div class="simcalc" id="sim-calc"></div></div><p>Ändern Sie immer nur <strong>eine</strong> Sache: Durchmesser, Kraft, Scherflächen, Werkstoff oder Sicherheitszahl. Was ändert sich bei der Scherspannung? Machen Sie die Kraft so groß, bis sich der Bolzen <strong>verbiegt</strong> und bis er <strong>abschert</strong>. Danach folgt der Verständnis-Check.</p></template>
 <template id="tpl-F"><p>In der Bolzen-Ausgabe kommen Aufträge aus der Werkstatt. Jeder Auftrag hat eine Skizze. Bestimmen Sie die <strong>Zahl der Scherflächen</strong>. Wählen Sie dann einen <strong>Bolzen</strong> aus dem Lager. Klicken Sie auf <strong>Last anheben</strong>. Dann sehen Sie, ob der Bolzen hält.</p><p><strong>Ziel:</strong> Der Bolzen muss halten. Er soll aber nicht zu groß sein. Der kleinste Bolzen, der hält, bringt 3 Sterne. Jeder Fehlversuch kostet einen Stern. Jede Größe zu viel auch. Das Modul ist abgeschlossen, wenn Sie Stufe 1 geschafft haben.</p><div class="game" id="game"></div></template>
 <script>
 /* Wissensportal – gemeinsame Engine (Themenseiten mit Modulen, Verständnis-Checks, Quizzes, Brotkrumen, Erklärblasen).
@@ -328,7 +335,7 @@ function openModule(k) {
   if (m.quiz.length) h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
   else h += '<div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button>' + ((CFG.finishNoQuiz || []).includes(k) ? '<button class="b p" onclick="finish()">Modul abschließen ✓</button>' : '') + '</div><div class="msg" id="vmsg"></div>';
   const v = $('view'); v.innerHTML = h; v.classList.add('on');
-  $('overview').style.display = 'none';
+  $('overview').style.display = 'none'; document.body.classList.add('mopen');
   const st = mstate[k] || {};
   Object.keys(st).forEach(i => pick(parseInt(i, 10), st[i], true));
   if (HOOK.init[k]) HOOK.init[k]();
@@ -361,7 +368,7 @@ function finish() {
 function closeModule() {
   cq = null; current = null;
   const v = $('view'); v.classList.remove('on'); v.innerHTML = '';
-  $('overview').style.display = 'block';
+  $('overview').style.display = 'block'; document.body.classList.remove('mopen');
   setCrumbs(null);
   setHash('start');
 }
@@ -486,7 +493,7 @@ function openQuiz(id) {
   clearMsg('omsg');
   if (qlocked()) { msg('omsg', '🔒 Die Quizzes werden freigeschaltet, wenn ' + CFG.mainText + ' abgeschlossen ' + (CFG.main.length > 1 ? 'sind' : 'ist') + '.', 'warn'); return; }
   cq = id; current = null; setCrumbs(QUIZ[id].title);
-  renderQuiz(); $('overview').style.display = 'none';
+  renderQuiz(); $('overview').style.display = 'none'; document.body.classList.add('mopen');
   $('view').classList.add('on');
   setHash(id);
   window.scrollTo(0, 0);
@@ -671,60 +678,83 @@ function simBand(m, d) {
   for (const b of m.b) if (d <= b.bis + 1e-9) return b;
   return m.b[m.b.length - 1];
 }
-function simSide(n, d, u, sep, ph, Ftxt) {
-  // Seitenansicht im Schnitt: n + 1 Laschen übereinander (gerade Nr. nach links, ungerade nach rechts gezogen), Bolzen in Ansicht.
-  const P = n + 1, th = 26, gap = 5, top = 40, cx = 220, W = 440;
-  const bw = Math.max(9, Math.min(46, d * 1.4)), r = 7;
-  const H = top + P * th + (P - 1) * gap + 52;
+// Darstellungsmaßstab in Pixel je mm: ändert sich stufenlos mit d, dickere Bolzen bleiben sichtbar dicker
+const simScale = d => 1.8 * Math.pow(4 / Math.max(d, 1), 0.35);
+let simSF = false;   // Scherflächen und Hilfslinien eingeblendet (Tippen auf einen Querschnitt)
+function simDraw(n, d, u, sep, ph, Ftxt, Stxt, fs, minW) {
+  // fs: Faktor für Schrift und Linien (auf schmalen Bildschirmen größer), minW: Mindestbreite des Bildes
+  // Links: Seitenansicht im Schnitt (n + 1 Laschen 30 mm dick, 120 mm lang, liegen aufeinander; Bolzen in Ansicht).
+  // Rechts: Querschnitte des Bolzens auf der Verlängerung der Scherflächen (gleicher Maßstab).
+  const s = simScale(d), P = n + 1, t = 30 * s, L = 120 * s, bw = d * s, e = Math.max(15, d / 2 + 8) * s;
+  const top = 22 + 18 * fs, cx = 34 + L - e, rr = Math.min(7, t / 3);
+  const yk = k => top + k * t, yF = k => top + (k + 1) * t;      // Oberkante Lasche k, Fuge k (zwischen Lasche k und k + 1)
   const off = k => (k % 2 === 0 ? -1 : 1) * (u / 2 + sep);
-  const yk = k => top + k * (th + gap);
-  let s = '<defs><pattern id="hl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#55666d" stroke-width="1.2"/></pattern>' +
+  const fillc = ph < 0 ? SIMC.none : SIMC.fill[ph];
+  const SFC = '#6A1B9A';
+  // Querschnitte: Abstand zur Seitenansicht, bei Platzmangel seitlich versetzt
+  const r = bw / 2, xR = cx - e + L + 26 + 34, stag = 2 * r + 8 > t;
+  const xc = i => xR + r + (stag ? i * (2 * r + 14) : 0);
+  const tw = Math.max(...Stxt.map(z => z.length)) * 13 * fs * 0.55;
+  const Wc = Math.max(xc(n - 1) + r + 30, xR + tw + 10), W = Math.max(Wc, minW), ox = (W - Wc) / 2, H = top + P * t + 44 + 30 * fs;
+  let g = '<defs><pattern id="hl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#55666d" stroke-width="1.2"/></pattern>' +
     '<pattern id="hr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#55666d" stroke-width="1.2"/></pattern>' +
+    '<pattern id="hq" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1A1A1A" stroke-width="1"/></pattern>' +
     '<marker id="sa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1A1A"/></marker></defs>';
-  s += '<text x="' + cx + '" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#0B5563">' + Ftxt + '</text>';
-  // Laschen
+  g += '<g transform="translate(' + ox + ',0)">';
+  g += '<text x="' + cx + '" y="' + (4 + 16 * fs) + '" text-anchor="middle" font-size="' + 15 * fs + '" font-weight="700" fill="#0B5563">' + Ftxt + '</text>';
   for (let k = 0; k < P; k++) {
     const y = yk(k), left = k % 2 === 0, o = off(k);
-    const xa = (left ? 70 : 160) + o, xb = (left ? 280 : 370) + o;
-    s += '<rect x="' + xa + '" y="' + y + '" width="' + (xb - xa) + '" height="' + th + '" fill="url(#' + (left ? 'hl' : 'hr') + ')" stroke="#1A1A1A" stroke-width="2"/>';
-    const ay = y + th / 2;
-    s += left ? '<line x1="' + (xa + 26) + '" y1="' + ay + '" x2="' + (xa - 26) + '" y2="' + ay + '" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#sa)"/>'
-              : '<line x1="' + (xb - 26) + '" y1="' + ay + '" x2="' + (xb + 26) + '" y2="' + ay + '" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#sa)"/>';
+    const xa = (left ? cx - L + e : cx - e) + o, xb = xa + L;
+    g += '<rect x="' + xa + '" y="' + y + '" width="' + L + '" height="' + t + '" fill="url(#' + (left ? 'hl' : 'hr') + ')" stroke="#1A1A1A" stroke-width="2"/>';
+    const ay = y + t / 2;
+    g += left ? '<line x1="' + (xa + 24) + '" y1="' + ay + '" x2="' + (xa - 24) + '" y2="' + ay + '" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#sa)"/>'
+              : '<line x1="' + (xb - 24) + '" y1="' + ay + '" x2="' + (xb + 24) + '" y2="' + ay + '" stroke="#1A1A1A" stroke-width="2.5" marker-end="url(#sa)"/>';
   }
-  const fillc = ph < 0 ? SIMC.none : SIMC.fill[ph], yTop = top - 10, yBot = yk(P - 1) + th + 10;
+  const yTop = top - 8, yBot = yk(P - 1) + t + 8;
   if (sep <= 0) {
-    // ganzer Bolzen: gerade in den Laschen, S-förmig über den Fugen
-    const L = [], R = [];
+    const Lp = [], Rp = [];
     for (let k = 0; k < P; k++) {
-      const o = off(k), y0 = k === 0 ? yTop : yk(k) + r, y1 = k === P - 1 ? yBot : yk(k) + th - r;
-      L.push([cx - bw / 2 + o, y0, cx - bw / 2 + o, y1]); R.push([cx + bw / 2 + o, y0, cx + bw / 2 + o, y1]);
+      const o = off(k), y0 = k === 0 ? yTop : yk(k) + rr, y1 = k === P - 1 ? yBot : yk(k) + t - rr;
+      Lp.push([cx - bw / 2 + o, y0, y1]); Rp.push([cx + bw / 2 + o, y0, y1]);
     }
-    let p = 'M' + L[0][0] + ',' + L[0][1] + ' L' + L[0][2] + ',' + L[0][3];
-    for (let k = 1; k < P; k++) { const a = L[k - 1], b = L[k], ym = (a[3] + b[1]) / 2; p += ' C' + a[2] + ',' + ym + ' ' + b[0] + ',' + ym + ' ' + b[0] + ',' + b[1] + ' L' + b[2] + ',' + b[3]; }
-    p += ' L' + R[P - 1][2] + ',' + R[P - 1][3] + ' L' + R[P - 1][0] + ',' + R[P - 1][1];
-    for (let k = P - 2; k >= 0; k--) { const a = R[k + 1], b = R[k], ym = (a[1] + b[3]) / 2; p += ' C' + a[0] + ',' + ym + ' ' + b[2] + ',' + ym + ' ' + b[2] + ',' + b[3] + ' L' + b[0] + ',' + b[1]; }
-    s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
+    let p = 'M' + Lp[0][0] + ',' + Lp[0][1] + ' L' + Lp[0][0] + ',' + Lp[0][2];
+    for (let k = 1; k < P; k++) { const a = Lp[k - 1], b = Lp[k], ym = (a[2] + b[1]) / 2; p += ' C' + a[0] + ',' + ym + ' ' + b[0] + ',' + ym + ' ' + b[0] + ',' + b[1] + ' L' + b[0] + ',' + b[2]; }
+    p += ' L' + Rp[P - 1][0] + ',' + Rp[P - 1][2] + ' L' + Rp[P - 1][0] + ',' + Rp[P - 1][1];
+    for (let k = P - 2; k >= 0; k--) { const a = Rp[k + 1], b = Rp[k], ym = (a[1] + b[2]) / 2; p += ' C' + a[0] + ',' + ym + ' ' + b[0] + ',' + ym + ' ' + b[0] + ',' + b[2] + ' L' + b[0] + ',' + b[1]; }
+    g += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
   } else {
-    // abgeschert: je Lasche ein Bolzenstück mit Bruchkante an den Fugen
     for (let k = 0; k < P; k++) {
-      const o = off(k), x0 = cx - bw / 2 + o, x1 = cx + bw / 2 + o;
-      const y0 = k === 0 ? yTop : yk(k) - gap / 2, y1 = k === P - 1 ? yBot : yk(k) + th + gap / 2;
-      const zig = (y, dir) => { let q = ''; const st = 6; for (let x = x1, i = 0; x >= x0 - 0.1; x -= (x1 - x0) / st, i++) q += ' L' + x + ',' + (y + (i % 2 ? 2.5 : -2.5) * dir); return q; };
+      const o = off(k), x0 = cx - bw / 2 + o, x1 = cx + bw / 2 + o, st = 6;
+      const y0 = k === 0 ? yTop : yk(k), y1 = k === P - 1 ? yBot : yk(k) + t;
       let p = 'M' + x0 + ',' + y0;
-      if (k > 0) { p = 'M' + x0 + ',' + y0; let q = ''; const st = 6; for (let i = 0; i <= st; i++) q += ' L' + (x0 + (x1 - x0) * i / st) + ',' + (y0 + (i % 2 ? 2.5 : -2.5)); p += q; }
-      else p += ' L' + x1 + ',' + y0;
+      if (k > 0) for (let i = 0; i <= st; i++) p += ' L' + (x0 + (x1 - x0) * i / st) + ',' + (y0 + (i % 2 ? 2.5 : -2.5)); else p += ' L' + x1 + ',' + y0;
       p += ' L' + x1 + ',' + y1;
-      if (k < P - 1) p += zig(y1, 1); else p += ' L' + x0 + ',' + y1;
-      s += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
+      if (k < P - 1) for (let i = 0; i <= st; i++) p += ' L' + (x1 - (x1 - x0) * i / st) + ',' + (y1 + (i % 2 ? 2.5 : -2.5)); else p += ' L' + x0 + ',' + y1;
+      g += '<path d="' + p + ' Z" fill="' + fillc + '" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>';
     }
   }
-  // Scherflächen (Fugen) gestrichelt
-  if (sep <= 0) for (let k = 0; k < P - 1; k++) {
-    const y = yk(k) + th + gap / 2;
-    s += '<line x1="' + (cx - bw / 2 - 14) + '" y1="' + y + '" x2="' + (cx + bw / 2 + 14) + '" y2="' + y + '" stroke="#1A1A1A" stroke-width="2.5" stroke-dasharray="7 4"/>';
+  // Nummern der Scherflächen links am Bolzen (immer); Scherflächen und Hilfslinien nur nach Tippen
+  for (let i = 0; i < n; i++) {
+    const y = yF(i), xl = cx - bw / 2 - Math.abs(u) / 2 - sep - 8;
+    g += '<text x="' + xl + '" y="' + (y + 5) + '" text-anchor="end" font-size="13" font-weight="700" fill="' + (simSF ? SFC : '#6B6B6B') + '">' + (i + 1) + '</text>';
+    if (simSF) {
+      g += '<line x1="' + (cx - bw / 2 - 6) + '" y1="' + y + '" x2="' + (cx + bw / 2 + 6) + '" y2="' + y + '" stroke="' + SFC + '" stroke-width="3" stroke-dasharray="7 4"/>';
+      g += '<line x1="' + (cx + bw / 2 + 8) + '" y1="' + y + '" x2="' + (xc(i) - r - 2) + '" y2="' + y + '" stroke="' + SFC + '" stroke-width="1.3" stroke-dasharray="14 3 2 3"/>';
+    }
   }
-  s += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="#6B6B6B">Schnitt · – – Scherfläche' + (n > 1 ? 'n' : '') + ' · Verformung stark vergrößert</text>';
-  return { svg: s, h: H };
+  // Querschnitte (geschnitten: Zustandsfarbe mit Schraffur), antippbar
+  g += '<g class="simq" role="button" tabindex="0" aria-pressed="' + simSF + '" aria-label="Scherflächen ein- oder ausblenden">';
+  g += '<rect x="' + (xR - 10) + '" y="' + (top - 4) + '" width="' + (W - xR + 4) + '" height="' + (P * t + 8) + '" fill="transparent"/>';
+  for (let i = 0; i < n; i++) {
+    const x = xc(i), y = yF(i);
+    g += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fillc + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#hq)" stroke="' + (simSF ? SFC : '#1A1A1A') + '" stroke-width="' + (simSF ? 3.5 : 2) + '"/>';
+    g += '<text x="' + (x + r + 4) + '" y="' + (y - r + 2) + '" font-size="' + 13 * fs + '" font-weight="700" fill="' + (simSF ? SFC : '#6B6B6B') + '">' + (i + 1) + '</text>';
+  }
+  g += '</g>';
+  g += '<text x="' + xR + '" y="' + (top - 16) + '" font-size="' + 12 * fs + '" fill="#6B6B6B">Querschnitte</text>';
+  Stxt.forEach((z, i) => { g += '<text x="' + xR + '" y="' + (H - (Stxt.length + 0.6) * 16 * fs + i * 16 * fs) + '" font-size="' + 13 * fs + '" fill="#1A1A1A">' + z + '</text>'; });
+  g += '<text x="34" y="' + (H - 6) + '" font-size="' + 12 * fs + '" fill="#6B6B6B">Verformung stark vergrößert dargestellt</text></g>';
+  return { svg: g, w: W, h: H };
 }
 function initSim() {
   const ds = $('sim-d'), din = $('sim-din'), fs = $('sim-f'), fin = $('sim-fin'), n = $('sim-n'), w = $('sim-w'), nu = $('sim-nu');
@@ -743,10 +773,18 @@ function initSim() {
   const uOf = (t, c) => t <= c.taf ? 3 * t / c.taf : 3 + 11 * Math.min(1, (t - c.taf) / (c.tab - c.taf));
   function drawSide(c, tau, sep, F) {
     const ph = tau <= c.tzul + 1e-9 ? 0 : tau < c.taf ? 1 : tau < c.tab ? 2 : 3;
-    const r = simSide(c.nv, dv, uOf(Math.min(tau, c.tab), c), sep, F === null ? -1 : sep > 0 ? 3 : ph, F === null ? 'unbelastet' : 'F = ' + de(F, 0) + ' N');
-    document.querySelectorAll('#sim-svg circle').forEach(e => e.setAttribute('fill', F === null ? SIMC.none : SIMC.fill[sep > 0 ? 3 : ph]));
-    const sv = $('sim-side'); sv.setAttribute('viewBox', '0 0 440 ' + r.h); sv.innerHTML = r.svg;
+    const A1 = Math.PI * dv * dv / 4, Stxt = c.nv > 1 ? ['je Querschnitt ' + de(A1, 1) + ' mm²', 'S = ' + c.nv + ' · ' + de(A1, 1) + ' mm² = ' + de(c.S, 1) + ' mm²'] : ['S = ' + de(A1, 1) + ' mm²'];
+    const cw = $('sim-side').clientWidth || 680, narrow = cw < 560;
+    const r = simDraw(c.nv, dv, uOf(Math.min(tau, c.tab), c), sep, F === null ? -1 : sep > 0 ? 3 : ph, F === null ? 'unbelastet' : 'F = ' + de(F, 0) + ' N', Stxt, narrow ? 1.9 : 1, narrow ? 0 : 680);
+    const sv = $('sim-side'); sv.setAttribute('viewBox', '0 0 ' + r.w + ' ' + r.h); sv.innerHTML = r.svg;
+    last = [c, tau, sep, F];
   }
+  let last = null, scOpen = false;
+  $('sim-calc').addEventListener('click', ev => { if (ev.target.closest('#sim-tg')) { scOpen = !scOpen; const st = last; upd(); if (st) drawSide(...st); } });
+  const sv0 = $('sim-side');
+  const tog = ev => { const q = ev.target.closest && ev.target.closest('.simq'); if (!q) return; if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return; ev.preventDefault(); simSF = !simSF; if (last) drawSide(...last); };
+  sv0.addEventListener('click', tog); sv0.addEventListener('keydown', tog);
+  window.addEventListener('resize', () => { if (last && !simAnim) drawSide(...last); });
   function endState(c) { drawSide(c, c.tau, c.ph === 3 ? 20 : 0, fv); }
   function unloaded() { cancelAnimationFrame(simAnim); simAnim = 0; drawSide(calc(), 0, 0, null); }
   function upd() {
@@ -761,7 +799,8 @@ function initSim() {
       row('vorhandene Scherspannung', 'τ<sub>a</sub> = F : S', de(fv, 0) + ' N : ' + de(c.S, 1) + ' mm² ≈ <strong>' + de(c.tau, 1) + N2 + '</strong>') +
       row('Scherfließgrenze', 'τ<sub>aF</sub> ≈ 0,6 · R<sub>e</sub>', '0,6 · ' + b.re + N2 + ' = <strong>' + de(c.taf, 0) + N2 + '</strong>') +
       row('zulässige Scherspannung', 'τ<sub>a zul</sub> = τ<sub>aF</sub> : ν', de(c.taf, 0) + N2 + ' : ' + nu.value + ' ≈ <strong>' + de1(c.tzul) + N2 + '</strong>') +
-      row('Scherfestigkeit', 'τ<sub>aB</sub> ≈ 0,8 · R<sub>m</sub>', '0,8 · ' + b.rm + N2 + ' = <strong>' + de(c.tab, 0) + N2 + '</strong>') +
+      '<button type="button" class="sc-tg' + (scOpen ? ' open' : '') + '" id="sim-tg" aria-expanded="' + scOpen + '">Scherfestigkeit <span class="sc-ar">▾</span></button>' +
+      (scOpen ? '<div class="sc-f"><span class="sc-fo">τ<sub>aB</sub> ≈ 0,8 · R<sub>m</sub></span> = 0,8 · ' + b.rm + N2 + ' = <strong>' + de(c.tab, 0) + N2 + '</strong></div>' : '') +
       '<p class="sc-n">n: Zahl der Scherflächen</p>';
     // Balken mit Zonen
     const top = Math.max(c.tau * 1.1, c.tab * 1.12), pc = x => Math.min(x / top, 1) * 100;
@@ -775,13 +814,6 @@ function initSim() {
     $('sim-leg').innerHTML = [['zulässig', 'bis τ<sub>a zul</sub> = ' + de1(c.tzul)], ['Sicherheit aufgebraucht', 'bis τ<sub>aF</sub> = ' + de(c.taf, 0)], ['bleibend verformt', 'bis τ<sub>aB</sub> = ' + de(c.tab, 0)], ['abgeschert', 'ab τ<sub>aB</sub>']]
       .map((x, i) => '<span><i style="background:' + SIMC.zone[i] + '"></i>' + x[0] + ' (' + x[1] + (i < 3 ? ' N/mm²' : '') + ')</span>').join('');
     const v = $('sim-v'); v.className = 'simverdict p' + c.ph; v.innerHTML = T[c.ph];
-    // Querschnitt (maßstäblich)
-    const sc = 1.25, r = Math.max(dv * sc, 4), cy = 62, gap = 14;
-    const xs = nv === 1 ? [220] : nv === 2 ? [220 - r - gap / 2, 220 + r + gap / 2] : [220 - 2 * r - gap, 220, 220 + 2 * r + gap];
-    let svg = '';
-    xs.forEach(x => { svg += '<circle cx="' + x + '" cy="' + cy + '" r="' + r + '" fill="' + SIMC.fill[c.ph] + '" stroke="#1A1A1A" stroke-width="3"/><text x="' + x + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="' + (r < 14 ? 11 : 15) + '" font-weight="700" fill="#fff" stroke="#1A1A1A" stroke-width="0.6" paint-order="stroke">' + (r < 11 ? '' : 'Ø' + fmt(dv)) + '</text>'; });
-    svg += '<text x="220" y="132" text-anchor="middle" font-size="14" fill="#6B6B6B">Scherfläche' + (nv > 1 ? 'n' : '') + ' im Querschnitt, maßstäblich</text>';
-    $('sim-svg').innerHTML = svg;
     unloaded();   // nach jeder Änderung: unbelastet; Belastung erst nach Klick
   }
   function play() {

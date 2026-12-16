@@ -144,6 +144,8 @@ a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
 /* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
 .progress .lbl{text-shadow:none}
+body.mopen #lead{display:none}
+main>.pwrap:first-child{padding-top:10px}
 .progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
@@ -177,10 +179,10 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
   <div class="variant">Textfassung: <a data-f="verbindungen.html" href="verbindungen.html" class="on">Standard</a><a data-f="verbindungen_einfach.html" href="verbindungen_einfach.html" class="">Einfach</a></div>
 </div></div>
 <main>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
   <nav class="crumbs" id="crumbs" aria-label="Brotkrumen"></nav>
   <h1>Verbindungen</h1>
-  <p class="lead">Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes unten freigeschaltet. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
-  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
+  <p class="lead" id="lead">Arbeiten Sie die Module durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes unten freigeschaltet. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
   <div id="overview">
     <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">🔩</div><h3>A  Wirkprinzipien von Verbindungen</h3><p>Formschluss, Kraftschluss, Stoffschluss: Wie halten Verbindungen, und was passiert bei Überlastung?</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🛢️</div><h3>B  Reibung bei kraftschlüssigen Verbindungen</h3><p>Wann wird die Reibung kleiner? Anpresskraft, glatte Flächen, Öl oder Fett.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">↔️</div><h3>C  Merkmale einer Verbindung</h3><p>Wirkprinzip, fest oder beweglich, lösbar oder unlösbar: die drei Merkmale.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">✅</div><h3>D  Verbindungen passend auswählen</h3><p>Welche Verbindung passt zu welcher Anforderung?</p></button><button class="mcard vertiefung" id="card-E" onclick="openModule('E')"><div class="ic">⭐</div><h3>E  Vertiefung: Vorgespannt formschlüssige Verbindungen</h3><p>Vertiefung: Wenn Kraftschluss und Formschluss zusammenwirken.</p></button><a class="mcard zusatz" href="verbindungen_zusatz.html"><div class="ic">📐</div><h3>Zusatz: Alle Verbindungen im Überblick</h3><p>Für Interessierte: die wichtigsten Verbindungen als Schnittskizzen mit Kurztext. Ohne Verständnis-Check.</p></a></div>
     <h2 class="qh" id="qh">Quizzes</h2>
@@ -265,7 +267,7 @@ function openModule(k) {
   if (m.quiz.length) h += '</div><div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button><button class="b p" onclick="finish()">Modul abschließen ✓</button></div><div class="msg" id="vmsg"></div>';
   else h += '<div class="actions"><button class="b s" onclick="closeModule()">← Übersicht</button>' + ((CFG.finishNoQuiz || []).includes(k) ? '<button class="b p" onclick="finish()">Modul abschließen ✓</button>' : '') + '</div><div class="msg" id="vmsg"></div>';
   const v = $('view'); v.innerHTML = h; v.classList.add('on');
-  $('overview').style.display = 'none';
+  $('overview').style.display = 'none'; document.body.classList.add('mopen');
   const st = mstate[k] || {};
   Object.keys(st).forEach(i => pick(parseInt(i, 10), st[i], true));
   if (HOOK.init[k]) HOOK.init[k]();
@@ -298,7 +300,7 @@ function finish() {
 function closeModule() {
   cq = null; current = null;
   const v = $('view'); v.classList.remove('on'); v.innerHTML = '';
-  $('overview').style.display = 'block';
+  $('overview').style.display = 'block'; document.body.classList.remove('mopen');
   setCrumbs(null);
   setHash('start');
 }
@@ -423,7 +425,7 @@ function openQuiz(id) {
   clearMsg('omsg');
   if (qlocked()) { msg('omsg', '🔒 Die Quizzes werden freigeschaltet, wenn ' + CFG.mainText + ' abgeschlossen ' + (CFG.main.length > 1 ? 'sind' : 'ist') + '.', 'warn'); return; }
   cq = id; current = null; setCrumbs(QUIZ[id].title);
-  renderQuiz(); $('overview').style.display = 'none';
+  renderQuiz(); $('overview').style.display = 'none'; document.body.classList.add('mopen');
   $('view').classList.add('on');
   setHash(id);
   window.scrollTo(0, 0);

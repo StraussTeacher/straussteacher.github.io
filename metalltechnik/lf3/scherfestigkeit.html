@@ -142,6 +142,9 @@ tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{backgr
 /* Ergänzungen LF3 (Zusatzkarten, Erklärkästen, Skizzen, Dropdowns) */
 a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
+/* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
+.progress .lbl{text-shadow:none}
+.progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
 img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
@@ -239,7 +242,7 @@ img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
   <nav class="crumbs" id="crumbs" aria-label="Brotkrumen"></nav>
   <h1>Scherfestigkeit</h1>
   <p class="lead">Auszug aus dem Technischen Handbuch Steckbolzen, Abschnitt 6. Arbeiten Sie die Module A bis D durch. Jedes Modul endet mit einem Verständnis-Check; ein Modul ist abgeschlossen, wenn alle Fragen richtig beantwortet sind. Danach werden die Quizzes unten freigeschaltet. Simulation E und Spiel F können Sie jederzeit nutzen. Oben rechts können Sie zwischen Standard und Einfach wechseln; Ihr Fortschritt bleibt dabei erhalten.</p>
-  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span></div></div>
+  <div class="pwrap"><div class="progress"><div class="fill" id="prog"></div><span class="lbl" id="plbl">0 von 4 Modulen abgeschlossen</span><span class="lbl lblw" id="plblw" aria-hidden="true" style="clip-path:inset(0 100% 0 0)"></span></div></div>
   <div id="overview">
     <div class="cards" id="cards-1"><button class="mcard" id="card-A" onclick="openModule('A')"><div class="ic">✂️</div><h3>A  Abscheren und Scherfläche</h3><p>Wie wird ein Steckbolzen belastet? Abscheren, Scherfläche, einschnittig und zweischnittig.</p></button><button class="mcard" id="card-B" onclick="openModule('B')"><div class="ic">🔩</div><h3>B  Werkstoff und Grenzen eines Bolzens</h3><p>Werkstoff C45 und die zwei Grenzen eines Bolzens: Scherfließgrenze und Scherfestigkeit.</p></button><button class="mcard" id="card-C" onclick="openModule('C')"><div class="ic">🛡️</div><h3>C  Sicherheit</h3><p>Warum ein Bolzen nie bis an seine Grenze belastet wird und was die Sicherheitszahl macht.</p></button><button class="mcard" id="card-D" onclick="openModule('D')"><div class="ic">🧮</div><h3>D  Festigkeitsnachweis Schritt für Schritt</h3><p>Die fünf Schritte vom Festigkeitsnachweis, am Beispiel eines Absteckbolzens.</p></button><button class="mcard vertiefung" id="card-E" onclick="openModule('E')"><div class="ic">🧪</div><h3>E  Simulation: Scherspannung ausprobieren</h3><p>Simulation: Durchmesser, Kraft, Scherflächen, Werkstoff und Sicherheit einstellen. Sehen Sie live, ob der Bolzen hält, sich bleibend verformt oder abschert.</p></button><button class="mcard vertiefung" id="card-F" onclick="openModule('F')"><div class="ic">🎮</div><h3>F  Spiel: Bolzen-Ausgabe</h3><p>Spiel: Wählen Sie für jeden Auftrag den passenden Bolzen. Er muss halten, soll aber nicht unnötig groß sein.</p></button></div>
     <h2 class="qh" id="qh">Quizzes</h2>
@@ -303,6 +306,7 @@ function refresh() {
   const n = CFG.main.filter(k => done.has(k)).length, N = CFG.main.length;
   $('prog').style.width = (n / N * 100) + '%';
   $('plbl').textContent = n + ' von ' + N + ' Modulen abgeschlossen';
+  if ($('plblw')) { $('plblw').textContent = $('plbl').textContent; $('plblw').style.clipPath = 'inset(0 ' + (100 - n / N * 100) + '% 0 0)'; }
   const nq = CFG.qorder.filter(k => qdone.has(k)).length, NQ = CFG.qorder.length;
   $('qlbl').textContent = nq + ' von ' + NQ + ' Quizzes bestanden' + (ql ? ' (gesperrt, bis ' + CFG.mainText + ' abgeschlossen ' + (CFG.main.length > 1 ? 'sind' : 'ist') + ')' : '');
   const b = $('badge');

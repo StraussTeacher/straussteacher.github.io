@@ -142,6 +142,9 @@ tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{backgr
 /* Ergänzungen LF3 (Zusatzkarten, Erklärkästen, Skizzen, Dropdowns) */
 a.mcard{text-decoration:none;color:inherit;display:block}
 .mcard.zusatz{border-style:dotted}
+/* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
+.progress .lbl{text-shadow:none}
+.progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
 .cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
 .view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
 img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}

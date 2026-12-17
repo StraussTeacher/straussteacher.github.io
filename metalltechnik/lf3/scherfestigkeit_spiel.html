@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spiel: Bolzen-Ausgabe – Wissensportal Rednitz Anlagenbau</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0B5563;--teal2:#0B5563;--orange:#F28C28;--hell:#D9EEF0;--bg:#f4f8f9;--line:#bcd6da;--text:#1A1A1A;--muted:#6B6B6B;--hh:96px}
+html{scroll-padding-top:150px}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6;hyphens:auto;-webkit-hyphens:auto;text-align:left}
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:10px 16px;position:sticky;top:0;z-index:40}
+.top .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:54px;width:auto}
+.logotxt{font-weight:800;color:var(--teal);font-size:1.1rem}
+.top.small{padding:4px 16px}.top.small img{height:30px}.top.small .t2{display:none}.top.small .t1{font-size:1rem}
+.top .t1{font-weight:700;color:var(--teal);font-size:1.15rem}
+.top .t2{color:var(--muted);font-size:.9rem}
+.variant{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.9rem}
+.variant a{padding:6px 12px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600}
+.variant a.on{background:var(--teal);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.crumbs{font-size:.9rem;margin-bottom:10px;color:var(--muted)}.crumbs a{color:var(--teal);font-weight:600}.crumbs .sep{margin:0 6px}
+h1{font-size:1.6rem;color:var(--teal);margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:16px}
+.pwrap{position:sticky;top:var(--hh);z-index:30;background:var(--bg);padding:6px 0 10px}
+.progress{position:relative;background:var(--hell);border-radius:999px;height:30px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;width:0;background:var(--teal);transition:width .4s}
+.progress .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:#1A1A1A;text-shadow:0 0 4px #fff,0 0 4px #fff;white-space:nowrap;padding:0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;position:relative;text-align:left;font-family:inherit;font-size:inherit;color:inherit}
+.mcard:hover:not(.locked){border-color:var(--teal)}
+.mcard .ic{font-size:2rem}
+.mcard h3{color:var(--teal);font-size:1.1rem;margin:6px 0}
+.mcard p{color:var(--muted);font-size:.95rem}
+.mcard.done{border-color:#22a06b}
+.mcard.done::after{content:"✓";position:absolute;top:10px;right:12px;background:#22a06b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mcard.locked{opacity:.6;cursor:not-allowed;border-style:dashed}
+.qh{color:var(--teal);font-size:1.3rem;margin:26px 0 4px}.qsub{color:var(--muted);margin-bottom:6px}.qlbl{font-weight:700;margin:6px 0 10px;color:var(--teal)}
+.mcard.locked::after{content:"🔒";position:absolute;top:10px;right:12px}
+.mcard.vertiefung{background:#fff8ef;border-color:#f6c58d}
+.mcard.quiz{background:var(--hell)}
+.view{display:none;background:#fff;border:2px solid var(--line);border-radius:12px;padding:22px}
+.view.on{display:block}
+.view h2{color:var(--teal);font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.view h3.sec{color:var(--teal);font-size:1.15rem;margin:18px 0 8px}
+.view p{margin-bottom:10px}
+.view ul{margin:0 0 12px 22px}.view li{margin-bottom:6px}
+.tablewrap{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #c5d2d6;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--hell);color:var(--teal)}
+.merke{background:#fff4cc;border:2px solid #e9c862;border-radius:8px;padding:12px 14px;margin:12px 0}
+.hand{color:var(--text);background:var(--hell);border-left:4px solid var(--teal);border-radius:4px;padding:6px 12px;margin:8px 0 12px;font-size:.95rem}
+.hand .pen{color:var(--teal);font-weight:700}
+.term{color:#1d5e8f;border-bottom:2px dotted #1d5e8f;cursor:help}
+.term:focus{outline:2px solid #1d5e8f;outline-offset:2px;border-radius:2px}
+.tpop{position:fixed;z-index:60;max-width:min(320px,90vw);background:#fff;color:var(--text);border:2px solid #1d5e8f;border-radius:8px;padding:10px 12px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.tpop b{display:block;color:#1d5e8f;margin-bottom:2px}
+.tpop::after{content:"";position:absolute;left:var(--ax,20px);width:12px;height:12px;background:#fff;border:2px solid #1d5e8f;border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg);bottom:-8px}
+.tpop.below::after{bottom:auto;top:-8px;border-width:2px 0 0 2px}
+.tpop.bar{left:0;right:0;bottom:0;top:auto;max-width:none;border-radius:12px 12px 0 0;border-width:3px 0 0 0;padding:14px 16px 18px;font-size:1.05rem}
+.tpop.bar::after{display:none}
+figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.85rem;color:var(--muted)}
+.imgtext{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.check{margin-top:22px;background:var(--hell);border-radius:10px;padding:16px}
+.check h3{color:var(--teal);margin-bottom:12px}
+.q{background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.q.ok{border-color:#22a06b;background:#effaf4}.q.no{border-color:#d9534f;background:#fdf0ef}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid #c5d2d6;border-radius:6px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.opt:hover{background:var(--hell)}.opt.sel{border-color:var(--teal);border-width:2px}
+.fb{display:none;margin-top:8px;padding:10px;border-radius:6px;font-size:.95rem}
+.fb.ok{display:block;background:#22a06b;color:#fff}.fb.no{display:block;background:#d9534f;color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b{padding:12px 20px;border-radius:8px;border:none;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+.b.p{background:var(--teal);color:#fff}.b.s{background:#7a8a90;color:#fff}.b.k{background:var(--orange);color:#1f2d33}
+.b:disabled{opacity:.5;cursor:not-allowed}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:8px;font-weight:600}
+.msg.on{display:block}.msg.warn{background:#fdecc8;color:#7a4b00}.msg.good{background:#d7f3e3;color:#11603a}
+.badge{display:none;margin-top:16px;background:linear-gradient(135deg,var(--teal),#22a06b);color:#fff;border-radius:12px;padding:22px;text-align:center}
+.badge.on{display:block}.badge .big{font-size:2.6rem}
+.foot{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}.foot p{margin-bottom:4px}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#overview,.view.on{animation:fin .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Quizzes */
+.qintro{background:var(--hell);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.qq{background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.qq.ok{border-color:#22a06b}.qq.no{border-color:#d9534f}.qq.open{border-color:#e0a030}
+.qq .qt{font-weight:700;margin-bottom:8px}.qq .qn{color:var(--teal)}
+.qopt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid #c5d2d6;border-radius:8px;background:#fafcfc;cursor:pointer;font-family:inherit;font-size:1rem;color:inherit}
+.qopt::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border:2px solid #7a8a90;border-radius:50%;background:#fff}
+.qopt:hover:not(:disabled){background:var(--hell)}
+.qopt.sel{border-color:var(--teal)}.qopt.sel::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px #fff}
+.qopt.chk::before{border-radius:4px}
+.qopt.chk.sel::before{background:var(--teal);border-color:var(--teal)}
+.qopt.sel.r{border-color:#22a06b;background:#effaf4}.qopt.sel.w{border-color:#d9534f;background:#fdf0ef}
+.qopt.sel.r::before{background:#22a06b;border-color:#22a06b}.qopt.sel.w::before{background:#d9534f;border-color:#d9534f}
+.qopt:disabled{cursor:default}
+.mark{font-weight:800}.mark.r{color:#17784e}.mark.w{color:#a8331f}
+.ddrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0}
+.ddrow .dx{flex:1 1 55%}
+select{padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit;max-width:100%}
+select.r,.numin.r{border-color:#22a06b;background:#d7f3e3}select.w,.numin.w{border-color:#d9534f;background:#fbdcdb}select.e,.numin.e{border-color:#e0a030;background:#fff8e8}
+table.mx th,table.mx td{text-align:center}table.mx td.mxt{text-align:left}
+table.mx th:first-child{border:none;background:none}
+table.mx input[type=radio]{width:22px;height:22px;accent-color:var(--teal)}
+tr.mxr.r td{background:#d7f3e3}tr.mxr.w td{background:#fbdcdb}tr.mxr.e td{background:#fff8e8}
+.numrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:4px 0}
+.numin{width:9em;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit}
+.numin.wide{width:min(100%,20em)}
+.unit{font-weight:700;color:var(--teal)}
+.qstat{margin-top:8px;font-weight:700}.qstat.ok{color:#17784e}.qstat.no{color:#a8331f}.qstat.open{color:#8a5a00}
+/* Spiel */
+.game{margin:12px 0}
+.gbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.gdot{min-width:2.4em;min-height:2.4em;text-align:center;padding:3px 8px;border-radius:999px;background:var(--hell);font-size:.9rem;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.gdot.on{border-color:var(--teal)}.gdot.ok{background:#5cc08f;color:#fff}
+.gorder{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.ghead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-weight:700}
+.gfrom{color:var(--muted);font-weight:400}
+.gsvg{width:100%;max-width:460px;height:auto;display:block;margin:8px auto 2px;background:#f6fafb;border:1px solid var(--line);border-radius:8px}
+.gcap{text-align:center;font-size:.85rem;color:var(--muted)}
+.gform{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;align-items:center;margin:10px 0}
+.gform label{font-weight:600}
+.gfb{min-height:1.4em;font-weight:600;margin:8px 0 0}.gfb.ok{color:#17784e}.gfb.no{color:#a8331f}
+.gsum{margin-top:6px}
+@media (max-width:700px){.imgtext{grid-template-columns:1fr}.gform{grid-template-columns:1fr}}
+@media (max-width:600px){
+ body{font-size:16px}.view{padding:14px}table{font-size:.88rem}
+ table.stack thead{display:none}
+ table.stack tr{display:block;border:1px solid #c5d2d6;border-radius:8px;margin-bottom:10px;background:#fff}
+ table.stack td{display:block;border:none;border-bottom:1px solid #e6eef0;padding:6px 10px}
+ table.stack td:last-child{border-bottom:none}
+ table.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--teal)}
+ .progress .lbl{font-size:.78rem}
+}
+
+/* Ergänzungen LF3 (Zusatzkarten, Erklärkästen, Skizzen, Dropdowns) */
+a.mcard{text-decoration:none;color:inherit;display:block}
+.mcard.zusatz{border-style:dotted}
+/* Beschriftung des Fortschrittsbalkens: auf dem gefüllten Teil weiß (zweite, beschnittene Ebene) */
+.progress .lbl{text-shadow:none}
+body.mopen #lead{display:none}
+main>.pwrap:first-child{padding-top:10px}
+.progress .lbl.lblw{color:#fff;text-shadow:none;transition:clip-path .4s}
+.cards .mcard{display:flex;flex-direction:column;justify-content:flex-start}
+.view h3.sub{color:var(--teal);font-size:1.1rem;margin:16px 0 6px}
+img.cellimg{width:92px;max-width:100%;margin-top:6px;display:block}
+.erkl{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;padding:10px 14px;margin:12px 0}
+.erkl p{margin:6px 0}
+.erk{background:#e8f3fb;border-left:5px solid #2a7ab8;border-radius:6px;margin:14px 0;overflow:hidden}
+.erk-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:none;padding:11px 14px;font-family:inherit;font-size:1rem;font-weight:700;color:#1d5e8f;cursor:pointer;text-align:left}
+.erk-h:hover{background:#d9ebf7}
+.erk-h:focus-visible{outline:3px solid #2a7ab8;outline-offset:-3px}
+.erk-h .arr{flex:0 0 22px;transition:transform .2s}
+.erk-h[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.erk-b{padding:2px 14px 10px}.erk-b[hidden]{display:none}.erk-b p{margin:6px 0}
+.skizzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+.skizzen figure{margin:0;background:#fff;border:1px solid #b9d3e6;border-radius:8px;padding:8px;text-align:center}
+.skizzen figure svg{width:100%;height:auto;display:block}
+.skizzen figcaption{font-size:.88rem;color:var(--text);margin-top:4px}
+.ddrow select{flex:0 1 300px}
+.tile{display:block;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.tile .timg{height:170px;overflow:hidden;background:var(--hell)}.tile .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.tile .tb{padding:14px 18px 18px}.tile h2{color:var(--teal);font-size:1.2rem;margin-bottom:6px}.tile p{color:var(--muted);font-size:.95rem}
+.tile:focus-visible{outline:3px solid var(--orange)}.tile:hover{border-color:var(--teal)}
+@media (hover:hover){.tile:hover .timg img{transform:scale(1.06)}}
+@media (max-width:600px){.ddrow select{flex:1 1 100%}.actions .b{flex:1 1 45%}}
+
+.sim{background:#f1f6f7;border:2px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.simrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px}
+.simrow label{flex:0 0 12em;font-weight:600}
+.simrow input[type=range]{flex:1 1 200px;accent-color:var(--teal);height:28px}
+.simrow select{padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff}
+.siminw{white-space:nowrap}.simin{width:6.5em;padding:9px 10px;font-family:inherit;font-size:1rem;border:2px solid #c5d2d6;border-radius:6px;background:#fff;color:inherit;text-align:right}
+.simmsg{min-height:1.3em;margin:2px 0 4px;color:#a8331f;font-weight:600}
+.simcalc{display:grid;grid-template-columns:max-content 1fr;gap:0;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sc-l,.sc-f{padding:7px 12px;border-top:1px solid var(--line)}.sc-l:first-child,.sc-l:first-child+.sc-f{border-top:none}
+.sc-l{font-weight:600;color:var(--teal);background:var(--hell)}
+.sc-f{border-left:3px solid var(--teal)}.sc-fo{display:inline-block;background:#f1f6f7;border:1px solid #c5d2d6;border-radius:5px;padding:0 6px;font-weight:600;white-space:nowrap}
+.sc-n{grid-column:1/-1;margin:0;padding:5px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+#sim-side{width:100%;max-width:720px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.simwv{margin:-4px 0 10px;font-size:.95rem}
+.simhint{text-align:center;font-size:.85rem;color:var(--muted);margin:2px 0 6px}
+#sim-side .simq{cursor:pointer;outline:none}#sim-side .simq:focus-visible rect{stroke:var(--orange);stroke-width:2}
+.sc-tg{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;padding:7px 12px;border:none;border-top:1px solid var(--line);background:var(--hell);font-family:inherit;font-size:1rem;font-weight:600;color:var(--teal);cursor:pointer;text-align:left}
+.sc-tg.open{grid-column:auto}
+#sim-v.off{visibility:hidden}
+.sc-tb{font-weight:600;font-size:.92rem;background:#fff;color:var(--muted)}
+.sc-tbl{grid-column:1/-1;padding:6px 12px 10px;font-size:.9rem;border-top:1px solid var(--line)}.sc-tbl ul{margin:4px 0 0 1.1em;padding:0}.sc-tbl li{margin:2px 0}
+.sc-tg .sc-ar{display:inline-block;transition:transform .2s}.sc-tg[aria-expanded="true"] .sc-ar{transform:rotate(180deg)}.simnote{color:var(--muted);font-size:.85rem}
+.simbtns{display:flex;flex-wrap:nowrap;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.simspeed{display:flex;flex-direction:column;flex:0 1 170px;min-width:80px;font-size:.8rem;line-height:1.2;color:var(--muted)}
+.simspeed b{color:var(--teal)}
+.simspeed input{width:100%;height:28px;margin:0;accent-color:var(--teal);touch-action:manipulation;cursor:pointer}
+.ricon{display:none;font-size:1.3rem;line-height:1}
+#sim-play,.simbtns label{hyphens:manual;-webkit-hyphens:manual}
+.simpair{gap:6px 24px}.simgrp{display:flex;align-items:center;gap:6px 14px}
+.simpair .simgrp:first-child label{flex:0 0 12em}.simpair .simgrp:last-child label{flex:none}
+.simpair .simgrp:last-child{margin-left:auto}.simpair select{flex:none}
+.simbar{position:relative;height:28px;background:#e3eaec;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0 4px}
+.simzone{position:absolute;top:0;bottom:0}
+.simbar-fill{position:absolute;left:0;top:9px;height:10px;background:var(--teal);border-radius:0 6px 6px 0;transition:width .15s}
+.simneedle{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#1A1A1A}
+.simbar-mark{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #6B6B6B}
+.simbarlbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.simleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:6px 0 10px}
+.simleg i{display:inline-block;width:14px;height:14px;border:1px solid #9aa;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.simverdict{font-weight:600;margin:8px 0;padding:10px 12px;border-radius:8px;border-left:6px solid}
+.simverdict.p0{background:#effaf4;border-color:#22a06b}.simverdict.p1{background:#fff8e1;border-color:#e0b400}
+.simverdict.p2{background:#fff1e3;border-color:#F28C28}.simverdict.p3{background:#fdf0ef;border-color:#d9534f}
+.game{margin:12px 0}
+.gstufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.gst{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;text-align:left;font-family:inherit;font-size:1rem;cursor:pointer;color:inherit}
+.gst:hover{border-color:var(--teal)}.gst h4{margin:0 0 4px}.gst p{margin:0 0 6px;font-size:.92rem;color:var(--muted)}.gst .gsts{font-size:1.15rem;letter-spacing:2px}
+.gst.ok{border-color:#22a06b;background:#effaf4}
+.ghint{background:#fff8e8;border:1px solid #f0d9a8;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.gorder{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.ghead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-weight:700}
+.gfrom{color:var(--muted);font-weight:400}
+.gdata{margin:8px 0;padding-left:1.2em}.gdata li{margin:2px 0}
+.gsvg{width:100%;max-width:460px;height:auto;display:block;margin:8px auto;background:#f6fafb;border:1px solid var(--line);border-radius:8px}
+.gsvg .pl{transition:transform .9s ease-in}
+.gsvg.lift .pl{transform:translateY(-14px)}
+.gsvg.brk .pl.l{transform:translateX(-34px)}.gsvg.brk .pl.r{transform:translateX(34px)}
+.gsvg.brk .bz{fill:#e57a76}
+.gform{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+.gform label{font-weight:600}
+.gfb{min-height:1.4em;font-weight:600;margin:6px 0}.gfb.ok{color:#17784e}.gfb.no{color:#a8331f}
+.gcalc{font-size:.95rem;background:#f1f6f7;border-radius:8px;padding:8px 12px;margin:6px 0}
+.gbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.gdot{min-width:2.2em;text-align:center;padding:3px 6px;border-radius:999px;background:#e3eaec;font-size:.85rem;cursor:default}
+.gdot.on{background:var(--teal);color:#fff}.gdot.ok{background:#5cc08f;color:#fff}
+@media (max-width:600px){.simrow label{flex:1 1 100%}
+ .simcalc{grid-template-columns:1fr}.sc-f{border-left:none;border-top:none}
+ .simpair{flex-wrap:nowrap;gap:18px;align-items:flex-end}.simpair .simgrp{flex:1 1 62%;min-width:0;flex-direction:column;align-items:stretch;gap:2px}.simpair .simgrp:last-child{flex:1 1 38%}
+ .simpair .simgrp label,.simpair .simgrp:first-child label{flex:none;font-size:.9rem;line-height:1.25}.simpair select{width:100%}
+ .simbtns{gap:8px}.simbtns .b{padding:6px 10px;font-size:.95rem;line-height:1.2}#sim-play{flex:0 1 auto;max-width:9.5em}
+ .rtxt{display:none}.ricon{display:inline}#sim-reset{min-width:44px;min-height:44px}}
+
+/* Eigenständige Spielseite (eingebettet in Modul F beider Textfassungen) */
+html{scroll-padding-top:0}
+html,body{background:transparent}
+body.emb{padding:0;overflow:hidden}
+body:not(.emb){max-width:980px;margin:0 auto;padding:16px;background:#fff}
+.spiel>p{margin:0 0 10px}
+.spiel{display:flow-root}
+</style>
+</head>
+<body>
+<!-- Spiel „Bolzen-Ausgabe“ (LF3_040 Scherfestigkeit, Modul F). Gilt für Standard und Einfach; Fortschritt wie im Wissensportal (sessionStorage, Schlüssel lf3_040_*). -->
+<div class="spiel"><p>In der Bolzen-Ausgabe kommen Aufträge aus der Werkstatt. Zu jedem Auftrag sehen Sie eine Skizze der Verbindung. Bestimmen Sie die <strong>Zahl der Scherflächen</strong> und wählen Sie aus dem Lager einen <strong>Bolzen</strong> (Normdurchmesser). Mit <strong>Last anheben</strong> sehen Sie, ob der Bolzen hält.</p><p><strong>Ziel:</strong> Der Bolzen muss halten, soll aber nicht unnötig groß sein. Der kleinste Bolzen, der hält, bringt 3 Sterne. Jeder Fehlversuch und jede Größe zu viel kostet einen Stern. Ein Modul gilt als abgeschlossen, wenn Sie Stufe 1 geschafft haben.</p><div class="game" id="game"></div></div>
+<script>
+const CFG = { sk: "lf3_040", game: [{"st": 1, "wer": "Meister Brandl", "t": "Gelenk einer Schwenkklappe", "x": "Die Klappe hängt an einem Gelenkbolzen. Zwei Bleche liegen aufeinander.", "n": 1, "F": 1800, "tz": 94, "opt": 5, "info": {"F": 1800, "m": null, "nb": 1, "tzul": 94, "wst": null, "nu": null}}, {"st": 1, "wer": "Jonas Wagner", "t": "Gabelkopf am Pneumatikzylinder", "x": "Die Kolbenstange endet in einer Lasche. Sie sitzt zwischen den beiden Schenkeln des Gabelkopfs.", "n": 2, "F": 12000, "tz": 94, "opt": 10, "info": {"F": 12000, "m": null, "nb": 1, "tzul": 94, "wst": null, "nu": null}}, {"st": 1, "wer": "Sandra Keller", "t": "Gelenk am Scherenarm eines Hubtischs", "x": "Ein Arm mit Lasche sitzt in der Gabel des anderen Arms.", "n": 2, "F": 20000, "tz": 106, "opt": 12, "info": {"F": 20000, "m": null, "nb": 1, "tzul": 106, "wst": null, "nu": null}}, {"st": 1, "wer": "Murat Arslan", "t": "Laschenkette am Förderband", "x": "Zwei innere Laschen liegen zwischen zwei äußeren Laschen. Ein Bolzen geht durch alle vier.", "n": 3, "F": 40000, "tz": 94, "opt": 16, "info": {"F": 40000, "m": null, "nb": 1, "tzul": 94, "wst": null, "nu": null}}, {"st": 2, "wer": "Meister Brandl", "t": "Lastaufnahme am Hallenkran", "x": "Die Last hängt an einem Bolzen. Er sitzt in einer Gabel, die Lasche liegt in der Mitte.", "n": 2, "F": 11772.0, "tz": 94, "opt": 10, "info": {"F": null, "m": 1200, "nb": 1, "tzul": 94, "wst": null, "nu": null}}, {"st": 2, "wer": "Lea", "t": "Wandkonsole für ein Materialregal", "x": "Zwei Bolzen tragen die Konsole gleichmäßig. Je zwei Bleche liegen aufeinander.", "n": 1, "F": 1716.75, "tz": 80, "opt": 6, "info": {"F": null, "m": 350, "nb": 2, "tzul": 80, "wst": null, "nu": null}}, {"st": 2, "wer": "Selin", "t": "Hubbalken für lange Rohre", "x": "Vier gleiche Bolzen tragen den Balken gleichmäßig. Jeder Bolzen sitzt in einer Gabel mit Lasche.", "n": 2, "F": 19620.0, "tz": 106, "opt": 12, "info": {"F": null, "m": 8000, "nb": 4, "tzul": 106, "wst": null, "nu": null}}, {"st": 2, "wer": "Murat Arslan", "t": "Laschenkette einer Lastaufnahme", "x": "Zwei Bolzen tragen die Last gleichmäßig. An jedem Bolzen liegen vier Laschen.", "n": 3, "F": 29430.0, "tz": 70, "opt": 16, "info": {"F": null, "m": 6000, "nb": 2, "tzul": 70, "wst": null, "nu": null}}, {"st": 3, "wer": "Jonas Wagner", "t": "Lagerbock einer Rollenbahn", "x": "Der Lagerbock ist mit einem Bolzen an der Stütze befestigt. Zwei Teile liegen aufeinander.", "n": 1, "F": 5000, "tz": 94.0, "opt": 10, "info": {"F": 5000, "m": null, "nb": 1, "tzul": null, "wst": "S235JR", "nu": 1.5}}, {"st": 3, "wer": "Sandra Keller", "t": "Gabelgelenk am Hydraulikzylinder", "x": "Die Lasche der Kolbenstange sitzt in der Gabel am Maschinengestell.", "n": 2, "F": 25000, "tz": 88.5, "opt": 16, "info": {"F": 25000, "m": null, "nb": 1, "tzul": null, "wst": "E295", "nu": 2.0}}, {"st": 3, "wer": "Meister Brandl", "t": "Anschlagpunkt an einem Hebebalken", "x": "Die Last hängt an einem Bolzen. Er sitzt in einer Gabel, die Lasche liegt in der Mitte.", "n": 2, "F": 39240.0, "tz": 85.2, "opt": 20, "info": {"F": null, "m": 4000, "nb": 1, "tzul": null, "wst": "S355J2", "nu": 2.5}}, {"st": 3, "wer": "Tim", "t": "Spanneinrichtung am Förderband", "x": "Zwei innere Laschen liegen zwischen zwei äußeren Laschen. Ein Bolzen geht durch alle vier.", "n": 3, "F": 55000, "tz": 100.5, "opt": 16, "info": {"F": 55000, "m": null, "nb": 1, "tzul": null, "wst": "E335", "nu": 2.0}}], gameD: [4, 5, 6, 8, 10, 12, 16, 20, 25, 30, 40] };
+const SK = CFG.sk;
+const EMB = window.parent !== window;
+if (EMB) document.body.classList.add('emb');
+function sget(k, d) { try { const v = sessionStorage.getItem(SK + '_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function sset(k, v) { try { sessionStorage.setItem(SK + '_' + k, JSON.stringify(v)); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function de1(x) { return x.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 1 }); }
+function de(x, dec) { return x.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function post(m) { if (EMB) { try { window.parent.postMessage(m, location.origin); } catch (e) {} } }
+function gScroll() { if (EMB) post({ t: 'spielScroll', y: $('game').offsetTop }); else $('game').scrollIntoView({ block: 'start' }); }
+/* Höhe an die einbettende Seite melden */
+function hoehe() { const w = document.querySelector('.spiel'); post({ t: 'spielHoehe', h: w.getBoundingClientRect().height + 4 }); }
+if (EMB) { new ResizeObserver(hoehe).observe(document.querySelector('.spiel')); window.addEventListener('load', hoehe); }
+
+/* ---------- Spiel „Bolzen-Ausgabe“ (Modul F) ---------- */
+let gstate = sget('game', {}), gcur = null;
+function gsave() { sset('game', gstate); }
+const STUFE = {
+  1: { t: 'Stufe 1: Bolzen wählen', p: 'Kraft je Bolzen und zulässige Scherspannung sind gegeben.', h: '' },
+  2: { t: 'Stufe 2: Kraft berechnen', p: 'Sie berechnen die Kraft je Bolzen aus der Masse.', h: 'Sie brauchen Taschenrechner und Tabellenbuch (Stichwort „Gewichtskraft“). Verteilen Sie die Kraft auf die Bolzen.' },
+  3: { t: 'Stufe 3: zulässige Spannung berechnen', p: 'Sie berechnen die zulässige Scherspannung aus Werkstoff und Sicherheitszahl.', h: 'Sie brauchen Taschenrechner und Tabellenbuch (R<sub>e</sub>: Stichwort „Baustähle“). Den Weg von R<sub>e</sub> zur zulässigen Scherspannung finden Sie in Modul B und C (τ<sub>aF</sub> ≈ 0,6 · R<sub>e</sub>).' }
+};
+function gstars(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+function gStageRes(s) { return (gstate[s] && gstate[s].res) || {}; }
+function gStageDone(s) { const r = gStageRes(s); return CFG.game.filter(o => o.st === s).every((o, i) => r[i] !== undefined); }
+function gStageStars(s) { const r = gStageRes(s); return Object.values(r).reduce((a, b) => a + b, 0); }
+function initGame() { gcur = null; gMenu(); }
+function gMenu() {
+  let h = '<h3>🎮 Wählen Sie eine Stufe</h3><div class="gstufen">';
+  [1, 2, 3].forEach(s => {
+    const n = CFG.game.filter(o => o.st === s).length, ok = gStageDone(s);
+    h += '<button class="gst' + (ok ? ' ok' : '') + '" onclick="gStart(' + s + ')"><h4>' + STUFE[s].t + '</h4><p>' + STUFE[s].p + '</p>' +
+      '<div class="gsts">' + (ok ? '✓ ' + gStageStars(s) + ' von ' + 3 * n + ' Sternen' : n + ' Aufträge') + '</div></button>';
+  });
+  h += '</div>';
+  if ([1, 2, 3].every(gStageDone)) h += '<div class="msg on good">🏆 Bolzen-Profi! Sie haben alle drei Stufen geschafft. Versuchen Sie es noch einmal und holen Sie mehr Sterne.</div>';
+  $('game').innerHTML = h;
+}
+function gList(s) { return CFG.game.filter(o => o.st === s); }
+function gStart(s) { gcur = { s: s, i: 0, tries: 0, res: {} }; gOrder(); }
+function gDraw(n, d) {
+  // Seitenansicht: n + 1 Teile übereinander, Bolzen senkrecht; Pfeile zeigen die Zugrichtung der Teile
+  const P = n + 1, th = 16, gap = 6, top = 22, W = 460, x0 = 120, x1 = 340, cx = 230;
+  const bw = Math.max(8, Math.min(40, d * 1.6));
+  let s = '<defs><marker id="ga" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2d33"/></marker></defs>';
+  for (let k = 0; k < P; k++) {
+    const y = top + k * (th + gap), left = k % 2 === 0, cls = 'pl ' + (left ? 'l' : 'r');
+    const xa = left ? x0 - 40 : x0, xb = left ? x1 : x1 + 40;
+    s += '<g class="' + cls + '"><rect x="' + xa + '" y="' + y + '" width="' + (xb - xa) + '" height="' + th + '" rx="3" fill="#b9c7cc" stroke="#55666d"/>' +
+      '<rect class="bz" x="' + (cx - bw / 2) + '" y="' + (y - (k === 0 ? 6 : gap / 2)) + '" width="' + bw + '" height="' + (th + (k === 0 || k === P - 1 ? gap / 2 + 6 : gap)) + '" fill="#0b5563"/>';
+    const ay = y + th / 2;
+    s += left ? '<line x1="' + (xa + 30) + '" y1="' + ay + '" x2="' + (xa - 28) + '" y2="' + ay + '" stroke="#1f2d33" stroke-width="2.5" marker-end="url(#ga)"/>'
+              : '<line x1="' + (xb - 30) + '" y1="' + ay + '" x2="' + (xb + 28) + '" y2="' + ay + '" stroke="#1f2d33" stroke-width="2.5" marker-end="url(#ga)"/>';
+    s += '</g>';
+  }
+  const hgt = top + P * (th + gap) + 24;
+  s += '<text x="' + cx + '" y="' + (hgt - 8) + '" text-anchor="middle" font-size="13" fill="#55666d">Seitenansicht · Pfeile: Zugrichtung der Teile</text>';
+  return '<svg class="gsvg" id="gsvg" viewBox="0 0 ' + W + ' ' + hgt + '" role="img" aria-label="Skizze der Bolzenverbindung">' + s + '</svg>';
+}
+function gData(o) {
+  const f = o.info; let L = '';
+  if (f.F !== null) L += '<li>Kraft je Bolzen: <strong>F = ' + de(f.F, 0) + ' N</strong></li>';
+  else L += '<li>Masse: <strong>m = ' + de(f.m, 0) + ' kg</strong>, ' + (f.nb === 1 ? '<strong>ein</strong> Bolzen trägt die Last' : '<strong>' + f.nb + '</strong> gleiche Bolzen tragen die Last gleichmäßig') + ' (g = 9,81 m/s²)</li>';
+  if (f.tzul !== null) L += '<li>zulässige Scherspannung: <strong>τ<sub>a zul</sub> = ' + de(f.tzul, 0) + ' N/mm²</strong></li>';
+  else L += '<li>Werkstoff: <strong>' + f.wst + '</strong>, Sicherheitszahl <strong>ν = ' + de(f.nu, 1) + '</strong></li>';
+  return '<ul class="gdata">' + L + '</ul>';
+}
+function gOrder() {
+  const L = gList(gcur.s), o = L[gcur.i];
+  let dots = '';
+  L.forEach((_, i) => { dots += '<span class="gdot' + (gcur.res[i] !== undefined ? ' ok' : i === gcur.i ? ' on' : '') + '">' + (gcur.res[i] !== undefined ? gstars(gcur.res[i]).replace(/☆/g, '') || '★' : (i + 1)) + '</span>'; });
+  let h = '<h3>' + STUFE[gcur.s].t + '</h3>' + (STUFE[gcur.s].h ? '<div class="ghint">' + STUFE[gcur.s].h + '</div>' : '') + '<div class="gbar">' + dots + '</div>';
+  h += '<div class="gorder"><div class="ghead"><span>Auftrag ' + (gcur.i + 1) + ' von ' + L.length + ': ' + o.t + '</span><span class="gfrom">von ' + o.wer + '</span></div>';
+  h += '<p>' + o.x + '</p>' + gData(o) + gDraw(o.n, 12);
+  h += '<div class="gform"><label for="gn">Zahl der Scherflächen:</label><select id="gn"><option value="-1">– bitte wählen –</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>' +
+    '<label for="gd">Bolzen aus dem Lager:</label><select id="gd"><option value="-1">– bitte wählen –</option>' + CFG.gameD.map(d => '<option value="' + d + '">Ø' + d + ' mm</option>').join('') + '</select></div>';
+  h += '<div class="actions"><button class="b p" id="gbtn" onclick="gLift()">Last anheben ⬆</button><button class="b s" onclick="gMenu()">Stufe abbrechen</button></div>';
+  h += '<p class="gfb" id="gfb" role="status"></p><div id="gres"></div></div>';
+  $('game').innerHTML = h;
+  gcur.tries = 0;
+  $('gd').addEventListener('change', () => { const d = +$('gd').value; if (d > 0) { const sv = $('gsvg'); sv.outerHTML = gDraw(o.n, d); } });
+  gScroll();
+}
+function gLift() {
+  const o = gList(gcur.s)[gcur.i], n = +$('gn').value, d = +$('gd').value, fb = $('gfb');
+  if (n < 0 || d < 0) { fb.className = 'gfb no'; fb.textContent = 'Wählen Sie zuerst die Zahl der Scherflächen und einen Bolzen.'; return; }
+  fb.className = 'gfb'; fb.textContent = '';
+  const sv = $('gsvg'); sv.classList.remove('lift', 'brk'); void sv.getBBox();
+  if (n !== o.n) {
+    gcur.tries++; fb.className = 'gfb no';
+    fb.textContent = '✗ Die Zahl der Scherflächen passt nicht zur Verbindung. Zählen Sie die Fugen zwischen den Teilen, an denen der Bolzen in entgegengesetzte Richtungen belastet wird.';
+    return;
+  }
+  const S = n * Math.PI * d * d / 4, tau = o.F / S, ok = tau <= o.tz + 1e-9;
+  $('gbtn').disabled = true;
+  setTimeout(() => sv.classList.add(ok ? 'lift' : 'brk'), 30);
+  setTimeout(() => {
+    if (!ok) {
+      gcur.tries++; $('gbtn').disabled = false; fb.className = 'gfb no';
+      fb.textContent = '✗ Abgeschert! Die vorhandene Scherspannung ist größer als die zulässige. Prüfen Sie Ihre Rechnung und wählen Sie neu.';
+      setTimeout(() => sv.classList.remove('brk'), 1400);
+      return;
+    }
+    const D = CFG.gameD, extra = D.indexOf(d) - D.indexOf(o.opt);
+    const st = Math.max(1, 3 - gcur.tries - extra);
+    gcur.res[gcur.i] = st;
+    fb.className = 'gfb ok';
+    fb.innerHTML = '✓ Der Bolzen hält! ' + gstars(st) + (extra > 0 ? ' Ein kleinerer Bolzen hätte auch gehalten.' : gcur.tries ? ' Beim nächsten Mal klappt es ohne Fehlversuch.' : ' Perfekt: der kleinste Bolzen, der hält.');
+    $('gn').disabled = true; $('gd').disabled = true;
+    const last = gcur.i === gList(gcur.s).length - 1;
+    $('gres').innerHTML = '<div class="gcalc">Ihr Bolzen: S = ' + n + ' · π · (' + d + ' mm)² : 4 = ' + de(S, 1) + ' mm² · vorhanden τ<sub>a</sub> ≈ ' + de(tau, 1) + ' N/mm² · zulässig τ<sub>a zul</sub> ≈ ' + de1(o.tz) + ' N/mm²</div>' +
+      '<div class="actions"><button class="b p" onclick="' + (last ? 'gEnd()' : 'gNext()') + '">' + (last ? 'Stufe abschließen ✓' : 'Nächster Auftrag →') + '</button></div>';
+  }, 1000);
+}
+function gNext() { gcur.i++; gOrder(); }
+function gEnd() {
+  const s = gcur.s, L = gList(s), sum = Object.values(gcur.res).reduce((a, b) => a + b, 0);
+  const old = gstate[s] && gstate[s].res ? Object.values(gstate[s].res).reduce((a, b) => a + b, 0) : -1;
+  if (sum > old) gstate[s] = { res: gcur.res };
+  gsave();
+  let extra = '';
+  if (s === 1) {
+    const dn = sget('done', []);
+    if (!dn.includes('F')) { dn.push('F'); sset('done', dn); extra = ' 🎉 Modul F ist abgeschlossen.'; }
+    post({ t: 'spielFertig' });
+  }
+  let h = '<div class="msg on good">Stufe ' + s + ' geschafft: ' + sum + ' von ' + 3 * L.length + ' Sternen.' + (old >= 0 && sum <= old ? ' Ihr bestes Ergebnis bleibt gespeichert.' : '') + extra + '</div>';
+  h += '<div class="actions"><button class="b p" onclick="gStart(' + s + ')">Noch einmal</button><button class="b s" onclick="gMenu()">Zur Stufen-Auswahl</button></div>';
+  $('game').innerHTML = h;
+}
+
+
+
+initGame();
+</script>
+</body>
+</html>
